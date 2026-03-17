@@ -42,6 +42,12 @@ def load_all_results() -> pd.DataFrame:
 
     df = pd.DataFrame(all_records)
 
+    # Split arithmetic into separate datasets by operation
+    op_map = {"+": "addition", "-": "subtraction", "*": "multiplication"}
+    mask = df["dataset"] == "arithmetic"
+    if "operation" in df.columns:
+        df.loc[mask, "dataset"] = df.loc[mask, "operation"].map(op_map)
+
     # Create a short display label from the full model ID
     if "model" in df.columns:
         df["model_label"] = df["model"].apply(lambda x: x.split("/")[-1])
@@ -100,22 +106,7 @@ def print_summary(df: pd.DataFrame):
             print(f"    Welch t-test = t={t_stat:.4f}, p={t_pval:.2e}")
             print(f"    Mann-Whitney = U={u_stat:.0f}, p={u_pval:.2e}")
 
-        # Arithmetic breakdown by operation
-        if "operation" in mdf.columns:
-            arith = mdf[mdf["dataset"] == "arithmetic"]
-            if len(arith) > 0:
-                print(f"\n{'-' * 50}")
-                print("ARITHMETIC BREAKDOWN BY OPERATION")
-                print(f"{'-' * 50}")
-                for op in sorted(arith["operation"].dropna().unique()):
-                    subset = arith[arith["operation"] == op]
-                    c = subset[subset["correct"] == True]["commit_prob"].values
-                    ic = subset[subset["correct"] == False]["commit_prob"].values
-                    d = cohens_d(c, ic) if len(c) > 0 and len(ic) > 0 else float("nan")
-                    print(f"\n  Operation: {op}")
-                    print(f"    Correct   mean P(.) = {c.mean():.6f} (n={len(c)})")
-                    print(f"    Incorrect mean P(.) = {ic.mean():.6f} (n={len(ic)})")
-                    print(f"    Cohen's d = {d:.4f}")
+        # (Operation breakdown is handled by the dataset split above)
 
 
 # ── Per-Model Plots ───────────────────────────────────────────────────
@@ -172,8 +163,9 @@ def plot_per_model(df: pd.DataFrame):
         plt.savefig(model_plot_dir / "violin.png", dpi=300, bbox_inches="tight")
         plt.close()
 
-        # ── Error magnitude scatter (arithmetic only) ──
-        arith = mdf[(mdf["dataset"] == "arithmetic") & (mdf["correct"] == False)]
+        # ── Error magnitude scatter (all arithmetic operations) ──
+        arith_datasets = {"addition", "subtraction", "multiplication"}
+        arith = mdf[(mdf["dataset"].isin(arith_datasets)) & (mdf["correct"] == False)]
         if len(arith) > 0 and "error_magnitude" in arith.columns:
             fig, ax = plt.subplots(figsize=(8, 5))
             plot_data = arith if len(arith) <= 5000 else arith.sample(5000, random_state=42)
