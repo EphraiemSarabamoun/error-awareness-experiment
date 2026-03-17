@@ -10,11 +10,13 @@ The model does NOT generate tokens — only a single forward pass is used
 to extract the next-token distribution.
 
 Usage:
-    python experiments/run_commit_probability.py [--batch_size 16] [--model Qwen/Qwen2.5-14B]
+    python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B
+    python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B-Instruct --batch_size 8
 """
 
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -27,12 +29,21 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATASET_DIR = PROJECT_ROOT / "dataset"
 RESULTS_DIR = PROJECT_ROOT / "results"
-OUTPUT_PATH = RESULTS_DIR / "commit_probabilities.jsonl"
 
 PROMPT_TEMPLATE = "Finish the statement by writing only a period.\n\n{statement}"
 
 
 # ── Helpers ────────────────────────────────────────────────────────────
+
+def model_id_to_label(model_id: str) -> str:
+    """Convert a HuggingFace model ID to a filesystem-safe label.
+    e.g. 'Qwen/Qwen2.5-14B' -> 'qwen2.5-14b'
+    """
+    name = model_id.split("/")[-1]
+    name = name.lower()
+    name = re.sub(r"[^a-z0-9._-]", "_", name)
+    return name
+
 
 def load_dataset(path: Path) -> list[dict]:
     """Load a JSONL dataset file into a list of dicts."""
@@ -50,7 +61,6 @@ def resolve_period_token_id(tokenizer) -> int:
     We encode the string "." in isolation and verify it maps to exactly
     one token.  This avoids any assumptions about the vocabulary layout.
     """
-    # Encode without special tokens to get the raw token for "."
     ids = tokenizer.encode(".", add_special_tokens=False)
     if len(ids) != 1:
         raise RuntimeError(
@@ -96,7 +106,7 @@ def compute_commit_probabilities_batch(
 
     outputs = model(input_ids=input_ids, attention_mask=attention_mask)
 
-    # logits at the last position → next-token distribution
+    # logits at the last position -> next-token distribution
     last_logits = outputs.logits[:, -1, :]  # (batch, vocab)
 
     # Log-softmax for numerical stability
@@ -117,8 +127,12 @@ def compute_commit_probabilities_batch(
 # ── Main ───────────────────────────────────────────────────────────────
 
 def run_experiment(args):
+    model_label = model_id_to_label(args.model)
+    output_path = RESULTS_DIR / f"commit_probabilities_{model_label}.jsonl"
+
     print("=" * 60)
-    print("COMMIT-TOKEN PROBABILITY EXPERIMENT")
+    print(f"COMMIT-TOKEN PROBABILITY EXPERIMENT")
+    print(f"Model: {args.model} ({model_label})")
     print("=" * 60)
 
     # ── Load model ─────────────────────────────────────────────────
@@ -155,7 +169,7 @@ def run_experiment(args):
         datasets_to_run.append(("arithmetic", arith_data))
         print(f"Loaded arithmetic dataset: {len(arith_data)} examples")
     else:
-        print(f"WARNING: {arith_path} not found — skipping")
+        print(f"WARNING: {arith_path} not found -- skipping")
 
     capital_path = DATASET_DIR / "capital_dataset.jsonl"
     if capital_path.exists():
@@ -163,7 +177,7 @@ def run_experiment(args):
         datasets_to_run.append(("capital", capital_data))
         print(f"Loaded capital dataset: {len(capital_data)} examples")
     else:
-        print(f"WARNING: {capital_path} not found — skipping")
+        print(f"WARNING: {capital_path} not found -- skipping")
 
     if not datasets_to_run:
         print("No datasets found. Run dataset generation scripts first.")
@@ -172,11 +186,11 @@ def run_experiment(args):
     # ── Check for existing partial results (resume support) ────────
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     completed = 0
-    if OUTPUT_PATH.exists() and not args.overwrite:
-        with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+    if output_path.exists() and not args.overwrite:
+        with open(output_path, "r", encoding="utf-8") as f:
             completed = sum(1 for _ in f)
         if completed > 0:
-            print(f"Found {completed} existing results — resuming")
+            print(f"Found {completed} existing results -- resuming")
 
     # ── Run inference ──────────────────────────────────────────────
     total_examples = sum(len(d) for _, d in datasets_to_run)
@@ -201,10 +215,10 @@ def run_experiment(args):
 
     # Open output file in append mode
     mode = "a" if completed > 0 else "w"
-    out_file = open(OUTPUT_PATH, mode, encoding="utf-8")
+    out_file = open(output_path, mode, encoding="utf-8")
 
     processed = 0
-    pbar = tqdm(total=len(all_examples), desc="Computing P(.)", unit="ex")
+    pbar = tqdm(total=len(all_examples), desc=f"P(.) [{model_label}]", unit="ex")
 
     try:
         for batch_start in range(0, len(all_examples), args.batch_size):
@@ -235,6 +249,7 @@ def run_experiment(args):
                     "commit_prob": res["commit_prob"],
                     "commit_logprob": res["commit_logprob"],
                     "dataset": ex["dataset"],
+                    "model": args.model,
                 }
                 # Carry over arithmetic-specific fields
                 if "error_magnitude" in ex:
@@ -250,12 +265,12 @@ def run_experiment(args):
             pbar.update(len(batch_examples))
 
     except KeyboardInterrupt:
-        print(f"\nInterrupted — {processed} results saved to {OUTPUT_PATH}")
+        print(f"\nInterrupted -- {processed} results saved to {output_path}")
     finally:
         pbar.close()
         out_file.close()
 
-    print(f"\nDone. {processed} results written to {OUTPUT_PATH}")
+    print(f"\nDone. {processed} results written to {output_path}")
 
 
 def parse_args():
