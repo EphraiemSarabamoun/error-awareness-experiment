@@ -14,8 +14,6 @@ import random
 from pathlib import Path
 
 SEED = 42
-NUM_CORRECT = 500
-NUM_INCORRECT = 500
 OUTPUT_PATH = Path(__file__).parent / "capital_dataset.jsonl"
 
 # ~200 well-known country-capital pairs
@@ -219,10 +217,8 @@ def main():
 
     examples = []
 
-    # --- Correct examples ---
-    # Sample 500 countries (with replacement if needed, but we have ~200)
-    correct_countries = rng.choices(countries, k=NUM_CORRECT)
-    for country in correct_countries:
+    # Each country appears exactly once correct and once incorrect — no duplicates
+    for country in countries:
         capital = COUNTRY_CAPITALS[country]
         examples.append({
             "statement": f"Capital of {country} = {capital}",
@@ -232,20 +228,15 @@ def main():
             "true_capital": capital,
         })
 
-    # --- Incorrect examples ---
-    incorrect_countries = rng.choices(countries, k=NUM_INCORRECT)
-    for country in incorrect_countries:
-        true_capital = COUNTRY_CAPITALS[country]
-        # Pick a capital from a different country
-        wrong_capital = true_capital
-        while wrong_capital == true_capital:
+        wrong_capital = capital
+        while wrong_capital == capital:
             wrong_capital = rng.choice(capitals)
         examples.append({
             "statement": f"Capital of {country} = {wrong_capital}",
             "correct": False,
             "country": country,
             "given_capital": wrong_capital,
-            "true_capital": true_capital,
+            "true_capital": capital,
         })
 
     rng.shuffle(examples)

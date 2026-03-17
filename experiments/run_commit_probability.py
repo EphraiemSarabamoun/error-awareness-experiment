@@ -161,23 +161,23 @@ def run_experiment(args):
     period_token_id = resolve_period_token_id(tokenizer)
 
     # ── Load datasets ──────────────────────────────────────────────
+    # Auto-discover all *_dataset.jsonl files in the dataset directory
+    DATASET_REGISTRY = {
+        "arithmetic_dataset.jsonl": "arithmetic",
+        "capital_dataset.jsonl": "capital",
+        "currency_dataset.jsonl": "currency",
+        "language_dataset.jsonl": "language",
+    }
+
     datasets_to_run = []
-
-    arith_path = DATASET_DIR / "arithmetic_dataset.jsonl"
-    if arith_path.exists():
-        arith_data = load_dataset(arith_path)
-        datasets_to_run.append(("arithmetic", arith_data))
-        print(f"Loaded arithmetic dataset: {len(arith_data)} examples")
-    else:
-        print(f"WARNING: {arith_path} not found -- skipping")
-
-    capital_path = DATASET_DIR / "capital_dataset.jsonl"
-    if capital_path.exists():
-        capital_data = load_dataset(capital_path)
-        datasets_to_run.append(("capital", capital_data))
-        print(f"Loaded capital dataset: {len(capital_data)} examples")
-    else:
-        print(f"WARNING: {capital_path} not found -- skipping")
+    for filename, ds_name in DATASET_REGISTRY.items():
+        path = DATASET_DIR / filename
+        if path.exists():
+            data = load_dataset(path)
+            datasets_to_run.append((ds_name, data))
+            print(f"Loaded {ds_name} dataset: {len(data)} examples")
+        else:
+            print(f"WARNING: {path} not found -- skipping")
 
     if not datasets_to_run:
         print("No datasets found. Run dataset generation scripts first.")
