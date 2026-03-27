@@ -1,8 +1,8 @@
 """
 Generate country-language dataset for commit-token probability experiment.
 
-Uses a static dictionary of ~120 country-primary language pairs to produce
-1,000 statements (500 correct, 500 incorrect).
+Uses a static dictionary of ~120 country-primary language pairs. Each country
+appears exactly once correct and once incorrect (1:1 ratio).
 
 Incorrect pairings assign a real language from a different country.
 
@@ -150,7 +150,7 @@ def main():
     rng = random.Random(SEED)
 
     countries = list(COUNTRY_LANGUAGES.keys())
-    languages = list(set(COUNTRY_LANGUAGES.values()))
+    languages = sorted(set(COUNTRY_LANGUAGES.values()))
     print(f"Loaded {len(countries)} country-language pairs ({len(languages)} unique languages)")
 
     examples = []

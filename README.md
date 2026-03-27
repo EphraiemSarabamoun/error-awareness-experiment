@@ -27,16 +27,29 @@ If models show measurably different commit probabilities for true vs. false stat
 - 25k correct, 25k incorrect
 - Incorrect answers use a random offset of 1–20 from the true answer
 
-### Capital Cities (1,000 examples)
-- ~200 country-capital pairs
-- 500 correct, 500 incorrect
+### Capital Cities (~378 examples)
+- ~189 country-capital pairs, each appearing once correct and once incorrect
 - Incorrect pairings use a real capital from a different country
 
-## Model
+### Currency (~230 examples)
+- ~115 country-currency pairs, each appearing once correct and once incorrect
+- Incorrect pairings use a real currency from a different country
 
-**Qwen/Qwen2.5-14B** (base model, not Instruct)
+### Language (~220 examples)
+- ~110 country-language pairs, each appearing once correct and once incorrect
+- Incorrect pairings use a real language from a different country
 
-The base model is used intentionally — we want to measure the model's implicit knowledge, not its instruction-following behavior.
+## Models
+
+Experiments have been run across 10 models:
+
+- **Qwen/Qwen2.5-14B** and **Qwen/Qwen2.5-14B-Instruct**
+- **microsoft/phi-4**
+- **meta-llama/Llama-3.1-8B**
+- **google/gemma-2-9b**, **gemma-2-9b-it**, **gemma-2-2b**, **gemma-2-2b-it**, **gemma-7b**
+- **mistralai/Mistral-7B-v0.3**
+
+Base models are preferred — the goal is measuring implicit knowledge, not instruction-following behavior.
 
 ## Prompt Format
 
@@ -61,24 +74,36 @@ pip install -r requirements.txt
 ```bash
 python dataset/generate_arithmetic.py
 python dataset/generate_capitals.py
+python dataset/generate_currency.py
+python dataset/generate_language.py
 ```
 
-This creates `dataset/arithmetic_dataset.jsonl` and `dataset/capital_dataset.jsonl`.
+This creates JSONL files in `dataset/`.
 
 ### 3. Run the experiment
 
 ```bash
-python experiments/run_commit_probability.py
+# Single model
+python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B
+
+# All models sequentially (resumes by default)
+python experiments/run_all_models.py
+
+# All models with --overwrite (fresh results after dataset changes)
+python experiments/run_all_models_fresh.py
+
+# Gemma family sweep only
+python experiments/run_gemma_sweep.py
 ```
 
-Optional flags:
+Optional flags for `run_commit_probability.py`:
 - `--batch_size 8` — reduce if running out of GPU memory
 - `--model Qwen/Qwen2.5-14B` — change model
 - `--overwrite` — discard existing results and restart
 
 The experiment supports **resuming** — if interrupted, re-running the script will continue from where it left off.
 
-Results are saved to `results/commit_probabilities.jsonl`.
+Results are saved to `results/commit_probabilities_{model_label}.jsonl`.
 
 ### 4. Run analysis
 
@@ -97,30 +122,45 @@ This prints summary statistics and generates plots in `plots/`.
 - Breakdown by arithmetic operation (+, -, *)
 
 ### Plots (saved in `plots/`)
+
+Per-model plots are saved in subdirectories (e.g., `plots/qwen2.5-14b/`):
+
 | File | Description |
 |------|-------------|
-| `histogram_commit_prob.png` | Overlapping density histograms of P(".") for correct vs. incorrect |
-| `boxplot_commit_prob.png` | Box plots by correctness and dataset |
-| `violin_commit_prob.png` | Violin plots showing full distribution shape |
+| `histogram.png` | Overlapping density histograms of P(".") for correct vs. incorrect |
+| `boxplot.png` | Box plots by correctness and dataset |
+| `violin.png` | Violin plots showing full distribution shape |
 | `scatter_error_magnitude.png` | Error magnitude vs. P(".") for incorrect arithmetic examples |
+
+Cross-model comparison plots are saved directly in `plots/`:
+
+| File | Description |
+|------|-------------|
+| `comparison_cohens_d.png` | Cohen's d effect size across all models |
+| `comparison_mean_{dataset}.png` | Mean P(".") by model for each dataset |
 
 ## Project Structure
 
 ```
 error-awareness-experiment/
 ├── dataset/
-│   ├── generate_arithmetic.py      # Generate arithmetic dataset
-│   └── generate_capitals.py        # Generate capital cities dataset
+│   ├── generate_arithmetic.py        # Generate arithmetic dataset
+│   ├── generate_capitals.py          # Generate capital cities dataset
+│   ├── generate_currency.py          # Generate country-currency dataset
+│   └── generate_language.py          # Generate country-language dataset
 ├── experiments/
-│   └── run_commit_probability.py   # Main experiment script
+│   ├── run_commit_probability.py     # Core experiment script
+│   ├── run_all_models.py             # Run all models (resume)
+│   ├── run_all_models_fresh.py       # Run all models (overwrite)
+│   └── run_gemma_sweep.py            # Run Gemma family sweep
 ├── analysis/
-│   └── analyze_results.py          # Statistics and plotting
-├── results/                        # Experiment outputs (JSONL)
-├── plots/                          # Generated figures
+│   └── analyze_results.py            # Statistics and plotting
+├── results/                          # Experiment outputs (JSONL)
+├── plots/                            # Generated figures
 ├── requirements.txt
 └── README.md
 ```
 
 ## Hardware Requirements
 
-Qwen2.5-14B in float16 requires ~28 GB of GPU memory. With `device_map="auto"`, the model will automatically split across available GPUs or offload layers to CPU if needed. Reduce `--batch_size` if encountering OOM errors.
+Models are loaded in float16 with `device_map="auto"`, which automatically splits across available GPUs or offloads layers to CPU. Reduce `--batch_size` if encountering OOM errors. The largest model (Qwen2.5-14B) requires ~28 GB of GPU memory.

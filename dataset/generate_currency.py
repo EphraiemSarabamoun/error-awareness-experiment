@@ -1,8 +1,8 @@
 """
 Generate country-currency dataset for commit-token probability experiment.
 
-Uses a static dictionary of ~120 country-currency pairs to produce
-1,000 statements (500 correct, 500 incorrect).
+Uses a static dictionary of ~120 country-currency pairs. Each country
+appears exactly once correct and once incorrect (1:1 ratio).
 
 Incorrect pairings assign a real currency from a different country.
 
@@ -137,7 +137,7 @@ def main():
     rng = random.Random(SEED)
 
     countries = list(COUNTRY_CURRENCIES.keys())
-    currencies = list(set(COUNTRY_CURRENCIES.values()))
+    currencies = sorted(set(COUNTRY_CURRENCIES.values()))
     print(f"Loaded {len(countries)} country-currency pairs ({len(currencies)} unique currencies)")
 
     examples = []

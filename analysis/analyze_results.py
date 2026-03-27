@@ -33,12 +33,12 @@ def load_all_results() -> pd.DataFrame:
 
     all_records = []
     for path in result_files:
+        count_before = len(all_records)
         with open(path, "r", encoding="utf-8") as f:
             for line in f:
                 all_records.append(json.loads(line))
-        # Derive model label from filename as fallback
-        label = path.stem.replace("commit_probabilities_", "")
-        print(f"  Loaded {path.name} ({sum(1 for r in all_records if r.get('model','').lower().endswith(label) or True)})")
+        count_this_file = len(all_records) - count_before
+        print(f"  Loaded {path.name} ({count_this_file} records)")
 
     df = pd.DataFrame(all_records)
 

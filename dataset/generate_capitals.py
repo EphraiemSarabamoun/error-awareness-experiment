@@ -1,8 +1,8 @@
 """
 Generate capital cities dataset for commit-token probability experiment.
 
-Uses a static dictionary of ~200 country-capital pairs to produce
-1,000 statements (500 correct, 500 incorrect).
+Uses a static dictionary of ~200 country-capital pairs. Each country
+appears exactly once correct and once incorrect (1:1 ratio).
 
 Incorrect pairings assign a real capital from a different country.
 
