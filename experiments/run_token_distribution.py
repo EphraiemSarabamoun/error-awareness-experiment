@@ -134,15 +134,32 @@ def run_experiment(args):
         tokenizer.pad_token = tokenizer.eos_token
         tokenizer.pad_token_id = tokenizer.eos_token_id
 
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model,
-        torch_dtype=torch.float16,
-        device_map="auto",
-        trust_remote_code=True,
-    )
+    # Some checkpoints (e.g. gemma-2-9b) are stored in float32 and segfault
+    # during dtype conversion in this torch nightly. Detect and handle.
+    from transformers import AutoConfig
+    config = AutoConfig.from_pretrained(args.model, trust_remote_code=True)
+    native_dtype = getattr(config, "torch_dtype", None)
+
+    if native_dtype == torch.float32:
+        print(f"  Checkpoint is float32 — loading native then casting to bfloat16")
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model,
+            torch_dtype="auto",
+            low_cpu_mem_usage=True,
+            trust_remote_code=True,
+        )
+        model = model.to(torch.bfloat16)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            args.model,
+            torch_dtype=torch.bfloat16,
+            low_cpu_mem_usage=True,
+            trust_remote_code=True,
+        )
+    model = model.cuda()
     model.eval()
     print(f"Model loaded in {time.time() - t0:.1f}s")
-    print(f"Device map: {model.hf_device_map if hasattr(model, 'hf_device_map') else 'single device'}")
+    print(f"Device: {next(model.parameters()).device}")
 
     # ── Load datasets ──────────────────────────────────────────────
     datasets_to_run = []

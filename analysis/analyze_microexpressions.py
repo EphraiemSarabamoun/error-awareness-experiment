@@ -11,8 +11,13 @@ Usage:
 """
 
 import json
+import sys
+import io
 from pathlib import Path
 from collections import defaultdict
+
+# Ensure stdout can handle Unicode (Windows cp1252 can't print some tokens)
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 import numpy as np
 import pandas as pd
@@ -325,33 +330,41 @@ def plot_cross_model_heatmap(all_metrics: dict, plot_dir: Path, n: int = 20):
         return
 
     for dataset in datasets:
-        # Collect top tokens across all models for this dataset
-        token_scores = defaultdict(dict)  # token_str -> {model: cohens_d}
+        # Build a full lookup of ALL token scores per model (not just top-N)
+        full_scores = {}  # model -> {token_str: cohens_d}
+        for model in models:
+            key = (model, dataset)
+            if key not in all_metrics or all_metrics[key].empty:
+                full_scores[model] = {}
+                continue
+            mdf = all_metrics[key]
+            full_scores[model] = dict(zip(mdf["token_str"], mdf["cohens_d"]))
 
+        # Select which tokens to show: pick those in the top-N for at least one model
+        candidate_tokens = set()
         for model in models:
             key = (model, dataset)
             if key not in all_metrics or all_metrics[key].empty:
                 continue
-            mdf = all_metrics[key]
-            for _, row in mdf.head(n).iterrows():
-                token_scores[row["token_str"]][model] = row["cohens_d"]
+            candidate_tokens.update(all_metrics[key].head(n)["token_str"].tolist())
 
-        if not token_scores:
+        if not candidate_tokens:
             continue
 
-        # Select tokens that appear in top-N for at least one model,
-        # sorted by mean |Cohen's d| across models
+        # Rank by mean |Cohen's d| across models, using actual values (0 only if truly absent)
         token_list = sorted(
-            token_scores.keys(),
-            key=lambda t: np.mean([abs(token_scores[t].get(m, 0)) for m in models]),
+            candidate_tokens,
+            key=lambda t: np.mean([abs(full_scores[m].get(t, 0)) for m in models]),
             reverse=True,
         )[:n]
 
         if not token_list:
             continue
 
+        # Build matrix using full scores — now 0 only means the token genuinely
+        # never appeared in that model's top-k distribution (negligible effect)
         matrix = np.array([
-            [token_scores[token].get(m, 0) for m in models]
+            [full_scores[m].get(token, 0) for m in models]
             for token in token_list
         ])
 
