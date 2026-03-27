@@ -35,6 +35,7 @@ DATASET_REGISTRY = {
     "capital_dataset.jsonl": "capital",
     "currency_dataset.jsonl": "currency",
     "language_dataset.jsonl": "language",
+    "fever_dataset.jsonl": "fever",
 }
 
 

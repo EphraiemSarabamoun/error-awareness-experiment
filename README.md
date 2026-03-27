@@ -139,6 +139,35 @@ Cross-model comparison plots are saved directly in `plots/`:
 | `comparison_cohens_d.png` | Cohen's d effect size across all models |
 | `comparison_mean_{dataset}.png` | Mean P(".") by model for each dataset |
 
+## Interactive Error Awareness Detector
+
+A web-based demo that lets you compare two factual statements to see which one the model believes is more correct. Built on the research findings from this project.
+
+### How It Works
+
+1. Loads `google/gemma-2-9b` (chosen for the strongest combined period/question-mark signal across non-arithmetic datasets)
+2. For each statement, runs a single forward pass with the commit prompt
+3. Extracts P(".") + P(" .") and P("?") + P(" ?") by direct vocabulary indexing
+4. Computes `log(sum_period / sum_question)` — the **commitment score**
+5. Whichever statement has a higher commitment score is "more likely correct"
+
+No threshold or training required — purely relative comparison.
+
+### Running the Detector
+
+```bash
+pip install flask  # if not already installed
+cd detector
+python app.py
+# Visit http://localhost:5000
+```
+
+The model takes 30-60 seconds to load. The UI shows a loading screen during this time. Once loaded, each comparison takes under a second.
+
+### Why Comparison Instead of Classification
+
+An absolute threshold (like "log ratio > 2.88 = correct") would be overfit to the specific statement formats in the training datasets. Comparing two statements avoids this — the model's relative preference is meaningful regardless of the absolute probability scale.
+
 ## Project Structure
 
 ```
@@ -154,7 +183,12 @@ error-awareness-experiment/
 │   ├── run_all_models_fresh.py       # Run all models (overwrite)
 │   └── run_gemma_sweep.py            # Run Gemma family sweep
 ├── analysis/
-│   └── analyze_results.py            # Statistics and plotting
+│   ├── analyze_results.py            # Statistics and plotting
+│   └── analyze_microexpressions.py   # Token-level discriminative analysis
+├── detector/
+│   ├── app.py                        # Flask backend for interactive demo
+│   └── templates/
+│       └── index.html                # Web UI
 ├── results/                          # Experiment outputs (JSONL)
 ├── plots/                            # Generated figures
 ├── requirements.txt

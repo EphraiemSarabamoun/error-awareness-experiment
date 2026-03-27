@@ -7,3 +7,6 @@ pandas
 matplotlib
 seaborn
 scipy
+scikit-learn
+datasets
+flask

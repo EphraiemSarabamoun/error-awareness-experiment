@@ -50,6 +50,7 @@ def main():
                 "--model", model_id,
                 "--batch_size", str(BATCH_SIZE),
                 "--top_k", str(TOP_K),
+                "--overwrite",
             ],
             cwd=str(SCRIPT.parent.parent),
         )

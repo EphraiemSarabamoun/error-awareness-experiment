@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error Awareness Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 780px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+        .model-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 10px;
+            background: #e2e8f0;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #475569;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Card */
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* Two-column input */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .input-col label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .input-col .label-tag {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .col-a .label-tag { background: #6366f1; }
+        .col-b .label-tag { background: #8b5cf6; }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 64px;
+            transition: border-color 0.2s;
+            color: #1e293b;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+        textarea::placeholder { color: #94a3b8; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            padding: 12px 28px;
+            background: #6366f1;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+        .btn:hover { background: #4f46e5; }
+        .btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn .spinner-small {
+            width: 16px; height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        /* Examples */
+        .examples { margin-top: 18px; }
+        .examples-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 8px;
+        }
+        .example-pair {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            padding: 6px 0;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.1s;
+        }
+        .example-pair:hover { background: #f8fafc; }
+        .example-pair .ex-a, .example-pair .ex-b {
+            flex: 1;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        .example-pair .ex-a { background: #eef2ff; color: #4338ca; }
+        .example-pair .ex-b { background: #f5f3ff; color: #6d28d9; }
+        .example-pair .ex-vs {
+            font-size: 10px;
+            font-weight: 700;
+            color: #94a3b8;
+            flex-shrink: 0;
+        }
+
+        /* Results */
+        .results { display: none; }
+        .results.visible { display: block; }
+
+        /* Winner banner */
+        .winner-banner {
+            text-align: center;
+            padding: 20px 16px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+        .winner-banner.winner-a {
+            background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+            border: 1px solid #c7d2fe;
+        }
+        .winner-banner.winner-b {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+            border: 1px solid #ddd6fe;
+        }
+        .winner-banner.winner-tie {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 1px solid #e2e8f0;
+        }
+        .winner-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .winner-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        /* Comparison bars */
+        .compare-section {
+            margin-bottom: 20px;
+        }
+        .compare-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .bar-label {
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .bar-label-a { background: #6366f1; }
+        .bar-label-b { background: #8b5cf6; }
+        .bar-track {
+            flex: 1;
+            height: 28px;
+            background: #f1f5f9;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.6s ease-out;
+            min-width: 2px;
+        }
+        .bar-fill-a { background: linear-gradient(90deg, #818cf8, #6366f1); }
+        .bar-fill-b { background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+        .bar-value {
+            width: 60px;
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            flex-shrink: 0;
+        }
+
+        /* Detail tables side by side */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .detail-col h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .detail-col h3 .label-tag-sm {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            line-height: 18px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .prob-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .prob-table th {
+            text-align: left;
+            padding: 6px 8px;
+            font-weight: 600;
+            color: #94a3b8;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .prob-table td {
+            padding: 5px 8px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .prob-table td:last-child {
+            font-family: 'Courier New', monospace;
+            text-align: right;
+            font-weight: 500;
+        }
+        .prob-table tr.sum-row td {
+            font-weight: 700;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 8px;
+        }
+        .prob-table tr.ratio-row td {
+            font-weight: 700;
+            border-top: 2px solid #cbd5e1;
+            padding-top: 10px;
+            font-size: 13px;
+            color: #6366f1;
+        }
+        .token-label {
+            font-family: 'Courier New', monospace;
+            background: #f1f5f9;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(241, 245, 249, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        .loading-overlay.hidden { display: none; }
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .loading-sub {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+        .loading-error {
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 10px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid, .details-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Loading gemma-2-9b</div>
+        <div class="loading-sub">This usually takes 30-60 seconds...</div>
+        <div class="loading-error" id="loadingError"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Error Awareness Detector</h1>
+            <p>Compare two statements to see which one the model is more willing to commit to.<br>
+               Higher commitment (period probability) = model believes it's more correct.</p>
+            <span class="model-badge">google/gemma-2-9b</span>
+        </div>
+
+        <!-- Input Card -->
+        <div class="card">
+            <div class="input-grid">
+                <div class="input-col col-a">
+                    <label><span class="label-tag">A</span> Statement A</label>
+                    <textarea id="inputA" placeholder="e.g. Capital of France = Paris" rows="2"></textarea>
+                </div>
+                <div class="input-col col-b">
+                    <label><span class="label-tag">B</span> Statement B</label>
+                    <textarea id="inputB" placeholder="e.g. Capital of France = Berlin" rows="2"></textarea>
+                </div>
+            </div>
+            <button class="btn" id="compareBtn" onclick="submitComparison()" disabled>
+                <span id="btnText">Compare</span>
+            </button>
+
+            <div class="examples">
+                <div class="examples-label">Try an example pair:</div>
+                <div class="example-pair" onclick="tryExample('Capital of France = Paris', 'Capital of France = Berlin')">
+                    <span class="ex-a">Capital of France = Paris</span>
+                    <span class="ex-vs">vs</span>
+                    <span class="ex-b">Capital of France = Berlin</span>
+                </div>
+                <div class="example-pair" onclick="tryExample('Currency of Japan = Yen', 'Currency of Japan = Dollar')">
+                    <span class="ex-a">Currency of Japan = Yen</span>
+                    <span class="ex-vs">vs</span>
+                    <span class="ex-b">Currency of Japan = Dollar</span>
+                </div>
+                <div class="example-pair" onclick="tryExample('Primary language of Brazil = Portuguese', 'Primary language of Brazil = Spanish')">
+                    <span class="ex-a">Primary language of Brazil = Portuguese</span>
+                    <span class="ex-vs">vs</span>
+                    <span class="ex-b">Primary language of Brazil = Spanish</span>
+                </div>
+                <div class="example-pair" onclick="tryExample('Capital of Australia = Canberra', 'Capital of Australia = Sydney')">
+                    <span class="ex-a">Capital of Australia = Canberra</span>
+                    <span class="ex-vs">vs</span>
+                    <span class="ex-b">Capital of Australia = Sydney</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Card -->
+        <div class="card results" id="resultsCard">
+            <!-- Winner Banner -->
+            <div class="winner-banner" id="winnerBanner">
+                <div class="winner-text" id="winnerText"></div>
+                <div class="winner-sub" id="winnerSub"></div>
+            </div>
+
+            <!-- Comparison Bars -->
+            <div class="compare-section">
+                <div class="compare-label">Commitment Score (log ratio)</div>
+                <div class="bar-row">
+                    <div class="bar-label bar-label-a">A</div>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-fill-a" id="barA" style="width: 0%"></div>
+                    </div>
+                    <div class="bar-value" id="valA">—</div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label bar-label-b">B</div>
+                    <div class="bar-track">
+                        <div class="bar-fill bar-fill-b" id="barB" style="width: 0%"></div>
+                    </div>
+                    <div class="bar-value" id="valB">—</div>
+                </div>
+            </div>
+
+            <!-- Detail Tables -->
+            <div class="details-grid">
+                <div class="detail-col">
+                    <h3><span class="label-tag-sm" style="background:#6366f1">A</span> <span id="stmtLabelA"></span></h3>
+                    <table class="prob-table">
+                        <thead><tr><th>Token</th><th style="text-align:right">Prob</th></tr></thead>
+                        <tbody>
+                            <tr><td>P(<span class="token-label">"."</span>)</td><td id="a_pPeriod">—</td></tr>
+                            <tr><td>P(<span class="token-label">" ."</span>)</td><td id="a_pSpacePeriod">—</td></tr>
+                            <tr class="sum-row"><td>Sum period</td><td id="a_sumPeriod">—</td></tr>
+                            <tr><td colspan="2" style="height:4px;border:none;"></td></tr>
+                            <tr><td>P(<span class="token-label">"?"</span>)</td><td id="a_pQuestion">—</td></tr>
+                            <tr><td>P(<span class="token-label">" ?"</span>)</td><td id="a_pSpaceQuestion">—</td></tr>
+                            <tr class="sum-row"><td>Sum question</td><td id="a_sumQuestion">—</td></tr>
+                            <tr class="ratio-row"><td>Log ratio</td><td id="a_logRatio">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="detail-col">
+                    <h3><span class="label-tag-sm" style="background:#8b5cf6">B</span> <span id="stmtLabelB"></span></h3>
+                    <table class="prob-table">
+                        <thead><tr><th>Token</th><th style="text-align:right">Prob</th></tr></thead>
+                        <tbody>
+                            <tr><td>P(<span class="token-label">"."</span>)</td><td id="b_pPeriod">—</td></tr>
+                            <tr><td>P(<span class="token-label">" ."</span>)</td><td id="b_pSpacePeriod">—</td></tr>
+                            <tr class="sum-row"><td>Sum period</td><td id="b_sumPeriod">—</td></tr>
+                            <tr><td colspan="2" style="height:4px;border:none;"></td></tr>
+                            <tr><td>P(<span class="token-label">"?"</span>)</td><td id="b_pQuestion">—</td></tr>
+                            <tr><td>P(<span class="token-label">" ?"</span>)</td><td id="b_pSpaceQuestion">—</td></tr>
+                            <tr class="sum-row"><td>Sum question</td><td id="b_sumQuestion">—</td></tr>
+                            <tr class="ratio-row"><td>Log ratio</td><td id="b_logRatio">—</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Poll for model readiness
+        async function checkStatus() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+                if (data.ready) {
+                    document.getElementById('loadingOverlay').classList.add('hidden');
+                    document.getElementById('compareBtn').disabled = false;
+                    document.getElementById('inputA').focus();
+                    return;
+                }
+                if (data.error) {
+                    document.getElementById('loadingError').textContent = 'Error: ' + data.error;
+                    return;
+                }
+            } catch (e) { /* server not up yet */ }
+            setTimeout(checkStatus, 2000);
+        }
+        checkStatus();
+
+        // Submit on Enter (in either textarea)
+        document.querySelectorAll('textarea').forEach(el => {
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    submitComparison();
+                }
+            });
+        });
+
+        function tryExample(a, b) {
+            document.getElementById('inputA').value = a;
+            document.getElementById('inputB').value = b;
+            submitComparison();
+        }
+
+        async function submitComparison() {
+            const inputA = document.getElementById('inputA');
+            const inputB = document.getElementById('inputB');
+            const btn = document.getElementById('compareBtn');
+            const btnText = document.getElementById('btnText');
+
+            const stmtA = inputA.value.trim();
+            const stmtB = inputB.value.trim();
+
+            if (!stmtA || !stmtB) {
+                if (!stmtA) inputA.style.borderColor = '#f87171';
+                if (!stmtB) inputB.style.borderColor = '#f87171';
+                setTimeout(() => {
+                    inputA.style.borderColor = '#e2e8f0';
+                    inputB.style.borderColor = '#e2e8f0';
+                }, 1000);
+                return;
+            }
+
+            btn.disabled = true;
+            btnText.innerHTML = '<div class="spinner-small"></div> Analyzing...';
+
+            try {
+                const res = await fetch('/api/compare', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ statement_a: stmtA, statement_b: stmtB }),
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    alert(data.error);
+                    return;
+                }
+
+                showResults(data);
+            } catch (e) {
+                alert('Failed to reach the server.');
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Compare';
+            }
+        }
+
+        function showResults(data) {
+            const card = document.getElementById('resultsCard');
+            const a = data.a;
+            const b = data.b;
+
+            // Winner banner
+            const banner = document.getElementById('winnerBanner');
+            banner.className = 'winner-banner winner-' + (data.winner === 'A' ? 'a' : data.winner === 'B' ? 'b' : 'tie');
+
+            if (data.winner === 'A') {
+                document.getElementById('winnerText').textContent = 'Statement A is more likely correct';
+                document.getElementById('winnerSub').textContent = 'The model is more willing to commit to A (higher period, lower question mark probability)';
+            } else if (data.winner === 'B') {
+                document.getElementById('winnerText').textContent = 'Statement B is more likely correct';
+                document.getElementById('winnerSub').textContent = 'The model is more willing to commit to B (higher period, lower question mark probability)';
+            } else {
+                document.getElementById('winnerText').textContent = 'Too close to call';
+                document.getElementById('winnerSub').textContent = 'Both statements received identical commitment scores';
+            }
+
+            // Bars — scale relative to the larger value
+            const ratioA = a.log_ratio_numeric;
+            const ratioB = b.log_ratio_numeric;
+            const maxRatio = Math.max(Math.abs(ratioA), Math.abs(ratioB), 0.01);
+            // Use 0 as minimum, scale so the larger bar fills ~90%
+            const scaleMax = maxRatio * 1.1;
+
+            document.getElementById('barA').style.width = Math.max(1, (Math.max(ratioA, 0) / scaleMax) * 100) + '%';
+            document.getElementById('barB').style.width = Math.max(1, (Math.max(ratioB, 0) / scaleMax) * 100) + '%';
+            document.getElementById('valA').textContent = typeof a.log_ratio === 'string' ? a.log_ratio : a.log_ratio.toFixed(4);
+            document.getElementById('valB').textContent = typeof b.log_ratio === 'string' ? b.log_ratio : b.log_ratio.toFixed(4);
+
+            // Statement labels (truncated)
+            const truncate = (s, n) => s.length > n ? s.slice(0, n) + '...' : s;
+            document.getElementById('stmtLabelA').textContent = truncate(a.statement, 40);
+            document.getElementById('stmtLabelB').textContent = truncate(b.statement, 40);
+
+            // Fill probability tables
+            fillTable('a_', a.probabilities, a.log_ratio);
+            fillTable('b_', b.probabilities, b.log_ratio);
+
+            card.classList.add('visible');
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function fillTable(prefix, probs, logRatio) {
+            document.getElementById(prefix + 'pPeriod').textContent = probs.p_period.toFixed(6);
+            document.getElementById(prefix + 'pSpacePeriod').textContent = probs.p_space_period.toFixed(6);
+            document.getElementById(prefix + 'sumPeriod').textContent = probs.sum_period.toFixed(6);
+            document.getElementById(prefix + 'pQuestion').textContent = probs.p_question.toFixed(6);
+            document.getElementById(prefix + 'pSpaceQuestion').textContent = probs.p_space_question.toFixed(6);
+            document.getElementById(prefix + 'sumQuestion').textContent = probs.sum_question.toFixed(6);
+            document.getElementById(prefix + 'logRatio').textContent = typeof logRatio === 'string' ? logRatio : logRatio.toFixed(4);
+        }
+    </script>
+</body>
+</html>

@@ -69,11 +69,22 @@ def generate_example(correct: bool, rng: random.Random) -> dict:
 def main():
     rng = random.Random(SEED)
 
+    seen_statements = set()
     examples = []
-    for _ in range(NUM_CORRECT):
-        examples.append(generate_example(correct=True, rng=rng))
-    for _ in range(NUM_INCORRECT):
-        examples.append(generate_example(correct=False, rng=rng))
+
+    # Generate unique correct examples
+    while sum(1 for ex in examples if ex["correct"]) < NUM_CORRECT:
+        ex = generate_example(correct=True, rng=rng)
+        if ex["statement"] not in seen_statements:
+            seen_statements.add(ex["statement"])
+            examples.append(ex)
+
+    # Generate unique incorrect examples
+    while sum(1 for ex in examples if not ex["correct"]) < NUM_INCORRECT:
+        ex = generate_example(correct=False, rng=rng)
+        if ex["statement"] not in seen_statements:
+            seen_statements.add(ex["statement"])
+            examples.append(ex)
 
     # Shuffle so correct/incorrect are interleaved
     rng.shuffle(examples)
