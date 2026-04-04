@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(wc -l /Users/fatherdomadious/projects/error-awareness-experiment/dataset/*.jsonl)",
+      "Bash(wc:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "WebFetch(domain:arxiv.org)",
+      "Read(//Users/fatherdomadious/.cache/huggingface/**)",
+      "Read(//Users/fatherdomadious/.huggingface/**)",
+      "Bash(git config:*)",
+      "Bash(pip3 install:*)",
+      "mcp__ide__executeCode",
+      "Bash(python:*)",
+      "Bash(cp /Users/fatherdomadious/projects/error-awareness-experiment/results/results/*.jsonl /Users/fatherdomadious/projects/error-awareness-experiment/results/)",
+      "Bash(cp -r /Users/fatherdomadious/projects/error-awareness-experiment/results/results/distributions/ /Users/fatherdomadious/projects/error-awareness-experiment/results/distributions/)"
+    ]
+  }
+}
