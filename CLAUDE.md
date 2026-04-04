@@ -17,6 +17,7 @@ python dataset/generate_arithmetic.py
 python dataset/generate_capitals.py
 python dataset/generate_currency.py
 python dataset/generate_language.py
+python dataset/generate_fever.py          # downloads FEVER from HuggingFace (requires `datasets` lib)
 
 # Run experiment for a single model (all args optional, shown with defaults)
 python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B --batch_size 16
@@ -37,6 +38,10 @@ python experiments/run_all_distributions.py   # 10 models, top_k=50
 # Analyze microexpressions (find most discriminative tokens)
 python analysis/analyze_microexpressions.py
 
+# Benchmark analysis (AUC-ROC, pairwise accuracy, optimal-threshold accuracy)
+python analysis/analyze_benchmark.py                  # defaults to --dataset fever
+python analysis/analyze_benchmark.py --dataset fever
+
 # Run the interactive error awareness detector (web UI)
 cd detector && python app.py              # Visit http://localhost:5000
 ```
@@ -46,7 +51,7 @@ cd detector && python app.py              # Visit http://localhost:5000
 The pipeline has three stages: **dataset generation** → **experiment** → **analysis**.
 
 ### Dataset Generation (`dataset/generate_*.py`)
-Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all datasets.
+Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution.
 
 ### Experiment (`experiments/run_commit_probability.py`)
 The core script. Loads a HuggingFace causal LM in bfloat16 with `trust_remote_code=True`, wraps each statement in `PROMPT_TEMPLATE`, does a single forward pass (no generation), and extracts P(".") from the next-token distribution via log-softmax. Uses left-padding (required for correct batched causal LM inference). Supports resume (appends to existing JSONL) and OOM fallback (drops to batch_size=1). Results go to `results/commit_probabilities_{model_label}.jsonl`.
@@ -61,6 +66,9 @@ Auto-discovers result files by globbing `results/commit_probabilities_*.jsonl`. 
 
 ### Microexpression Analysis (`analysis/analyze_microexpressions.py`)
 Auto-discovers from `results/distributions/token_dist_*.jsonl`. Computes per-token discriminative metrics (Cohen's d, mean difference, frequency shift) to find tokens whose probability shifts most between correct and incorrect statements. Generates ranked tables, per-model bar charts, per-token distribution histograms, per-model CSVs, and cross-model heatmaps. Outputs to `plots/microexpressions/`.
+
+### Benchmark Analysis (`analysis/analyze_benchmark.py`)
+Computes classification metrics (AUC-ROC, pairwise accuracy, optimal-threshold accuracy via Youden's J) on commit probability results for a specified dataset (default: FEVER). Auto-discovers from `results/commit_probabilities_*.jsonl`. Generates ROC curves (all models on one figure), AUC comparison bar charts, and a metrics CSV. Outputs to `plots/benchmark/`.
 
 
 ### Interactive Detector (`detector/`)
