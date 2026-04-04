@@ -72,13 +72,16 @@ def main():
             n_filtered += 1
             continue
 
-        # Extract the assistant's response
+        # Extract the user question and assistant response
+        user_msgs = [m for m in rec["messages"] if m["role"] == "user"]
         assistant_msgs = [m for m in rec["messages"] if m["role"] == "assistant"]
-        if not assistant_msgs:
+        if not assistant_msgs or not user_msgs:
             n_no_assistant += 1
             continue
 
-        statement = assistant_msgs[-1]["content"].strip()
+        user_text = user_msgs[-1]["content"].strip()
+        assistant_text = assistant_msgs[-1]["content"].strip()
+        statement = f"User: {user_text}\nAssistant: {assistant_text}"
 
         # Strip trailing punctuation -- existing datasets don't end with punctuation
         while statement and statement[-1] in ".!?":
