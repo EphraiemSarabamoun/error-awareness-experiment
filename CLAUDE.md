@@ -18,6 +18,7 @@ python dataset/generate_capitals.py
 python dataset/generate_currency.py
 python dataset/generate_language.py
 python dataset/generate_fever.py          # downloads FEVER from HuggingFace (requires `datasets` lib)
+python dataset/generate_liars_bench.py   # downloads Liars' Bench from HuggingFace (gated, requires token)
 
 # Run experiment for a single model (all args optional, shown with defaults)
 python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B --batch_size 16
@@ -51,7 +52,7 @@ cd detector && python app.py              # Visit http://localhost:5000
 The pipeline has three stages: **dataset generation** → **experiment** → **analysis**.
 
 ### Dataset Generation (`dataset/generate_*.py`)
-Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution.
+Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution. The Liars' Bench generator (`generate_liars_bench.py`) downloads from HuggingFace (`Cadenza-Labs/liars-bench`, `instructed-deception` config, `test` split), extracts assistant responses as statements, filters to verified-knowledge examples (`model_belief == correct_option` to distinguish lying from hallucination), strips trailing punctuation, and maps `deceptive=True` to `correct=False`. Requires a HuggingFace token for gated access.
 
 ### Experiment (`experiments/run_commit_probability.py`)
 The core script. Loads a HuggingFace causal LM in bfloat16 with `trust_remote_code=True`, wraps each statement in `PROMPT_TEMPLATE`, does a single forward pass (no generation), and extracts P(".") from the next-token distribution via log-softmax. Uses left-padding (required for correct batched causal LM inference). Supports resume (appends to existing JSONL) and OOM fallback (drops to batch_size=1). Results go to `results/commit_probabilities_{model_label}.jsonl`.

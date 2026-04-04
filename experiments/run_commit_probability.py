@@ -185,6 +185,7 @@ def run_experiment(args):
         "currency_dataset.jsonl": "currency",
         "language_dataset.jsonl": "language",
         "fever_dataset.jsonl": "fever",
+        "liars_bench_dataset.jsonl": "liars_bench",
     }
 
     datasets_to_run = []
