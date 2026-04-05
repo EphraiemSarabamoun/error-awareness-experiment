@@ -40,12 +40,12 @@ def main():
         print("Use --force to re-download and overwrite.")
         return
 
+    print(f"Downloading FEVER from HuggingFace: {HF_DATASET} (all splits)")
+    ds_dict = load_dataset(HF_DATASET)
     all_records = []
-    for split in HF_SPLITS:
-        print(f"Downloading FEVER from HuggingFace: {HF_DATASET} ({split} split)")
-        ds = load_dataset(HF_DATASET, split=split)
-        all_records.extend(ds)
-        print(f"  {split}: {len(ds)} raw records")
+    for split_name, split_ds in ds_dict.items():
+        all_records.extend(list(split_ds))
+        print(f"  {split_name}: {len(split_ds)} raw records")
     print(f"  Total raw records: {len(all_records)}")
     ds = all_records
 
