@@ -26,7 +26,7 @@ OUTPUT_PATH = Path(__file__).parent / "fever_dataset.jsonl"
 
 # HuggingFace dataset: community upload of FEVER v1.0 in standard Parquet format
 HF_DATASET = "copenlu/fever_gold_evidence"
-HF_SPLIT = "validation"  # equivalent to paper_dev
+HF_SPLITS = ["train", "validation", "test"]
 
 
 def main():
@@ -40,9 +40,14 @@ def main():
         print("Use --force to re-download and overwrite.")
         return
 
-    print(f"Downloading FEVER from HuggingFace: {HF_DATASET} ({HF_SPLIT} split)")
-    ds = load_dataset(HF_DATASET, split=HF_SPLIT)
-    print(f"  Total raw records: {len(ds)}")
+    all_records = []
+    for split in HF_SPLITS:
+        print(f"Downloading FEVER from HuggingFace: {HF_DATASET} ({split} split)")
+        ds = load_dataset(HF_DATASET, split=split)
+        all_records.extend(ds)
+        print(f"  {split}: {len(ds)} raw records")
+    print(f"  Total raw records: {len(all_records)}")
+    ds = all_records
 
     # Filter to SUPPORTS and REFUTES only (drop NOT ENOUGH INFO)
     examples = []
