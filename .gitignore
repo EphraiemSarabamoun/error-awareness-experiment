@@ -1,2 +1,7 @@
-results/distributions/
-results_liars_v2/distributions/
+results/
+results_liars_v2/
+plots/
+plots_old/
+__pycache__/
+*.pyc
+.DS_Store
