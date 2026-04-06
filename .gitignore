@@ -1,5 +1,7 @@
 results/
 results_liars_v2/
+results_merged (old)/
+results (old)/
 plots/
 plots_old/
 __pycache__/
