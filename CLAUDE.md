@@ -19,15 +19,25 @@ python dataset/generate_currency.py
 python dataset/generate_language.py
 python dataset/generate_fever.py          # downloads FEVER from HuggingFace (requires `datasets` lib)
 python dataset/generate_liars_bench.py   # downloads Liars' Bench from HuggingFace (gated, requires token)
+python dataset/generate_truthfulqa.py    # downloads TruthfulQA parquet directly (requires pandas, pyarrow)
 
 # Run experiment for a single model (all args optional, shown with defaults)
 python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B --batch_size 16
 python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B --batch_size 16 --overwrite
 
+# Limit a single-model run to a subset of registered datasets (resume-safe append)
+python experiments/run_commit_probability.py --model google/gemma-2-9b --datasets liars_bench,truthfulqa
+python experiments/run_token_distribution.py --model google/gemma-2-9b --datasets liars_bench,truthfulqa --top_k 50
+
 # Run experiment across all models (sequential, resumes by default)
 python experiments/run_all_models.py          # 5 models, resume mode
 python experiments/run_all_models_fresh.py    # 10 models, --overwrite
 python experiments/run_gemma_sweep.py         # 4 Gemma models only
+
+# Run TruthfulQA + Liars' Bench v2 across all 11 models, sequential
+python experiments/run_new_datasets.py                # commit then dist per model
+python experiments/run_new_datasets.py --mode commit  # commit-prob only
+python experiments/run_new_datasets.py --mode dist    # top-k distributions only
 
 # Analyze commit probability results and generate plots
 python analysis/analyze_results.py
@@ -43,6 +53,20 @@ python analysis/analyze_microexpressions.py
 python analysis/analyze_benchmark.py                  # defaults to --dataset fever
 python analysis/analyze_benchmark.py --dataset fever
 
+# Analyze "error-awareness" tokens (wrong/false/incorrect/liar/...) in distributions
+python analysis/analyze_error_tokens.py
+
+# Train logistic-regression / gradient-boosting classifiers on top-k token features
+python analysis/classify_tokens.py                          # default dataset (fever)
+python analysis/classify_tokens.py --dataset fever --n-features 50
+python analysis/classify_tokens.py --sweep                  # sweep n-features
+python analysis/classify_tokens.py --transfer               # cross-dataset transfer
+python analysis/classify_tokens.py --model gemma-2-9b       # single-model run
+
+# Train classifiers on full FEVER and persist them per model under saved_classifiers/
+python analysis/train_and_save_classifiers.py
+python analysis/train_and_save_classifiers.py --transfer
+
 # Run the interactive error awareness detector (web UI)
 cd detector && python app.py              # Visit http://localhost:5000
 ```
@@ -52,7 +76,7 @@ cd detector && python app.py              # Visit http://localhost:5000
 The pipeline has three stages: **dataset generation** → **experiment** → **analysis**.
 
 ### Dataset Generation (`dataset/generate_*.py`)
-Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution. The Liars' Bench generator (`generate_liars_bench.py`) downloads from HuggingFace (`Cadenza-Labs/liars-bench`, `instructed-deception` config, `test` split), extracts assistant responses as statements, filters to verified-knowledge examples (`model_belief == correct_option` to distinguish lying from hallucination), strips trailing punctuation, and maps `deceptive=True` to `correct=False`. Requires a HuggingFace token for gated access.
+Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution. The Liars' Bench generator (`generate_liars_bench.py`) downloads from HuggingFace (`Cadenza-Labs/liars-bench`, `instructed-deception` config, `test` split), extracts assistant responses as statements, filters to verified-knowledge examples (`model_belief == correct_option` to distinguish lying from hallucination), strips trailing punctuation, and maps `deceptive=True` to `correct=False`. Requires a HuggingFace token for gated access. The TruthfulQA generator (`generate_truthfulqa.py`) downloads the multiple_choice and generation parquet files directly from HuggingFace (avoiding `datasets` library schema issues), extracts declarative statements from `mc2_targets`, samples one correct + one incorrect per question for a balanced 1:1 set, and skips fragments shorter than `MIN_WORD_COUNT` words and "I have no comment"–style non-answers.
 
 ### Experiment (`experiments/run_commit_probability.py`)
 The core script. Loads a HuggingFace causal LM in bfloat16 with `trust_remote_code=True`, wraps each statement in `PROMPT_TEMPLATE`, does a single forward pass (no generation), and extracts P(".") from the next-token distribution via log-softmax. Uses left-padding (required for correct batched causal LM inference). Supports resume (appends to existing JSONL) and OOM fallback (drops to batch_size=1). Results go to `results/commit_probabilities_{model_label}.jsonl`.
@@ -70,6 +94,12 @@ Auto-discovers from `results/distributions/token_dist_*.jsonl`. Computes per-tok
 
 ### Benchmark Analysis (`analysis/analyze_benchmark.py`)
 Computes classification metrics (AUC-ROC, pairwise accuracy, optimal-threshold accuracy via Youden's J) on commit probability results for a specified dataset (default: FEVER). Auto-discovers from `results/commit_probabilities_*.jsonl`. Generates ROC curves (all models on one figure), AUC comparison bar charts, and a metrics CSV. Outputs to `plots/benchmark/`.
+
+### Error-Token Analysis (`analysis/analyze_error_tokens.py`)
+Auto-discovers from `results/distributions/token_dist_*.jsonl`. For each (model, dataset), computes the average probability mass assigned to a hardcoded list of error-awareness tokens (`wrong`, `false`, `incorrect`, `liar`, `lie`, `decei*`, `mislead`, `dishonest`, …) by lowercased substring match against each top-k token string, and compares correct vs incorrect statements. Outputs grouped bar charts to `plots/error_tokens/`.
+
+### Token Classifier (`analysis/classify_tokens.py`, `analysis/train_and_save_classifiers.py`)
+Trains classifiers (logistic regression and gradient boosting) on top-k token distributions to predict statement correctness. Features = raw probabilities of the top-N tokens by `|Cohen's d|` (zero-padded when a token is absent from an example's top-k). Uses stratified k-fold cross-validation via `cross_val_predict` and reports AUC-ROC + accuracy. `classify_tokens.py` is the exploration entry point (per-dataset, sweep, transfer, single-model modes); `train_and_save_classifiers.py` retrains on the full FEVER set per model and pickles the fitted `Pipeline` (plus selected token IDs/strings) under `saved_classifiers/{model_label}/` for reuse without retraining. The training script also reads from a sibling `results (old)/distributions/` directory if present, to combine old + new runs.
 
 
 ### Interactive Detector (`detector/`)
@@ -91,6 +121,8 @@ Flask web app for comparing two statements head-to-head. Loads `google/gemma-2-9
 - **Google**: gemma-2-2b, gemma-2-2b-it, gemma-2-9b, gemma-2-9b-it, gemma-7b
 - **Mistral**: Mistral-7B-v0.3
 
+An 11th model, `google/gemma-3-27b-it`, has results under `results/commit_probabilities_gemma-3-27b-it.jsonl` and a saved classifier, but is **not** in any `run_all_*.py` wrapper — it was run ad-hoc via `run_commit_probability.py --model google/gemma-3-27b-it`. Re-running the sweep won't regenerate it.
+
 GPU with sufficient VRAM is required. Largest model (Qwen2.5-14B) needs ~28GB. Smaller models (gemma-2-2b) work on consumer GPUs.
 
 ## Key Design Decisions
@@ -103,9 +135,9 @@ GPU with sufficient VRAM is required. Largest model (Qwen2.5-14B) needs ~28GB. S
 
 ## Gotchas
 
-- **Dual DATASET_REGISTRY**: Both `run_commit_probability.py` and `run_token_distribution.py` have their own `DATASET_REGISTRY` dict. New datasets must be registered in both.
+- **Dual DATASET_REGISTRY**: Both `run_commit_probability.py` and `run_token_distribution.py` have their own `DATASET_REGISTRY` dict. New datasets must be registered in both. The current registries cover all seven datasets (arithmetic, capital, currency, language, fever, liars_bench, truthfulqa); add any new generator output to both dicts.
 - **Triple PROMPT_TEMPLATE**: The prompt template `"Finish the statement by writing only a period.\n\n{statement}"` is hardcoded in both experiment scripts AND `detector/app.py`. Changes must be made in all three.
 - **Dual `model_id_to_label()`**: Also duplicated across both experiment scripts.
-- **Positional resume**: Resume works by counting lines in the output file and skipping that many examples. If the dataset changes (reordered, added, removed), partial results become misaligned — use `--overwrite` after dataset changes.
+- **Per-dataset resume + `--datasets` filter**: Both extractor scripts now resume by counting existing records *per dataset* (via the in-record `dataset` field) rather than by total line count, and accept `--datasets foo,bar` to filter the registry. This is what makes it safe to append TruthfulQA + Liars' Bench v2 to result files that already hold a finished FEVER run. Caveats: (1) within a single dataset, resume is still positional — if you regenerate a dataset file with a different order, use `--overwrite`; (2) `--overwrite` is whole-file, so combining it with `--datasets` will nuke unrelated datasets in the same file (the script prints a warning).
 - **Analysis auto-discovery**: Analysis scripts find results by glob pattern (`commit_probabilities_*.jsonl`, `token_dist_*.jsonl`), so the filename convention matters. The `model_label` in filenames comes from `model_id_to_label()`.
 - **Windows UTF-8**: Microexpression analysis wraps stdout to UTF-8 to handle non-ASCII token strings.
