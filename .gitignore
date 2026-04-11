@@ -4,6 +4,15 @@ results_merged (old)/
 results (old)/
 plots/
 plots_old/
+plots_liars_v2/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Editor / env / scratch
+.venv/
+venv/
+.env
+*.swp
+.idea/
+.vscode/

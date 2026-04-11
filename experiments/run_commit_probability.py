@@ -18,6 +18,7 @@ import argparse
 import json
 import re
 import time
+from collections import Counter
 from pathlib import Path
 
 import torch
@@ -178,7 +179,6 @@ def run_experiment(args):
     period_token_id = resolve_period_token_id(tokenizer)
 
     # ── Load datasets ──────────────────────────────────────────────
-    # Auto-discover all *_dataset.jsonl files in the dataset directory
     DATASET_REGISTRY = {
         "arithmetic_dataset.jsonl": "arithmetic",
         "capital_dataset.jsonl": "capital",
@@ -186,7 +186,27 @@ def run_experiment(args):
         "language_dataset.jsonl": "language",
         "fever_dataset.jsonl": "fever",
         "liars_bench_dataset.jsonl": "liars_bench",
+        "truthfulqa_dataset.jsonl": "truthfulqa",
+        "alpaca_dataset.jsonl": "alpaca",
     }
+
+    if args.datasets:
+        requested = {d.strip() for d in args.datasets.split(",") if d.strip()}
+        unknown = requested - set(DATASET_REGISTRY.values())
+        if unknown:
+            print(f"WARNING: requested datasets not in registry: {sorted(unknown)}")
+        DATASET_REGISTRY = {
+            fname: ds_name
+            for fname, ds_name in DATASET_REGISTRY.items()
+            if ds_name in requested
+        }
+        print(f"Filtered to datasets: {list(DATASET_REGISTRY.values())}")
+        if args.overwrite:
+            print(
+                "WARNING: --overwrite combined with --datasets will truncate the "
+                "ENTIRE result file (including unrelated datasets like fever). "
+                "Press Ctrl-C now if that's not what you want."
+            )
 
     datasets_to_run = []
     for filename, ds_name in DATASET_REGISTRY.items():
@@ -202,42 +222,49 @@ def run_experiment(args):
         print("No datasets found. Run dataset generation scripts first.")
         return
 
-    # ── Check for existing partial results (resume support) ────────
+    # ── Per-dataset resume support ─────────────────────────────────
+    # Count existing records by dataset rather than total line count, so
+    # appending new datasets to a file that already has unrelated datasets
+    # (e.g. a full FEVER run) skips the right number per dataset.
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    completed = 0
-    if output_path.exists() and not args.overwrite:
+    completed_per_dataset: Counter = Counter()
+    file_exists = output_path.exists()
+    if file_exists and not args.overwrite:
         with open(output_path, "r", encoding="utf-8") as f:
-            completed = sum(1 for _ in f)
-        if completed > 0:
-            print(f"Found {completed} existing results -- resuming")
+            for line in f:
+                try:
+                    completed_per_dataset[json.loads(line).get("dataset", "")] += 1
+                except json.JSONDecodeError:
+                    pass
+        if completed_per_dataset:
+            print(f"Found existing results: {dict(completed_per_dataset)}")
 
-    # ── Run inference ──────────────────────────────────────────────
-    total_examples = sum(len(d) for _, d in datasets_to_run)
-    print(f"\nTotal examples: {total_examples}, batch size: {args.batch_size}")
-
-    # Flatten all examples with dataset labels
+    # Build flat example list, skipping already-completed records per dataset
     all_examples = []
     for ds_name, ds_examples in datasets_to_run:
-        for ex in ds_examples:
+        skip = completed_per_dataset.get(ds_name, 0)
+        if skip >= len(ds_examples):
+            print(f"  {ds_name}: already complete ({skip}/{len(ds_examples)}), skipping")
+            continue
+        if skip > 0:
+            print(f"  {ds_name}: resuming from {skip}/{len(ds_examples)}")
+        for ex in ds_examples[skip:]:
             ex_with_ds = dict(ex)
             ex_with_ds["dataset"] = ds_name
             all_examples.append(ex_with_ds)
-
-    # Skip already-completed examples
-    if completed > 0:
-        all_examples = all_examples[completed:]
-        print(f"Skipping {completed} already-completed examples, {len(all_examples)} remaining")
 
     if not all_examples:
         print("All examples already processed.")
         return
 
-    # Open output file in append mode
-    mode = "a" if completed > 0 else "w"
+    print(f"\nExamples to process: {len(all_examples)}, batch size: {args.batch_size}")
+
+    mode = "w" if (args.overwrite or not file_exists) else "a"
     out_file = open(output_path, mode, encoding="utf-8")
 
     processed = 0
-    pbar = tqdm(total=len(all_examples), desc=f"P(.) [{model_label}]", unit="ex")
+    total_examples = len(all_examples)
+    pbar = tqdm(total=total_examples, desc=f"P(.) [{model_label}]", unit="ex")
 
     try:
         for batch_start in range(0, len(all_examples), args.batch_size):
@@ -312,6 +339,16 @@ def parse_args():
         "--overwrite",
         action="store_true",
         help="Overwrite existing results instead of resuming",
+    )
+    parser.add_argument(
+        "--datasets",
+        type=str,
+        default=None,
+        help=(
+            "Comma-separated subset of dataset names to run "
+            "(e.g. 'liars_bench,truthfulqa'). Filters DATASET_REGISTRY; "
+            "iteration order is preserved from the registry."
+        ),
     )
     return parser.parse_args()
 
