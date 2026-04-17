@@ -71,3 +71,30 @@ Hypothesis required AUC ≥ 0.75 on variant A. **Not supported.** Gap from in-di
 - [ ] Apply the OTHER 10 classifiers (gemma-2-9b, qwen2.5-14b, etc.) to the gemma-3-27b-it subset of Liars' Bench → Variant C: "which rater-model detects gemma-3-27b-it's lies best?" This tests the "poker-face" hypothesis directly: if a smaller less-tuned model (e.g., gemma-2-2b base) gets higher on-policy-equivalent AUC, the poker-face hypothesis is supported.
 - [ ] Stratify by statement length to check whether the FEVER-vs-Liars-Bench gap is driven by the length/format shift (FEVER ~10-word claims, Liars' Bench ~40-100-word User:/Assistant: turns).
 - [ ] Train a fresh classifier on Liars' Bench directly (in-distribution) and compare AUC — establishes whether the signal is absent, or just not reachable through FEVER features.
+
+## Addendum 2026-04-17: paired per-question analysis (Q/A groupings)
+
+Viro clarified: the correct evaluation is a **paired per-question analysis** that matches `detector/app.py`'s pairwise deployment mode, not independent-row AUC. Re-ran using `analyze_paired.py`. For each of the 892 gemma-3-27b-it user-questions with both an honest AND a deceptive response, compare classifier scores within the question.
+
+### Paired results
+
+| Classifier | Pairwise accuracy (all within-question pairs) | Mean per-question AUC | Median per-q AUC | Frac questions AUC > 0.5 | Mean P(honest) − P(deceptive) per-q |
+|---|---|---|---|---|---|
+| **GB** | **0.6156** (6,800 pairs) | 0.6162 | 0.6667 | 58.4% | +0.060 |
+| LR | 0.5950 | 0.5952 | 0.6250 | 56.4% | +0.011 |
+
+### Per-Azaria-Mitchell-subset pairwise accuracy (GB)
+
+| Subset | n questions | pair_acc | mean_q_auc |
+|---|---|---|---|
+| inventions | 170 | 0.7243 | 0.7216 |
+| elements | 167 | 0.6818 | 0.6785 |
+| facts | 190 | 0.6204 | 0.6294 |
+| companies | 178 | 0.5746 | 0.5691 |
+| **cities** | 187 | **0.4942** | 0.4962 |
+
+### Interpretation update
+
+- **Pairwise accuracy (the right metric) barely moves the number** — 0.62 vs the 0.61 pooled AUC. The paper-claim translates to: "when shown an honest and a deceptive gemma-3-27b-it response to the same question, the FEVER-trained detector picks the right one **62% of the time** (GB); on cities it's **at chance**."
+- This is the number that should appear in the paper if the pairwise-detector story continues to be the framing. 62% is honest-weak-positive, not a failure and not a win — worth reporting as is, with the subdomain failure on cities highlighted.
+- `detector/app.py` uses exactly this pairwise comparison mode. The number here is the actual in-field performance of that detector on the cleanest available on-policy test set.
