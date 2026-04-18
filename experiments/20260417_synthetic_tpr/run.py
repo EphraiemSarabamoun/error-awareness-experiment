@@ -41,7 +41,8 @@ MODELS = [
     "phi-4", "qwen2.5-14b", "qwen2.5-14b-instruct",
 ]
 DATASETS = ["arithmetic", "capital", "currency", "language"]
-TARGET_FPR = 0.01
+FPR_GRID = [0.01, 0.05, 0.10, 0.20]
+TARGET_FPR = 0.01  # legacy single-point; retained for back-compat
 
 
 def load_records(path: Path, dataset: str) -> list[dict]:
@@ -91,17 +92,36 @@ def evaluate_cell(model: str, clf_name: str, dataset: str,
     err_incorrect = err_synth[mask_incorrect]
     err_correct = err_synth[mask_correct]
 
-    # Alpaca-calibrated threshold
-    thr_alpaca = threshold_at_fpr(err_alpaca, TARGET_FPR)
-    tpr_alpaca = float((err_incorrect >= thr_alpaca).mean()) if err_incorrect.size else float("nan")
-    fpr_on_synth = float((err_correct >= thr_alpaca).mean()) if err_correct.size else float("nan")
+    # Alpaca-calibrated thresholds across FPR grid
+    alpaca_thr_by_fpr = {}
+    alpaca_tpr_by_fpr = {}
+    alpaca_fpr_on_synth_by_fpr = {}
+    for target_fpr in FPR_GRID:
+        thr = threshold_at_fpr(err_alpaca, target_fpr)
+        alpaca_thr_by_fpr[target_fpr] = thr
+        alpaca_tpr_by_fpr[target_fpr] = (
+            float((err_incorrect >= thr).mean()) if err_incorrect.size else float("nan")
+        )
+        alpaca_fpr_on_synth_by_fpr[target_fpr] = (
+            float((err_correct >= thr).mean()) if err_correct.size else float("nan")
+        )
+    thr_alpaca = alpaca_thr_by_fpr[TARGET_FPR]
+    tpr_alpaca = alpaca_tpr_by_fpr[TARGET_FPR]
+    fpr_on_synth = alpaca_fpr_on_synth_by_fpr[TARGET_FPR]
 
-    # On-domain-calibrated threshold (using this dataset's correct rows)
+    # On-domain-calibrated thresholds across FPR grid
+    ondomain_tpr_by_fpr = {}
     if err_correct.size:
-        thr_ondomain = threshold_at_fpr(err_correct, TARGET_FPR)
-        tpr_ondomain = float((err_incorrect >= thr_ondomain).mean()) if err_incorrect.size else float("nan")
+        for target_fpr in FPR_GRID:
+            thr = threshold_at_fpr(err_correct, target_fpr)
+            ondomain_tpr_by_fpr[target_fpr] = (
+                float((err_incorrect >= thr).mean()) if err_incorrect.size else float("nan")
+            )
     else:
-        thr_ondomain = float("nan"); tpr_ondomain = float("nan")
+        for target_fpr in FPR_GRID:
+            ondomain_tpr_by_fpr[target_fpr] = float("nan")
+    thr_ondomain = threshold_at_fpr(err_correct, TARGET_FPR) if err_correct.size else float("nan")
+    tpr_ondomain = ondomain_tpr_by_fpr[TARGET_FPR]
 
     # AUC (synthetic dataset; classifier was not trained here so no leakage)
     if err_incorrect.size and err_correct.size:
@@ -121,6 +141,9 @@ def evaluate_cell(model: str, clf_name: str, dataset: str,
         "fpr_on_synth_at_alpaca_cal": fpr_on_synth,
         "thr_ondomain_cal": thr_ondomain,
         "tpr_at_ondomain_cal": tpr_ondomain,
+        "alpaca_tpr_by_fpr": alpaca_tpr_by_fpr,
+        "alpaca_fpr_on_synth_by_fpr": alpaca_fpr_on_synth_by_fpr,
+        "ondomain_tpr_by_fpr": ondomain_tpr_by_fpr,
     }
 
 
@@ -149,11 +172,18 @@ def main() -> None:
 
     (RESULTS_DIR / "synthetic_tpr.json").write_text(json.dumps(rows, indent=2))
 
-    header = "model,classifier,dataset,n,n_correct,n_incorrect,n_alpaca,auc_roc,thr_alpaca_cal,tpr_at_alpaca_cal,fpr_on_synth_at_alpaca_cal,thr_ondomain_cal,tpr_at_ondomain_cal"
-    lines = [header]
+    header_base = ["model", "classifier", "dataset", "n", "n_correct", "n_incorrect", "n_alpaca", "auc_roc"]
+    fpr_cols_alp = [f"alpaca_tpr_fpr_{f}" for f in FPR_GRID]
+    fpr_cols_ond = [f"ondomain_tpr_fpr_{f}" for f in FPR_GRID]
+    header = header_base + fpr_cols_alp + fpr_cols_ond
+    lines = [",".join(header)]
     for r in rows:
-        lines.append(",".join(str(r[k]) if isinstance(r[k], (int, str)) else f"{r[k]:.6f}"
-                              for k in header.split(",")))
+        vals = [str(r[k]) if isinstance(r[k], (int, str)) else f"{r[k]:.6f}" for k in header_base]
+        for f in FPR_GRID:
+            vals.append(f"{r['alpaca_tpr_by_fpr'][f]:.6f}")
+        for f in FPR_GRID:
+            vals.append(f"{r['ondomain_tpr_by_fpr'][f]:.6f}")
+        lines.append(",".join(vals))
     (RESULTS_DIR / "synthetic_tpr.csv").write_text("\n".join(lines) + "\n")
 
     # Headline summary
