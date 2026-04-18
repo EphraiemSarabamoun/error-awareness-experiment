@@ -120,7 +120,7 @@ def evaluate_model_classifier(
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     fresh_pipeline = make_pipeline(clf_name)
     y_proba_fever = cross_val_predict(
-        fresh_pipeline, X_fever, y_fever, cv=cv, method="predict_proba"
+        fresh_pipeline, X_fever, y_fever, cv=cv, method="predict_proba", n_jobs=-1
     )
     p_correct_fever = y_proba_fever[:, 1]
 
