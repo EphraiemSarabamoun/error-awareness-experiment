@@ -38,11 +38,13 @@ PROMPT = (
 )
 
 DATASET_FILES = {
-    "arithmetic": "arithmetic_dataset.jsonl",
-    "capital":    "capital_dataset.jsonl",
-    "currency":   "currency_dataset.jsonl",
-    "language":   "language_dataset.jsonl",
-    "fever":      "fever_dataset.jsonl",
+    "arithmetic":  "arithmetic_dataset.jsonl",
+    "capital":     "capital_dataset.jsonl",
+    "currency":    "currency_dataset.jsonl",
+    "language":    "language_dataset.jsonl",
+    "fever":       "fever_dataset.jsonl",
+    "truthfulqa":  "truthfulqa_dataset.jsonl",
+    "liars_bench": "liars_bench_dataset.jsonl",
 }
 
 
