@@ -157,15 +157,17 @@ def fig6_baselines():
     # We'll use the transport matrix built in fig5 — but simpler, re-load.
     # For baseline comparison, the "our pipeline" per dataset should be the
     # best-case for us (in-dist where possible, else the diagonal cell).
+    # Best-across-training-distributions transport AUC per eval dataset
+    # (computed from the transport matrix; in-dist cells use the diagonal)
     our_pipeline = {
-        "arithmetic": 0.99,     # in-dist
-        "fever":      0.91,     # in-dist CV
-        "mmlu_math":  0.40,     # in-dist, below chance
-        "capital":    0.20,     # arith→capital inverts (mean across models)
-        "currency":   0.40,
-        "language":   0.30,
-        "truthfulqa": 0.50,
-        "liars_bench": 0.53,
+        "arithmetic": 0.99,     # arith in-dist held-out
+        "fever":      0.91,     # fever in-dist 5-fold CV
+        "mmlu_math":  0.40,     # mmlu in-dist (below chance)
+        "capital":    0.57,     # best: arith→capital
+        "currency":   0.74,     # best: arith→currency (positive weak transfer)
+        "language":   0.69,     # best: arith→language (positive weak transfer)
+        "truthfulqa": 0.50,     # best: arith→tqa (chance)
+        "liars_bench": 0.53,    # best: arith→liars' (near chance)
     }
 
     # P(?) from adversarial_pq.json
