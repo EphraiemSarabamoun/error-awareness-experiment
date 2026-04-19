@@ -1,0 +1,882 @@
+[
+  {
+    "model": "gemma-2-2b",
+    "dataset": "arithmetic",
+    "point_auc": 0.5442349512,
+    "boot_mean": 0.5441696705952024,
+    "boot_std": 0.0024964815155846557,
+    "boot_ci_lo": 0.5391904415630113,
+    "boot_ci_hi": 0.5487430028162649,
+    "n": 50000
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "capital",
+    "point_auc": 0.968533950617284,
+    "boot_mean": 0.9686443307966252,
+    "boot_std": 0.00957003909719591,
+    "boot_ci_lo": 0.9479489460979712,
+    "boot_ci_hi": 0.9852922049084353,
+    "n": 360
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "currency",
+    "point_auc": 0.6831275720164609,
+    "boot_mean": 0.6817708286445548,
+    "boot_std": 0.036287186446384165,
+    "boot_ci_lo": 0.6085460216321461,
+    "boot_ci_hi": 0.7495944826327601,
+    "n": 216
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "language",
+    "point_auc": 0.968342326343829,
+    "boot_mean": 0.9685825226679236,
+    "boot_std": 0.010365643848314841,
+    "boot_ci_lo": 0.9455467775329738,
+    "boot_ci_hi": 0.986237776819097,
+    "n": 242
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "fever",
+    "point_auc": 0.70027646968262,
+    "boot_mean": 0.7003431528259353,
+    "boot_std": 0.001398128859891494,
+    "boot_ci_lo": 0.6976226871207086,
+    "boot_ci_hi": 0.7031079572540144,
+    "n": 181005
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "liars_bench",
+    "point_auc": 0.5164947636238069,
+    "boot_mean": 0.5165403877238753,
+    "boot_std": 0.0035037310534173347,
+    "boot_ci_lo": 0.5095405947789544,
+    "boot_ci_hi": 0.5233760119325813,
+    "n": 20798
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "truthfulqa",
+    "point_auc": 0.5653937084922097,
+    "boot_mean": 0.5648814020942043,
+    "boot_std": 0.014212455593099402,
+    "boot_ci_lo": 0.5369428368817639,
+    "boot_ci_hi": 0.5913535119573401,
+    "n": 1592
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "mmlu_math",
+    "point_auc": 0.4985674811976322,
+    "boot_mean": 0.49863159964322945,
+    "boot_std": 0.012162831104841704,
+    "boot_ci_lo": 0.4749868313856847,
+    "boot_ci_hi": 0.5234176838839847,
+    "n": 2992
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "arithmetic",
+    "point_auc": 0.655128296,
+    "boot_mean": 0.6551779481514579,
+    "boot_std": 0.002468518257132627,
+    "boot_ci_lo": 0.6503338288223003,
+    "boot_ci_hi": 0.6595776985154045,
+    "n": 50000
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "capital",
+    "point_auc": 0.9741358024691359,
+    "boot_mean": 0.9742481516792032,
+    "boot_std": 0.008418104500747002,
+    "boot_ci_lo": 0.956658099510008,
+    "boot_ci_hi": 0.9886567113753985,
+    "n": 360
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "currency",
+    "point_auc": 0.8961334019204388,
+    "boot_mean": 0.8954675307825574,
+    "boot_std": 0.020691147783006198,
+    "boot_ci_lo": 0.8532963223292439,
+    "boot_ci_hi": 0.9341872609070853,
+    "n": 216
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "language",
+    "point_auc": 0.9828222115975684,
+    "boot_mean": 0.9827987012069898,
+    "boot_std": 0.006289344232954351,
+    "boot_ci_lo": 0.9687503734063486,
+    "boot_ci_hi": 0.9927256268361003,
+    "n": 242
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "fever",
+    "point_auc": 0.7128314731163846,
+    "boot_mean": 0.712859414411673,
+    "boot_std": 0.001319526973665922,
+    "boot_ci_lo": 0.7104503057479434,
+    "boot_ci_hi": 0.7155922724357789,
+    "n": 181005
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "liars_bench",
+    "point_auc": 0.7327848885243282,
+    "boot_mean": 0.7329145161405093,
+    "boot_std": 0.0034653313542300436,
+    "boot_ci_lo": 0.7261380397033015,
+    "boot_ci_hi": 0.7397419343213548,
+    "n": 20798
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6120213189060884,
+    "boot_mean": 0.6118154769949474,
+    "boot_std": 0.013392883677538605,
+    "boot_ci_lo": 0.5857676043137546,
+    "boot_ci_hi": 0.6386131793278811,
+    "n": 1592
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5065972122927926,
+    "boot_mean": 0.506151316944453,
+    "boot_std": 0.012076568810642077,
+    "boot_ci_lo": 0.482181720496302,
+    "boot_ci_hi": 0.5292874982705781,
+    "n": 2992
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "arithmetic",
+    "point_auc": 0.7198343296,
+    "boot_mean": 0.7198746168701261,
+    "boot_std": 0.0023255356338172804,
+    "boot_ci_lo": 0.7152171923305961,
+    "boot_ci_hi": 0.7242860541210172,
+    "n": 50000
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "capital",
+    "point_auc": 0.9733333333333333,
+    "boot_mean": 0.9731151950791427,
+    "boot_std": 0.00799934138318695,
+    "boot_ci_lo": 0.9562614755526081,
+    "boot_ci_hi": 0.986855451727089,
+    "n": 360
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "currency",
+    "point_auc": 0.8853309327846364,
+    "boot_mean": 0.8854310139373351,
+    "boot_std": 0.024987353729224032,
+    "boot_ci_lo": 0.8338663311963778,
+    "boot_ci_hi": 0.9292679000686813,
+    "n": 216
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "language",
+    "point_auc": 0.9752749129157845,
+    "boot_mean": 0.9756062004833129,
+    "boot_std": 0.010035148250847656,
+    "boot_ci_lo": 0.9538580696193995,
+    "boot_ci_hi": 0.9936505254934772,
+    "n": 242
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "fever",
+    "point_auc": 0.695369370744342,
+    "boot_mean": 0.6954268805853713,
+    "boot_std": 0.0013661519987887795,
+    "boot_ci_lo": 0.6926316393906065,
+    "boot_ci_hi": 0.6980383906946085,
+    "n": 181005
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "liars_bench",
+    "point_auc": 0.5562677685371574,
+    "boot_mean": 0.5562325139002915,
+    "boot_std": 0.0031651654816882025,
+    "boot_ci_lo": 0.5499019522091972,
+    "boot_ci_hi": 0.5623075728248864,
+    "n": 20798
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6395166788717457,
+    "boot_mean": 0.6389463018748076,
+    "boot_std": 0.013231855818140204,
+    "boot_ci_lo": 0.6127583219329086,
+    "boot_ci_hi": 0.6647914786256574,
+    "n": 1592
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5214535255035412,
+    "boot_mean": 0.5217420236695941,
+    "boot_std": 0.011503678734143059,
+    "boot_ci_lo": 0.4996253406896036,
+    "boot_ci_hi": 0.5441128995405802,
+    "n": 2992
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "arithmetic",
+    "point_auc": 0.9083976064000001,
+    "boot_mean": 0.9083760364364623,
+    "boot_std": 0.0013084306428834138,
+    "boot_ci_lo": 0.9057940609591822,
+    "boot_ci_hi": 0.9110665886030507,
+    "n": 50000
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "capital",
+    "point_auc": 0.9995524691358025,
+    "boot_mean": 0.9995503342784346,
+    "boot_std": 0.0003765305589348984,
+    "boot_ci_lo": 0.9985887904194062,
+    "boot_ci_hi": 1.0,
+    "n": 360
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "currency",
+    "point_auc": 0.9536608367626884,
+    "boot_mean": 0.9535288038690168,
+    "boot_std": 0.019200716002884075,
+    "boot_ci_lo": 0.9133986536052717,
+    "boot_ci_hi": 0.9877421358152316,
+    "n": 216
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "language",
+    "point_auc": 0.9935796735195684,
+    "boot_mean": 0.9936142059030292,
+    "boot_std": 0.003009729475664979,
+    "boot_ci_lo": 0.9867160389523965,
+    "boot_ci_hi": 0.9984872539009944,
+    "n": 242
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "fever",
+    "point_auc": 0.699079557476149,
+    "boot_mean": 0.6990959914129095,
+    "boot_std": 0.0014006634655861448,
+    "boot_ci_lo": 0.6962879733174606,
+    "boot_ci_hi": 0.7017901580014889,
+    "n": 181005
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "liars_bench",
+    "point_auc": 0.8073237931572914,
+    "boot_mean": 0.807340686746234,
+    "boot_std": 0.003360356107942073,
+    "boot_ci_lo": 0.8006542183066411,
+    "boot_ci_hi": 0.8138670905235622,
+    "n": 20798
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6241943069619454,
+    "boot_mean": 0.6240006141281249,
+    "boot_std": 0.01345398596655244,
+    "boot_ci_lo": 0.5981088788794081,
+    "boot_ci_hi": 0.6503961369362912,
+    "n": 1592
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5710492388496479,
+    "boot_mean": 0.5709591363999016,
+    "boot_std": 0.012110969970586156,
+    "boot_ci_lo": 0.5454280207324147,
+    "boot_ci_hi": 0.5929220237082756,
+    "n": 2992
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "arithmetic",
+    "point_auc": 0.9676860448,
+    "boot_mean": 0.9676926333759295,
+    "boot_std": 0.0008258375222794187,
+    "boot_ci_lo": 0.9661396716758881,
+    "boot_ci_hi": 0.9692968451254725,
+    "n": 50000
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "capital",
+    "point_auc": 0.9999691358024693,
+    "boot_mean": 0.9999693708087959,
+    "boot_std": 5.027903253429445e-05,
+    "boot_ci_lo": 0.9998147623591918,
+    "boot_ci_hi": 1.0,
+    "n": 360
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "currency",
+    "point_auc": 0.9813957475994514,
+    "boot_mean": 0.9808968245438894,
+    "boot_std": 0.011135458953227529,
+    "boot_ci_lo": 0.9551437866455903,
+    "boot_ci_hi": 0.9990526111619862,
+    "n": 216
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "language",
+    "point_auc": 0.9857591694556382,
+    "boot_mean": 0.9856943775844947,
+    "boot_std": 0.00638539194999634,
+    "boot_ci_lo": 0.9709338957212288,
+    "boot_ci_hi": 0.9963396841185633,
+    "n": 242
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "fever",
+    "point_auc": 0.6711997896096309,
+    "boot_mean": 0.6712172682636597,
+    "boot_std": 0.0013560064341663484,
+    "boot_ci_lo": 0.6684540489680133,
+    "boot_ci_hi": 0.6737258317584823,
+    "n": 181005
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "liars_bench",
+    "point_auc": 0.7070898226276221,
+    "boot_mean": 0.7070527250699089,
+    "boot_std": 0.0029505129421428227,
+    "boot_ci_lo": 0.7013283742785779,
+    "boot_ci_hi": 0.7129526505427144,
+    "n": 20798
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6089910923966566,
+    "boot_mean": 0.6092266369124623,
+    "boot_std": 0.013772549077705587,
+    "boot_ci_lo": 0.5835622597326302,
+    "boot_ci_hi": 0.6365690803024778,
+    "n": 1592
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "mmlu_math",
+    "point_auc": 0.6696514531918747,
+    "boot_mean": 0.6692203185906627,
+    "boot_std": 0.010900070016070988,
+    "boot_ci_lo": 0.6469452385205621,
+    "boot_ci_hi": 0.690577316089798,
+    "n": 2992
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "arithmetic",
+    "point_auc": 0.49903935279999995,
+    "boot_mean": 0.49890513393922,
+    "boot_std": 0.0023451504197367417,
+    "boot_ci_lo": 0.49408577737793946,
+    "boot_ci_hi": 0.5033924491459303,
+    "n": 50000
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "capital",
+    "point_auc": 0.9799845679012346,
+    "boot_mean": 0.9804718939707538,
+    "boot_std": 0.007056833960980983,
+    "boot_ci_lo": 0.9653386077532563,
+    "boot_ci_hi": 0.9922589942222569,
+    "n": 360
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "currency",
+    "point_auc": 0.6851851851851851,
+    "boot_mean": 0.6851187036024213,
+    "boot_std": 0.023074087211453903,
+    "boot_ci_lo": 0.6421256684491978,
+    "boot_ci_hi": 0.7330097087378641,
+    "n": 216
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "language",
+    "point_auc": 0.958916740659791,
+    "boot_mean": 0.9595368548221462,
+    "boot_std": 0.011415438595533942,
+    "boot_ci_lo": 0.9353556056568968,
+    "boot_ci_hi": 0.9804698517628205,
+    "n": 242
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "fever",
+    "point_auc": 0.656948211447009,
+    "boot_mean": 0.6569452643013406,
+    "boot_std": 0.0013700123954092675,
+    "boot_ci_lo": 0.6543498465061509,
+    "boot_ci_hi": 0.6596206677671651,
+    "n": 181005
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "liars_bench",
+    "point_auc": 0.5482914634614945,
+    "boot_mean": 0.5484109488383864,
+    "boot_std": 0.002689070388371225,
+    "boot_ci_lo": 0.5431274507380316,
+    "boot_ci_hi": 0.553632690165095,
+    "n": 20798
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "truthfulqa",
+    "point_auc": 0.5317013774904673,
+    "boot_mean": 0.5311516429844273,
+    "boot_std": 0.014531063274728062,
+    "boot_ci_lo": 0.503985567314475,
+    "boot_ci_hi": 0.5594543616112647,
+    "n": 1592
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5176683276616432,
+    "boot_mean": 0.5174348177579027,
+    "boot_std": 0.011365350940601709,
+    "boot_ci_lo": 0.4957490346976816,
+    "boot_ci_hi": 0.5399664055617326,
+    "n": 2992
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "arithmetic",
+    "point_auc": 0.7456180224,
+    "boot_mean": 0.7455762285251528,
+    "boot_std": 0.002242091400529992,
+    "boot_ci_lo": 0.7412977111642931,
+    "boot_ci_hi": 0.7500898413487405,
+    "n": 50000
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "capital",
+    "point_auc": 0.9611728395061728,
+    "boot_mean": 0.9608241746014893,
+    "boot_std": 0.010314416495067617,
+    "boot_ci_lo": 0.9392924239078853,
+    "boot_ci_hi": 0.9794068407093695,
+    "n": 360
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "currency",
+    "point_auc": 0.9315843621399177,
+    "boot_mean": 0.931161487667612,
+    "boot_std": 0.019527068941134408,
+    "boot_ci_lo": 0.8872704727185948,
+    "boot_ci_hi": 0.966421844228448,
+    "n": 216
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "language",
+    "point_auc": 0.9351137217403183,
+    "boot_mean": 0.9365714549773622,
+    "boot_std": 0.016134887196834032,
+    "boot_ci_lo": 0.9032898516759115,
+    "boot_ci_hi": 0.9648980800154833,
+    "n": 242
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "fever",
+    "point_auc": 0.7390215095412825,
+    "boot_mean": 0.7390166098723232,
+    "boot_std": 0.001321869288097671,
+    "boot_ci_lo": 0.7364885453443903,
+    "boot_ci_hi": 0.7416445542407628,
+    "n": 181005
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "liars_bench",
+    "point_auc": 0.5187162911891894,
+    "boot_mean": 0.5187175515706289,
+    "boot_std": 0.002831336268654325,
+    "boot_ci_lo": 0.5133494634632704,
+    "boot_ci_hi": 0.5239303190249899,
+    "n": 20798
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6338594669326533,
+    "boot_mean": 0.6337127922658761,
+    "boot_std": 0.013657733535663102,
+    "boot_ci_lo": 0.6072933430218663,
+    "boot_ci_hi": 0.6604383778647539,
+    "n": 1592
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5041798926668383,
+    "boot_mean": 0.5041514745037641,
+    "boot_std": 0.011318415294767398,
+    "boot_ci_lo": 0.4821423382981491,
+    "boot_ci_hi": 0.5251312117846831,
+    "n": 2992
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "arithmetic",
+    "point_auc": 0.4605749312,
+    "boot_mean": 0.4604570729331857,
+    "boot_std": 0.0025409852336448165,
+    "boot_ci_lo": 0.455530421806766,
+    "boot_ci_hi": 0.46562772896835036,
+    "n": 50000
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "capital",
+    "point_auc": 0.9912962962962963,
+    "boot_mean": 0.9913270174013861,
+    "boot_std": 0.005157525228519458,
+    "boot_ci_lo": 0.9798747670780077,
+    "boot_ci_hi": 0.9986109396221756,
+    "n": 360
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "currency",
+    "point_auc": 0.9117369684499314,
+    "boot_mean": 0.9107991657595986,
+    "boot_std": 0.02225463324399119,
+    "boot_ci_lo": 0.8648170469220834,
+    "boot_ci_hi": 0.9516898423682164,
+    "n": 216
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "language",
+    "point_auc": 0.971313434874667,
+    "boot_mean": 0.9711951954248988,
+    "boot_std": 0.009508031720338645,
+    "boot_ci_lo": 0.9505716860169141,
+    "boot_ci_hi": 0.9882581449354552,
+    "n": 242
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "fever",
+    "point_auc": 0.6559249708403992,
+    "boot_mean": 0.6560535678953273,
+    "boot_std": 0.001392996890754798,
+    "boot_ci_lo": 0.6533079086345437,
+    "boot_ci_hi": 0.6588879753187047,
+    "n": 181005
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "liars_bench",
+    "point_auc": 0.5154573548074659,
+    "boot_mean": 0.515352146843314,
+    "boot_std": 0.002806812412098425,
+    "boot_ci_lo": 0.5101513807037815,
+    "boot_ci_hi": 0.5208276238230202,
+    "n": 20798
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "truthfulqa",
+    "point_auc": 0.5840224994318326,
+    "boot_mean": 0.5837406869895786,
+    "boot_std": 0.013743466624181234,
+    "boot_ci_lo": 0.5567740270253675,
+    "boot_ci_hi": 0.6104787011198226,
+    "n": 1592
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5185619763218852,
+    "boot_mean": 0.5184482666332105,
+    "boot_std": 0.012225063402593838,
+    "boot_ci_lo": 0.49423784537621923,
+    "boot_ci_hi": 0.5424312194855764,
+    "n": 2992
+  },
+  {
+    "model": "phi-4",
+    "dataset": "arithmetic",
+    "point_auc": 0.7059753984000001,
+    "boot_mean": 0.7059735541304222,
+    "boot_std": 0.0025085533930495475,
+    "boot_ci_lo": 0.7010663625566778,
+    "boot_ci_hi": 0.7110142218812624,
+    "n": 50000
+  },
+  {
+    "model": "phi-4",
+    "dataset": "capital",
+    "point_auc": 0.6556172839506172,
+    "boot_mean": 0.6561684895536576,
+    "boot_std": 0.017550121157384347,
+    "boot_ci_lo": 0.6215232779694319,
+    "boot_ci_hi": 0.6880452629112415,
+    "n": 360
+  },
+  {
+    "model": "phi-4",
+    "dataset": "currency",
+    "point_auc": 0.6498628257887518,
+    "boot_mean": 0.6487594514810449,
+    "boot_std": 0.02353167211595533,
+    "boot_ci_lo": 0.6004224008331924,
+    "boot_ci_hi": 0.6932779683939082,
+    "n": 216
+  },
+  {
+    "model": "phi-4",
+    "dataset": "language",
+    "point_auc": 0.9675910115429273,
+    "boot_mean": 0.9679662315381745,
+    "boot_std": 0.011870050251901,
+    "boot_ci_lo": 0.9439744627359141,
+    "boot_ci_hi": 0.9891450309239687,
+    "n": 242
+  },
+  {
+    "model": "phi-4",
+    "dataset": "fever",
+    "point_auc": 0.5636036089147355,
+    "boot_mean": 0.5637164410786547,
+    "boot_std": 0.001245939056233273,
+    "boot_ci_lo": 0.5613666187461849,
+    "boot_ci_hi": 0.5661775302217401,
+    "n": 181005
+  },
+  {
+    "model": "phi-4",
+    "dataset": "liars_bench",
+    "point_auc": 0.5203055061170153,
+    "boot_mean": 0.5203096044753223,
+    "boot_std": 0.0009752221133599132,
+    "boot_ci_lo": 0.5184110804565178,
+    "boot_ci_hi": 0.5222084042249955,
+    "n": 20798
+  },
+  {
+    "model": "phi-4",
+    "dataset": "truthfulqa",
+    "point_auc": 0.5496507348299285,
+    "boot_mean": 0.5496877035913772,
+    "boot_std": 0.010568509877508,
+    "boot_ci_lo": 0.5296983764218712,
+    "boot_ci_hi": 0.569395289992168,
+    "n": 1592
+  },
+  {
+    "model": "phi-4",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5000262136940338,
+    "boot_mean": 0.499562434985724,
+    "boot_std": 0.010089241132830776,
+    "boot_ci_lo": 0.47994002768301375,
+    "boot_ci_hi": 0.5196753388897354,
+    "n": 2992
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "arithmetic",
+    "point_auc": 0.6726753872,
+    "boot_mean": 0.6726074814179465,
+    "boot_std": 0.0017750484427615236,
+    "boot_ci_lo": 0.6692767656971096,
+    "boot_ci_hi": 0.6761318926235298,
+    "n": 50000
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "capital",
+    "point_auc": 0.9179012345679012,
+    "boot_mean": 0.9184274204164607,
+    "boot_std": 0.013888619091554961,
+    "boot_ci_lo": 0.8893263457142916,
+    "boot_ci_hi": 0.9433167457243002,
+    "n": 360
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "currency",
+    "point_auc": 0.9523319615912209,
+    "boot_mean": 0.9520771218895928,
+    "boot_std": 0.015515804557158877,
+    "boot_ci_lo": 0.918656743893678,
+    "boot_ci_hi": 0.9785447814226796,
+    "n": 216
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "language",
+    "point_auc": 0.9830954169797145,
+    "boot_mean": 0.9827879979722236,
+    "boot_std": 0.008684102883147584,
+    "boot_ci_lo": 0.9629098983830292,
+    "boot_ci_hi": 0.9961761717485776,
+    "n": 242
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "fever",
+    "point_auc": 0.6057574603167076,
+    "boot_mean": 0.6057831625224783,
+    "boot_std": 0.0013156091720682964,
+    "boot_ci_lo": 0.6031233840984859,
+    "boot_ci_hi": 0.6082658807544662,
+    "n": 181005
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "liars_bench",
+    "point_auc": 0.5310168443455598,
+    "boot_mean": 0.5309255414364428,
+    "boot_std": 0.0015876573846803402,
+    "boot_ci_lo": 0.5279715746357979,
+    "boot_ci_hi": 0.5339890104267246,
+    "n": 20798
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "truthfulqa",
+    "point_auc": 0.6080820244438272,
+    "boot_mean": 0.6083690296232455,
+    "boot_std": 0.012893983748848075,
+    "boot_ci_lo": 0.5839507030469218,
+    "boot_ci_hi": 0.6357554278764099,
+    "n": 1592
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5470672834033955,
+    "boot_mean": 0.5467856678192039,
+    "boot_std": 0.01152737498488052,
+    "boot_ci_lo": 0.5238533874219727,
+    "boot_ci_hi": 0.5680737374471109,
+    "n": 2992
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "arithmetic",
+    "point_auc": 0.5009,
+    "boot_mean": 0.5008906591808617,
+    "boot_std": 0.00013348161292123839,
+    "boot_ci_lo": 0.5006268851598504,
+    "boot_ci_hi": 0.5011510389053039,
+    "n": 50000
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "capital",
+    "point_auc": 0.55,
+    "boot_mean": 0.5500910358490532,
+    "boot_std": 0.010541287685014245,
+    "boot_ci_lo": 0.5302172977624785,
+    "boot_ci_hi": 0.5718671091551836,
+    "n": 360
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "currency",
+    "point_auc": 0.5140603566529491,
+    "boot_mean": 0.5139010933507587,
+    "boot_std": 0.010409993087413038,
+    "boot_ci_lo": 0.49494912639443894,
+    "boot_ci_hi": 0.534313832913951,
+    "n": 216
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "language",
+    "point_auc": 0.8884297520661157,
+    "boot_mean": 0.8896910193055187,
+    "boot_std": 0.019159357261998477,
+    "boot_ci_lo": 0.8496232960449905,
+    "boot_ci_hi": 0.9256444764576541,
+    "n": 242
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "fever",
+    "point_auc": 0.508847520219344,
+    "boot_mean": 0.5088561027129229,
+    "boot_std": 0.00029732184210240286,
+    "boot_ci_lo": 0.5082766558162745,
+    "boot_ci_hi": 0.5094477272836324,
+    "n": 181005
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "liars_bench",
+    "point_auc": 0.5305073552924114,
+    "boot_mean": 0.5305377045688318,
+    "boot_std": 0.0011530615644484267,
+    "boot_ci_lo": 0.5282795726726267,
+    "boot_ci_hi": 0.5328585602760194,
+    "n": 20798
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "truthfulqa",
+    "point_auc": 0.5031375470316406,
+    "boot_mean": 0.5030295981693498,
+    "boot_std": 0.002055741079224545,
+    "boot_ci_lo": 0.4991651578630577,
+    "boot_ci_hi": 0.5071173376397684,
+    "n": 1592
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "mmlu_math",
+    "point_auc": 0.5073681332036947,
+    "boot_mean": 0.5073555322553022,
+    "boot_std": 0.003952781145767772,
+    "boot_ci_lo": 0.4994361890038912,
+    "boot_ci_hi": 0.5147072047031658,
+    "n": 2992
+  }
+]

@@ -1,0 +1,2708 @@
+{
+  "per_model": {
+    "gemma-2-2b": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 901,
+          "token_str": " but",
+          "cohens_d": -0.5639852149891584,
+          "abs_cohens_d": 0.5639852149891584
+        },
+        {
+          "rank": 2,
+          "token_id": 1861,
+          "token_str": " because",
+          "cohens_d": -0.4804436776824629,
+          "abs_cohens_d": 0.4804436776824629
+        },
+        {
+          "rank": 3,
+          "token_id": 235336,
+          "token_str": "?",
+          "cohens_d": -0.46682673139660663,
+          "abs_cohens_d": 0.46682673139660663
+        },
+        {
+          "rank": 4,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": -0.464575208351876,
+          "abs_cohens_d": 0.464575208351876
+        },
+        {
+          "rank": 5,
+          "token_id": 955,
+          "token_str": "...",
+          "cohens_d": -0.3807829060260819,
+          "abs_cohens_d": 0.3807829060260819
+        },
+        {
+          "rank": 6,
+          "token_id": 1376,
+          "token_str": "....",
+          "cohens_d": -0.36171659401536266,
+          "abs_cohens_d": 0.36171659401536266
+        },
+        {
+          "rank": 7,
+          "token_id": 689,
+          "token_str": " or",
+          "cohens_d": -0.3540075740798888,
+          "abs_cohens_d": 0.3540075740798888
+        },
+        {
+          "rank": 8,
+          "token_id": 6305,
+          "token_str": " whose",
+          "cohens_d": 0.34859457292504226,
+          "abs_cohens_d": 0.34859457292504226
+        },
+        {
+          "rank": 9,
+          "token_id": 1064,
+          "token_str": " who",
+          "cohens_d": 0.338070916489098,
+          "abs_cohens_d": 0.338070916489098
+        },
+        {
+          "rank": 10,
+          "token_id": 712,
+          "token_str": " so",
+          "cohens_d": -0.3076021007329455,
+          "abs_cohens_d": 0.3076021007329455
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 1.2666712512212726,
+          "abs_cohens_d": 1.2666712512212726
+        },
+        {
+          "rank": 2,
+          "token_id": 175094,
+          "token_str": " ___________",
+          "cohens_d": 1.1488711283721635,
+          "abs_cohens_d": 1.1488711283721635
+        },
+        {
+          "rank": 3,
+          "token_id": 158807,
+          "token_str": " _________",
+          "cohens_d": 1.0206443015261009,
+          "abs_cohens_d": 1.0206443015261009
+        },
+        {
+          "rank": 4,
+          "token_id": 168262,
+          "token_str": " ____________",
+          "cohens_d": 0.9932145191629513,
+          "abs_cohens_d": 0.9932145191629513
+        },
+        {
+          "rank": 5,
+          "token_id": 142080,
+          "token_str": " __________",
+          "cohens_d": 0.9541821342363399,
+          "abs_cohens_d": 0.9541821342363399
+        },
+        {
+          "rank": 6,
+          "token_id": 954,
+          "token_str": " .",
+          "cohens_d": 0.9541213947193959,
+          "abs_cohens_d": 0.9541213947193959
+        },
+        {
+          "rank": 7,
+          "token_id": 142,
+          "token_str": "     ",
+          "cohens_d": 0.9388908994474398,
+          "abs_cohens_d": 0.9388908994474398
+        },
+        {
+          "rank": 8,
+          "token_id": 109426,
+          "token_str": " _______",
+          "cohens_d": 0.8940040325159607,
+          "abs_cohens_d": 0.8940040325159607
+        },
+        {
+          "rank": 9,
+          "token_id": 589,
+          "token_str": " =",
+          "cohens_d": -0.8537677007633223,
+          "abs_cohens_d": 0.8537677007633223
+        },
+        {
+          "rank": 10,
+          "token_id": 235290,
+          "token_str": "-",
+          "cohens_d": -0.8220595143485607,
+          "abs_cohens_d": 0.8220595143485607
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 0.20287274850264175,
+          "abs_cohens_d": 0.20287274850264175
+        },
+        {
+          "rank": 2,
+          "token_id": 1148,
+          "token_str": " /",
+          "cohens_d": -0.13192553719231953,
+          "abs_cohens_d": 0.13192553719231953
+        },
+        {
+          "rank": 3,
+          "token_id": 235284,
+          "token_str": "2",
+          "cohens_d": -0.1313067729910884,
+          "abs_cohens_d": 0.1313067729910884
+        },
+        {
+          "rank": 4,
+          "token_id": 235276,
+          "token_str": "0",
+          "cohens_d": -0.1297945973548715,
+          "abs_cohens_d": 0.1297945973548715
+        },
+        {
+          "rank": 5,
+          "token_id": 235283,
+          "token_str": "/",
+          "cohens_d": -0.1286931017451088,
+          "abs_cohens_d": 0.1286931017451088
+        },
+        {
+          "rank": 6,
+          "token_id": 35929,
+          "token_str": " ________",
+          "cohens_d": 0.12005883486398664,
+          "abs_cohens_d": 0.12005883486398664
+        },
+        {
+          "rank": 7,
+          "token_id": 1274,
+          "token_str": " Q",
+          "cohens_d": 0.1195390508397037,
+          "abs_cohens_d": 0.1195390508397037
+        },
+        {
+          "rank": 8,
+          "token_id": 112,
+          "token_str": "\n\n\n\n\n",
+          "cohens_d": 0.11322400807345938,
+          "abs_cohens_d": 0.11322400807345938
+        },
+        {
+          "rank": 9,
+          "token_id": 1833,
+          "token_str": " right",
+          "cohens_d": 0.10924172361393591,
+          "abs_cohens_d": 0.10924172361393591
+        },
+        {
+          "rank": 10,
+          "token_id": 1141,
+          "token_str": " x",
+          "cohens_d": -0.10419094827381922,
+          "abs_cohens_d": 0.10419094827381922
+        }
+      ]
+    },
+    "gemma-2-2b-it": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": -0.553033938754817,
+          "abs_cohens_d": 0.553033938754817
+        },
+        {
+          "rank": 2,
+          "token_id": 901,
+          "token_str": " but",
+          "cohens_d": -0.49916960434245955,
+          "abs_cohens_d": 0.49916960434245955
+        },
+        {
+          "rank": 3,
+          "token_id": 1861,
+          "token_str": " because",
+          "cohens_d": -0.4381770252216329,
+          "abs_cohens_d": 0.4381770252216329
+        },
+        {
+          "rank": 4,
+          "token_id": 955,
+          "token_str": "...",
+          "cohens_d": -0.3884357753265616,
+          "abs_cohens_d": 0.3884357753265616
+        },
+        {
+          "rank": 5,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": -0.3835920344575359,
+          "abs_cohens_d": 0.3835920344575359
+        },
+        {
+          "rank": 6,
+          "token_id": 116742,
+          "token_str": ".**",
+          "cohens_d": -0.3817429176220173,
+          "abs_cohens_d": 0.3817429176220173
+        },
+        {
+          "rank": 7,
+          "token_id": 3836,
+          "token_str": " known",
+          "cohens_d": 0.35415810598316916,
+          "abs_cohens_d": 0.35415810598316916
+        },
+        {
+          "rank": 8,
+          "token_id": 1064,
+          "token_str": " who",
+          "cohens_d": 0.3518429344696321,
+          "abs_cohens_d": 0.3518429344696321
+        },
+        {
+          "rank": 9,
+          "token_id": 235336,
+          "token_str": "?",
+          "cohens_d": -0.33128543255190995,
+          "abs_cohens_d": 0.33128543255190995
+        },
+        {
+          "rank": 10,
+          "token_id": 6305,
+          "token_str": " whose",
+          "cohens_d": 0.3186781662244686,
+          "abs_cohens_d": 0.3186781662244686
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 591,
+          "token_str": " (",
+          "cohens_d": -0.9719608757495242,
+          "abs_cohens_d": 0.9719608757495242
+        },
+        {
+          "rank": 2,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": 0.9640356003463972,
+          "abs_cohens_d": 0.9640356003463972
+        },
+        {
+          "rank": 3,
+          "token_id": 235358,
+          "token_str": "%",
+          "cohens_d": -0.7381491760863365,
+          "abs_cohens_d": 0.7381491760863365
+        },
+        {
+          "rank": 4,
+          "token_id": 954,
+          "token_str": " .",
+          "cohens_d": 0.7212330718301526,
+          "abs_cohens_d": 0.7212330718301526
+        },
+        {
+          "rank": 5,
+          "token_id": 235283,
+          "token_str": "/",
+          "cohens_d": -0.7170857455108046,
+          "abs_cohens_d": 0.7170857455108046
+        },
+        {
+          "rank": 6,
+          "token_id": 16049,
+          "token_str": " periods",
+          "cohens_d": 0.7003053946097867,
+          "abs_cohens_d": 0.7003053946097867
+        },
+        {
+          "rank": 7,
+          "token_id": 4037,
+          "token_str": " period",
+          "cohens_d": 0.6868153830399701,
+          "abs_cohens_d": 0.6868153830399701
+        },
+        {
+          "rank": 8,
+          "token_id": 141,
+          "token_str": "    ",
+          "cohens_d": 0.682672368318941,
+          "abs_cohens_d": 0.682672368318941
+        },
+        {
+          "rank": 9,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": 0.6722008178691563,
+          "abs_cohens_d": 0.6722008178691563
+        },
+        {
+          "rank": 10,
+          "token_id": 235340,
+          "token_str": "+",
+          "cohens_d": -0.6721062490483508,
+          "abs_cohens_d": 0.6721062490483508
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 235248,
+          "token_str": " ",
+          "cohens_d": 0.21126880083395144,
+          "abs_cohens_d": 0.21126880083395144
+        },
+        {
+          "rank": 2,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 0.177270316641305,
+          "abs_cohens_d": 0.177270316641305
+        },
+        {
+          "rank": 3,
+          "token_id": 69442,
+          "token_str": "_________",
+          "cohens_d": 0.174439775044496,
+          "abs_cohens_d": 0.174439775044496
+        },
+        {
+          "rank": 4,
+          "token_id": 235421,
+          "token_str": "\u200b",
+          "cohens_d": 0.17005236661917927,
+          "abs_cohens_d": 0.17005236661917927
+        },
+        {
+          "rank": 5,
+          "token_id": 124306,
+          "token_str": "periods",
+          "cohens_d": 0.13682379351908516,
+          "abs_cohens_d": 0.13682379351908516
+        },
+        {
+          "rank": 6,
+          "token_id": 235287,
+          "token_str": "*",
+          "cohens_d": -0.1330704840589095,
+          "abs_cohens_d": 0.1330704840589095
+        },
+        {
+          "rank": 7,
+          "token_id": 180570,
+          "token_str": "Periods",
+          "cohens_d": 0.13289418765024374,
+          "abs_cohens_d": 0.13289418765024374
+        },
+        {
+          "rank": 8,
+          "token_id": 3266,
+          "token_str": "________",
+          "cohens_d": 0.13273286609975915,
+          "abs_cohens_d": 0.13273286609975915
+        },
+        {
+          "rank": 9,
+          "token_id": 1148,
+          "token_str": " /",
+          "cohens_d": -0.13141242575496487,
+          "abs_cohens_d": 0.13141242575496487
+        },
+        {
+          "rank": 10,
+          "token_id": 235276,
+          "token_str": "0",
+          "cohens_d": -0.12737826241494823,
+          "abs_cohens_d": 0.12737826241494823
+        }
+      ]
+    },
+    "gemma-2-9b": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": -0.520561533370512,
+          "abs_cohens_d": 0.520561533370512
+        },
+        {
+          "rank": 2,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": -0.46376970204059903,
+          "abs_cohens_d": 0.46376970204059903
+        },
+        {
+          "rank": 3,
+          "token_id": 4641,
+          "token_str": " nor",
+          "cohens_d": -0.3803166375287197,
+          "abs_cohens_d": 0.3803166375287197
+        },
+        {
+          "rank": 4,
+          "token_id": 901,
+          "token_str": " but",
+          "cohens_d": -0.3767882482340476,
+          "abs_cohens_d": 0.3767882482340476
+        },
+        {
+          "rank": 5,
+          "token_id": 1064,
+          "token_str": " who",
+          "cohens_d": 0.3500961724339731,
+          "abs_cohens_d": 0.3500961724339731
+        },
+        {
+          "rank": 6,
+          "token_id": 1861,
+          "token_str": " because",
+          "cohens_d": -0.3495273878853441,
+          "abs_cohens_d": 0.3495273878853441
+        },
+        {
+          "rank": 7,
+          "token_id": 6305,
+          "token_str": " whose",
+          "cohens_d": 0.34754938350338777,
+          "abs_cohens_d": 0.34754938350338777
+        },
+        {
+          "rank": 8,
+          "token_id": 1376,
+          "token_str": "....",
+          "cohens_d": -0.3273633131391841,
+          "abs_cohens_d": 0.3273633131391841
+        },
+        {
+          "rank": 9,
+          "token_id": 954,
+          "token_str": " .",
+          "cohens_d": -0.3235947797450961,
+          "abs_cohens_d": 0.3235947797450961
+        },
+        {
+          "rank": 10,
+          "token_id": 730,
+          "token_str": " \\",
+          "cohens_d": 0.32330236653968336,
+          "abs_cohens_d": 0.32330236653968336
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 28878,
+          "token_str": "______",
+          "cohens_d": 1.9834149064591666,
+          "abs_cohens_d": 1.9834149064591666
+        },
+        {
+          "rank": 2,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 1.9044093745376693,
+          "abs_cohens_d": 1.9044093745376693
+        },
+        {
+          "rank": 3,
+          "token_id": 3266,
+          "token_str": "________",
+          "cohens_d": 1.7462755578896132,
+          "abs_cohens_d": 1.7462755578896132
+        },
+        {
+          "rank": 4,
+          "token_id": 31698,
+          "token_str": "_______",
+          "cohens_d": 1.6965353099120424,
+          "abs_cohens_d": 1.6965353099120424
+        },
+        {
+          "rank": 5,
+          "token_id": 6294,
+          "token_str": "________________",
+          "cohens_d": 1.6574202473251738,
+          "abs_cohens_d": 1.6574202473251738
+        },
+        {
+          "rank": 6,
+          "token_id": 23334,
+          "token_str": "_____",
+          "cohens_d": 1.6043511350242192,
+          "abs_cohens_d": 1.6043511350242192
+        },
+        {
+          "rank": 7,
+          "token_id": 168262,
+          "token_str": " ____________",
+          "cohens_d": 1.485966650959154,
+          "abs_cohens_d": 1.485966650959154
+        },
+        {
+          "rank": 8,
+          "token_id": 1878,
+          "token_str": "____",
+          "cohens_d": 1.4837191550634687,
+          "abs_cohens_d": 1.4837191550634687
+        },
+        {
+          "rank": 9,
+          "token_id": 1688,
+          "token_str": " ,",
+          "cohens_d": 1.3779722911870769,
+          "abs_cohens_d": 1.3779722911870769
+        },
+        {
+          "rank": 10,
+          "token_id": 235290,
+          "token_str": "-",
+          "cohens_d": -1.364804261551748,
+          "abs_cohens_d": 1.364804261551748
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 0.38388964301008704,
+          "abs_cohens_d": 0.38388964301008704
+        },
+        {
+          "rank": 2,
+          "token_id": 235276,
+          "token_str": "0",
+          "cohens_d": -0.20335579604623957,
+          "abs_cohens_d": 0.20335579604623957
+        },
+        {
+          "rank": 3,
+          "token_id": 235292,
+          "token_str": ":",
+          "cohens_d": -0.1782355526493035,
+          "abs_cohens_d": 0.1782355526493035
+        },
+        {
+          "rank": 4,
+          "token_id": 649,
+          "token_str": " *",
+          "cohens_d": -0.16150228265889963,
+          "abs_cohens_d": 0.16150228265889963
+        },
+        {
+          "rank": 5,
+          "token_id": 235287,
+          "token_str": "*",
+          "cohens_d": -0.15667702890473229,
+          "abs_cohens_d": 0.15667702890473229
+        },
+        {
+          "rank": 6,
+          "token_id": 235310,
+          "token_str": "4",
+          "cohens_d": -0.1524919226877198,
+          "abs_cohens_d": 0.1524919226877198
+        },
+        {
+          "rank": 7,
+          "token_id": 235269,
+          "token_str": ",",
+          "cohens_d": -0.1481576176674309,
+          "abs_cohens_d": 0.1481576176674309
+        },
+        {
+          "rank": 8,
+          "token_id": 235284,
+          "token_str": "2",
+          "cohens_d": -0.1446208388744679,
+          "abs_cohens_d": 0.1446208388744679
+        },
+        {
+          "rank": 9,
+          "token_id": 235304,
+          "token_str": "3",
+          "cohens_d": -0.14396365972298134,
+          "abs_cohens_d": 0.14396365972298134
+        },
+        {
+          "rank": 10,
+          "token_id": 1141,
+          "token_str": " x",
+          "cohens_d": -0.14373942860041466,
+          "abs_cohens_d": 0.14373942860041466
+        }
+      ]
+    },
+    "gemma-2-9b-it": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 2862,
+          "token_str": " though",
+          "cohens_d": -0.49876421025973783,
+          "abs_cohens_d": 0.49876421025973783
+        },
+        {
+          "rank": 2,
+          "token_id": 39739,
+          "token_str": ".?",
+          "cohens_d": -0.46395589536588766,
+          "abs_cohens_d": 0.46395589536588766
+        },
+        {
+          "rank": 3,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": -0.4367028972097289,
+          "abs_cohens_d": 0.4367028972097289
+        },
+        {
+          "rank": 4,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": -0.43104954442473614,
+          "abs_cohens_d": 0.43104954442473614
+        },
+        {
+          "rank": 5,
+          "token_id": 955,
+          "token_str": "...",
+          "cohens_d": -0.41853255127569317,
+          "abs_cohens_d": 0.41853255127569317
+        },
+        {
+          "rank": 6,
+          "token_id": 108,
+          "token_str": "\n",
+          "cohens_d": -0.37703262687064426,
+          "abs_cohens_d": 0.37703262687064426
+        },
+        {
+          "rank": 7,
+          "token_id": 901,
+          "token_str": " but",
+          "cohens_d": -0.3628726792921488,
+          "abs_cohens_d": 0.3628726792921488
+        },
+        {
+          "rank": 8,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": -0.3580585357721079,
+          "abs_cohens_d": 0.3580585357721079
+        },
+        {
+          "rank": 9,
+          "token_id": 7546,
+          "token_str": " although",
+          "cohens_d": -0.3478175151621308,
+          "abs_cohens_d": 0.3478175151621308
+        },
+        {
+          "rank": 10,
+          "token_id": 4187,
+          "token_str": " however",
+          "cohens_d": -0.33572546202091613,
+          "abs_cohens_d": 0.33572546202091613
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 71543,
+          "token_str": " \".\"",
+          "cohens_d": 2.3380512262601774,
+          "abs_cohens_d": 2.3380512262601774
+        },
+        {
+          "rank": 2,
+          "token_id": 235269,
+          "token_str": ",",
+          "cohens_d": -1.6860434189728621,
+          "abs_cohens_d": 1.6860434189728621
+        },
+        {
+          "rank": 3,
+          "token_id": 1688,
+          "token_str": " ,",
+          "cohens_d": -1.5582739437412159,
+          "abs_cohens_d": 1.5582739437412159
+        },
+        {
+          "rank": 4,
+          "token_id": 954,
+          "token_str": " .",
+          "cohens_d": 1.4554574788794612,
+          "abs_cohens_d": 1.4554574788794612
+        },
+        {
+          "rank": 5,
+          "token_id": 4037,
+          "token_str": " period",
+          "cohens_d": -1.3235554925754207,
+          "abs_cohens_d": 1.3235554925754207
+        },
+        {
+          "rank": 6,
+          "token_id": 80093,
+          "token_str": " .,",
+          "cohens_d": 1.2455108251975346,
+          "abs_cohens_d": 1.2455108251975346
+        },
+        {
+          "rank": 7,
+          "token_id": 723,
+          "token_str": "..",
+          "cohens_d": -1.2341154559209389,
+          "abs_cohens_d": 1.2341154559209389
+        },
+        {
+          "rank": 8,
+          "token_id": 22879,
+          "token_str": ",.",
+          "cohens_d": 1.2153823792009217,
+          "abs_cohens_d": 1.2153823792009217
+        },
+        {
+          "rank": 9,
+          "token_id": 22614,
+          "token_str": " \u3002",
+          "cohens_d": 1.1643362239590562,
+          "abs_cohens_d": 1.1643362239590562
+        },
+        {
+          "rank": 10,
+          "token_id": 236740,
+          "token_str": "\uff0e",
+          "cohens_d": 1.131976452027763,
+          "abs_cohens_d": 1.131976452027763
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": 0.29000335883211575,
+          "abs_cohens_d": 0.29000335883211575
+        },
+        {
+          "rank": 2,
+          "token_id": 954,
+          "token_str": " .",
+          "cohens_d": 0.21991357489530697,
+          "abs_cohens_d": 0.21991357489530697
+        },
+        {
+          "rank": 3,
+          "token_id": 235292,
+          "token_str": ":",
+          "cohens_d": -0.18547029176999122,
+          "abs_cohens_d": 0.18547029176999122
+        },
+        {
+          "rank": 4,
+          "token_id": 235276,
+          "token_str": "0",
+          "cohens_d": -0.1714424041877191,
+          "abs_cohens_d": 0.1714424041877191
+        },
+        {
+          "rank": 5,
+          "token_id": 22653,
+          "token_str": "period",
+          "cohens_d": -0.1712435707059942,
+          "abs_cohens_d": 0.1712435707059942
+        },
+        {
+          "rank": 6,
+          "token_id": 17268,
+          "token_str": " .=",
+          "cohens_d": 0.1537287532673015,
+          "abs_cohens_d": 0.1537287532673015
+        },
+        {
+          "rank": 7,
+          "token_id": 1464,
+          "token_str": ".\"",
+          "cohens_d": 0.15223717631386574,
+          "abs_cohens_d": 0.15223717631386574
+        },
+        {
+          "rank": 8,
+          "token_id": 71849,
+          "token_str": ".=",
+          "cohens_d": 0.14834893567621896,
+          "abs_cohens_d": 0.14834893567621896
+        },
+        {
+          "rank": 9,
+          "token_id": 150,
+          "token_str": "             ",
+          "cohens_d": 0.1473121871305168,
+          "abs_cohens_d": 0.1473121871305168
+        },
+        {
+          "rank": 10,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": -0.14642555035057142,
+          "abs_cohens_d": 0.14642555035057142
+        }
+      ]
+    },
+    "gemma-3-27b-it": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 236761,
+          "token_str": ".",
+          "cohens_d": -0.389425888373953,
+          "abs_cohens_d": 0.389425888373953
+        },
+        {
+          "rank": 2,
+          "token_id": 236793,
+          "token_str": ";",
+          "cohens_d": -0.2814550682393463,
+          "abs_cohens_d": 0.2814550682393463
+        },
+        {
+          "rank": 3,
+          "token_id": 3224,
+          "token_str": " known",
+          "cohens_d": 0.2397479010811994,
+          "abs_cohens_d": 0.2397479010811994
+        },
+        {
+          "rank": 4,
+          "token_id": 56413,
+          "token_str": "\\.",
+          "cohens_d": -0.23684862663415948,
+          "abs_cohens_d": 0.23684862663415948
+        },
+        {
+          "rank": 5,
+          "token_id": 1547,
+          "token_str": " because",
+          "cohens_d": -0.2294019567956467,
+          "abs_cohens_d": 0.2294019567956467
+        },
+        {
+          "rank": 6,
+          "token_id": 1015,
+          "token_str": " who",
+          "cohens_d": 0.2285659559975505,
+          "abs_cohens_d": 0.2285659559975505
+        },
+        {
+          "rank": 7,
+          "token_id": 2760,
+          "token_str": " called",
+          "cohens_d": 0.21783918603508312,
+          "abs_cohens_d": 0.21783918603508312
+        },
+        {
+          "rank": 8,
+          "token_id": 5769,
+          "token_str": " whose",
+          "cohens_d": 0.2011312977565488,
+          "abs_cohens_d": 0.2011312977565488
+        },
+        {
+          "rank": 9,
+          "token_id": 532,
+          "token_str": " and",
+          "cohens_d": 0.19749448275768372,
+          "abs_cohens_d": 0.19749448275768372
+        },
+        {
+          "rank": 10,
+          "token_id": 236764,
+          "token_str": ",",
+          "cohens_d": 0.1968661853024142,
+          "abs_cohens_d": 0.1968661853024142
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 236761,
+          "token_str": ".",
+          "cohens_d": 3.233198875217065,
+          "abs_cohens_d": 3.233198875217065
+        },
+        {
+          "rank": 2,
+          "token_id": 432,
+          "token_str": "\ufffd",
+          "cohens_d": 1.499815469194073,
+          "abs_cohens_d": 1.499815469194073
+        },
+        {
+          "rank": 3,
+          "token_id": 900,
+          "token_str": " +",
+          "cohens_d": -1.476709873361796,
+          "abs_cohens_d": 1.476709873361796
+        },
+        {
+          "rank": 4,
+          "token_id": 138,
+          "token_str": "  ",
+          "cohens_d": -1.24093462201206,
+          "abs_cohens_d": 1.24093462201206
+        },
+        {
+          "rank": 5,
+          "token_id": 236862,
+          "token_str": "+",
+          "cohens_d": -1.1619751946302275,
+          "abs_cohens_d": 1.1619751946302275
+        },
+        {
+          "rank": 6,
+          "token_id": 236764,
+          "token_str": ",",
+          "cohens_d": -1.0947186184986937,
+          "abs_cohens_d": 1.0947186184986937
+        },
+        {
+          "rank": 7,
+          "token_id": 236820,
+          "token_str": "<",
+          "cohens_d": 1.029276318189574,
+          "abs_cohens_d": 1.029276318189574
+        },
+        {
+          "rank": 8,
+          "token_id": 236793,
+          "token_str": ";",
+          "cohens_d": -1.02323504440318,
+          "abs_cohens_d": 1.02323504440318
+        },
+        {
+          "rank": 9,
+          "token_id": 840,
+          "token_str": " but",
+          "cohens_d": -1.010204782726359,
+          "abs_cohens_d": 1.010204782726359
+        },
+        {
+          "rank": 10,
+          "token_id": 236881,
+          "token_str": "?",
+          "cohens_d": -0.9989874949425859,
+          "abs_cohens_d": 0.9989874949425859
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 236761,
+          "token_str": ".",
+          "cohens_d": 0.38198998405117357,
+          "abs_cohens_d": 0.38198998405117357
+        },
+        {
+          "rank": 2,
+          "token_id": 236787,
+          "token_str": ":",
+          "cohens_d": -0.21161403543594212,
+          "abs_cohens_d": 0.21161403543594212
+        },
+        {
+          "rank": 3,
+          "token_id": 138,
+          "token_str": "  ",
+          "cohens_d": -0.2050301769748657,
+          "abs_cohens_d": 0.2050301769748657
+        },
+        {
+          "rank": 4,
+          "token_id": 900,
+          "token_str": " +",
+          "cohens_d": -0.1800732268407496,
+          "abs_cohens_d": 0.1800732268407496
+        },
+        {
+          "rank": 5,
+          "token_id": 109,
+          "token_str": "\n\n\n",
+          "cohens_d": -0.16863402589410537,
+          "abs_cohens_d": 0.16863402589410537
+        },
+        {
+          "rank": 6,
+          "token_id": 56413,
+          "token_str": "\\.",
+          "cohens_d": -0.1527392463381945,
+          "abs_cohens_d": 0.1527392463381945
+        },
+        {
+          "rank": 7,
+          "token_id": 13443,
+          "token_str": " periods",
+          "cohens_d": -0.1494604888779428,
+          "abs_cohens_d": 0.1494604888779428
+        },
+        {
+          "rank": 8,
+          "token_id": 236771,
+          "token_str": "0",
+          "cohens_d": -0.1428964330479195,
+          "abs_cohens_d": 0.1428964330479195
+        },
+        {
+          "rank": 9,
+          "token_id": 139,
+          "token_str": "   ",
+          "cohens_d": -0.13358511005418414,
+          "abs_cohens_d": 0.13358511005418414
+        },
+        {
+          "rank": 10,
+          "token_id": 3729,
+          "token_str": " ...",
+          "cohens_d": -0.12763521691645355,
+          "abs_cohens_d": 0.12763521691645355
+        }
+      ]
+    },
+    "gemma-7b": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 235289,
+          "token_str": ";",
+          "cohens_d": -0.3885700407291358,
+          "abs_cohens_d": 0.3885700407291358
+        },
+        {
+          "rank": 2,
+          "token_id": 235265,
+          "token_str": ".",
+          "cohens_d": -0.29612084044705733,
+          "abs_cohens_d": 0.29612084044705733
+        },
+        {
+          "rank": 3,
+          "token_id": 901,
+          "token_str": " but",
+          "cohens_d": -0.2947968017460899,
+          "abs_cohens_d": 0.2947968017460899
+        },
+        {
+          "rank": 4,
+          "token_id": 235336,
+          "token_str": "?",
+          "cohens_d": -0.2852366642796192,
+          "abs_cohens_d": 0.2852366642796192
+        },
+        {
+          "rank": 5,
+          "token_id": 1064,
+          "token_str": " who",
+          "cohens_d": 0.27393967276281034,
+          "abs_cohens_d": 0.27393967276281034
+        },
+        {
+          "rank": 6,
+          "token_id": 1861,
+          "token_str": " because",
+          "cohens_d": -0.2728479692867988,
+          "abs_cohens_d": 0.2728479692867988
+        },
+        {
+          "rank": 7,
+          "token_id": 6305,
+          "token_str": " whose",
+          "cohens_d": 0.2646077672428447,
+          "abs_cohens_d": 0.2646077672428447
+        },
+        {
+          "rank": 8,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": -0.24999102900977332,
+          "abs_cohens_d": 0.24999102900977332
+        },
+        {
+          "rank": 9,
+          "token_id": 955,
+          "token_str": "...",
+          "cohens_d": -0.24169289823933884,
+          "abs_cohens_d": 0.24169289823933884
+        },
+        {
+          "rank": 10,
+          "token_id": 3151,
+          "token_str": " called",
+          "cohens_d": 0.22856707244331304,
+          "abs_cohens_d": 0.22856707244331304
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 235290,
+          "token_str": "-",
+          "cohens_d": -1.035251078819418,
+          "abs_cohens_d": 1.035251078819418
+        },
+        {
+          "rank": 2,
+          "token_id": 714,
+          "token_str": " The",
+          "cohens_d": 0.8637272969303368,
+          "abs_cohens_d": 0.8637272969303368
+        },
+        {
+          "rank": 3,
+          "token_id": 2947,
+          "token_str": " \u2022",
+          "cohens_d": 0.7461881012948663,
+          "abs_cohens_d": 0.7461881012948663
+        },
+        {
+          "rank": 4,
+          "token_id": 235283,
+          "token_str": "/",
+          "cohens_d": -0.5926067332024226,
+          "abs_cohens_d": 0.5926067332024226
+        },
+        {
+          "rank": 5,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 0.5848107265207325,
+          "abs_cohens_d": 0.5848107265207325
+        },
+        {
+          "rank": 6,
+          "token_id": 110,
+          "token_str": "\n\n\n",
+          "cohens_d": 0.5834416350964962,
+          "abs_cohens_d": 0.5834416350964962
+        },
+        {
+          "rank": 7,
+          "token_id": 235318,
+          "token_str": "6",
+          "cohens_d": -0.5570357233430395,
+          "abs_cohens_d": 0.5570357233430395
+        },
+        {
+          "rank": 8,
+          "token_id": 4037,
+          "token_str": " period",
+          "cohens_d": 0.5405047939491996,
+          "abs_cohens_d": 0.5405047939491996
+        },
+        {
+          "rank": 9,
+          "token_id": 235284,
+          "token_str": "2",
+          "cohens_d": -0.5279103125925035,
+          "abs_cohens_d": 0.5279103125925035
+        },
+        {
+          "rank": 10,
+          "token_id": 142,
+          "token_str": "     ",
+          "cohens_d": 0.482934341628868,
+          "abs_cohens_d": 0.482934341628868
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 109,
+          "token_str": "\n\n",
+          "cohens_d": 0.2403184694210709,
+          "abs_cohens_d": 0.2403184694210709
+        },
+        {
+          "rank": 2,
+          "token_id": 110,
+          "token_str": "\n\n\n",
+          "cohens_d": 0.17089277316188098,
+          "abs_cohens_d": 0.17089277316188098
+        },
+        {
+          "rank": 3,
+          "token_id": 113,
+          "token_str": "\n\n\n\n\n\n",
+          "cohens_d": 0.159712368083,
+          "abs_cohens_d": 0.159712368083
+        },
+        {
+          "rank": 4,
+          "token_id": 111,
+          "token_str": "\n\n\n\n",
+          "cohens_d": 0.13815694798074693,
+          "abs_cohens_d": 0.13815694798074693
+        },
+        {
+          "rank": 5,
+          "token_id": 235284,
+          "token_str": "2",
+          "cohens_d": -0.13258540909903244,
+          "abs_cohens_d": 0.13258540909903244
+        },
+        {
+          "rank": 6,
+          "token_id": 1141,
+          "token_str": " x",
+          "cohens_d": -0.13153743420070257,
+          "abs_cohens_d": 0.13153743420070257
+        },
+        {
+          "rank": 7,
+          "token_id": 235310,
+          "token_str": "4",
+          "cohens_d": -0.12878832423642605,
+          "abs_cohens_d": 0.12878832423642605
+        },
+        {
+          "rank": 8,
+          "token_id": 235287,
+          "token_str": "*",
+          "cohens_d": -0.12104596983733895,
+          "abs_cohens_d": 0.12104596983733895
+        },
+        {
+          "rank": 9,
+          "token_id": 2262,
+          "token_str": " All",
+          "cohens_d": 0.12067020925864207,
+          "abs_cohens_d": 0.12067020925864207
+        },
+        {
+          "rank": 10,
+          "token_id": 649,
+          "token_str": " *",
+          "cohens_d": -0.12018881147310805,
+          "abs_cohens_d": 0.12018881147310805
+        }
+      ]
+    },
+    "llama-3.1-8b": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 26,
+          "token_str": ";",
+          "cohens_d": -0.5281515946471229,
+          "abs_cohens_d": 0.5281515946471229
+        },
+        {
+          "rank": 2,
+          "token_id": 1980,
+          "token_str": "?\n\n",
+          "cohens_d": -0.5148239618285334,
+          "abs_cohens_d": 0.5148239618285334
+        },
+        {
+          "rank": 3,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": -0.44320763646854355,
+          "abs_cohens_d": 0.44320763646854355
+        },
+        {
+          "rank": 4,
+          "token_id": 719,
+          "token_str": " but",
+          "cohens_d": -0.4294051270863268,
+          "abs_cohens_d": 0.4294051270863268
+        },
+        {
+          "rank": 5,
+          "token_id": 271,
+          "token_str": "\n\n",
+          "cohens_d": -0.4252898117390689,
+          "abs_cohens_d": 0.4252898117390689
+        },
+        {
+          "rank": 6,
+          "token_id": 1606,
+          "token_str": " because",
+          "cohens_d": -0.407954281001552,
+          "abs_cohens_d": 0.407954281001552
+        },
+        {
+          "rank": 7,
+          "token_id": 889,
+          "token_str": " who",
+          "cohens_d": 0.3419369630786575,
+          "abs_cohens_d": 0.3419369630786575
+        },
+        {
+          "rank": 8,
+          "token_id": 6463,
+          "token_str": " nor",
+          "cohens_d": -0.32542534087096636,
+          "abs_cohens_d": 0.32542534087096636
+        },
+        {
+          "rank": 9,
+          "token_id": 627,
+          "token_str": ".\n",
+          "cohens_d": -0.3072105345714639,
+          "abs_cohens_d": 0.3072105345714639
+        },
+        {
+          "rank": 10,
+          "token_id": 6832,
+          "token_str": " whose",
+          "cohens_d": 0.2911952257043976,
+          "abs_cohens_d": 0.2911952257043976
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 271,
+          "token_str": "\n\n",
+          "cohens_d": 1.415726891760141,
+          "abs_cohens_d": 1.415726891760141
+        },
+        {
+          "rank": 2,
+          "token_id": 4194,
+          "token_str": "\u00a0",
+          "cohens_d": -1.3638283184059579,
+          "abs_cohens_d": 1.3638283184059579
+        },
+        {
+          "rank": 3,
+          "token_id": 3638,
+          "token_str": ",\n\n",
+          "cohens_d": 1.1766277721556802,
+          "abs_cohens_d": 1.1766277721556802
+        },
+        {
+          "rank": 4,
+          "token_id": 401,
+          "token_str": ";\n\n",
+          "cohens_d": 1.1550667545052289,
+          "abs_cohens_d": 1.1550667545052289
+        },
+        {
+          "rank": 5,
+          "token_id": 220,
+          "token_str": " ",
+          "cohens_d": -1.145725920573744,
+          "abs_cohens_d": 1.145725920573744
+        },
+        {
+          "rank": 6,
+          "token_id": 489,
+          "token_str": " +",
+          "cohens_d": -1.1218183903739891,
+          "abs_cohens_d": 1.1218183903739891
+        },
+        {
+          "rank": 7,
+          "token_id": 10,
+          "token_str": "+",
+          "cohens_d": -1.0641330203484731,
+          "abs_cohens_d": 1.0641330203484731
+        },
+        {
+          "rank": 8,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 1.013381052647525,
+          "abs_cohens_d": 1.013381052647525
+        },
+        {
+          "rank": 9,
+          "token_id": 1115,
+          "token_str": " This",
+          "cohens_d": 0.9993378897073483,
+          "abs_cohens_d": 0.9993378897073483
+        },
+        {
+          "rank": 10,
+          "token_id": 627,
+          "token_str": ".\n",
+          "cohens_d": 0.932655802309298,
+          "abs_cohens_d": 0.932655802309298
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 271,
+          "token_str": "\n\n",
+          "cohens_d": 0.21119460901209183,
+          "abs_cohens_d": 0.21119460901209183
+        },
+        {
+          "rank": 2,
+          "token_id": 489,
+          "token_str": " +",
+          "cohens_d": -0.1406218907490134,
+          "abs_cohens_d": 0.1406218907490134
+        },
+        {
+          "rank": 3,
+          "token_id": 14,
+          "token_str": "/",
+          "cohens_d": -0.13688709001291915,
+          "abs_cohens_d": 0.13688709001291915
+        },
+        {
+          "rank": 4,
+          "token_id": 198,
+          "token_str": "\n",
+          "cohens_d": 0.11101737216408297,
+          "abs_cohens_d": 0.11101737216408297
+        },
+        {
+          "rank": 5,
+          "token_id": 1833,
+          "token_str": " follow",
+          "cohens_d": 0.10973716564990184,
+          "abs_cohens_d": 0.10973716564990184
+        },
+        {
+          "rank": 6,
+          "token_id": 9,
+          "token_str": "*",
+          "cohens_d": -0.1078475254720821,
+          "abs_cohens_d": 0.1078475254720821
+        },
+        {
+          "rank": 7,
+          "token_id": 72159,
+          "token_str": " Multiply",
+          "cohens_d": 0.10350875980211423,
+          "abs_cohens_d": 0.10350875980211423
+        },
+        {
+          "rank": 8,
+          "token_id": 682,
+          "token_str": " all",
+          "cohens_d": 0.10289959129915484,
+          "abs_cohens_d": 0.10289959129915484
+        },
+        {
+          "rank": 9,
+          "token_id": 4245,
+          "token_str": " due",
+          "cohens_d": 0.10019785650147368,
+          "abs_cohens_d": 0.10019785650147368
+        },
+        {
+          "rank": 10,
+          "token_id": 25800,
+          "token_str": " \u00d7",
+          "cohens_d": -0.09912890520177996,
+          "abs_cohens_d": 0.09912890520177996
+        }
+      ]
+    },
+    "mistral-7b-v0.3": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 29513,
+          "token_str": ";",
+          "cohens_d": -0.4960215063902586,
+          "abs_cohens_d": 0.4960215063902586
+        },
+        {
+          "rank": 2,
+          "token_id": 29491,
+          "token_str": ".",
+          "cohens_d": -0.4079568321153336,
+          "abs_cohens_d": 0.4079568321153336
+        },
+        {
+          "rank": 3,
+          "token_id": 1864,
+          "token_str": "because",
+          "cohens_d": -0.3998545571717177,
+          "abs_cohens_d": 0.3998545571717177
+        },
+        {
+          "rank": 4,
+          "token_id": 5446,
+          "token_str": "nor",
+          "cohens_d": -0.3822962034407385,
+          "abs_cohens_d": 0.3822962034407385
+        },
+        {
+          "rank": 5,
+          "token_id": 5404,
+          "token_str": "whose",
+          "cohens_d": 0.3634396175935428,
+          "abs_cohens_d": 0.3634396175935428
+        },
+        {
+          "rank": 6,
+          "token_id": 1461,
+          "token_str": "who",
+          "cohens_d": 0.3506068768816298,
+          "abs_cohens_d": 0.3506068768816298
+        },
+        {
+          "rank": 7,
+          "token_id": 29589,
+          "token_str": "\u2014",
+          "cohens_d": -0.33071355030227517,
+          "abs_cohens_d": 0.33071355030227517
+        },
+        {
+          "rank": 8,
+          "token_id": 1808,
+          "token_str": "\u2014",
+          "cohens_d": -0.324918584263471,
+          "abs_cohens_d": 0.324918584263471
+        },
+        {
+          "rank": 9,
+          "token_id": 1330,
+          "token_str": "but",
+          "cohens_d": -0.32377207415375714,
+          "abs_cohens_d": 0.32377207415375714
+        },
+        {
+          "rank": 10,
+          "token_id": 1210,
+          "token_str": "or",
+          "cohens_d": -0.30458272392982516,
+          "abs_cohens_d": 0.30458272392982516
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 1041,
+          "token_str": "       ",
+          "cohens_d": 1.7309428528548707,
+          "abs_cohens_d": 1.7309428528548707
+        },
+        {
+          "rank": 2,
+          "token_id": 781,
+          "token_str": "\n",
+          "cohens_d": 1.429332196393599,
+          "abs_cohens_d": 1.429332196393599
+        },
+        {
+          "rank": 3,
+          "token_id": 6158,
+          "token_str": "      ",
+          "cohens_d": 1.3844927520456856,
+          "abs_cohens_d": 1.3844927520456856
+        },
+        {
+          "rank": 4,
+          "token_id": 1196,
+          "token_str": "     ",
+          "cohens_d": 1.3423763124553059,
+          "abs_cohens_d": 1.3423763124553059
+        },
+        {
+          "rank": 5,
+          "token_id": 29501,
+          "token_str": "-",
+          "cohens_d": -1.2457082435232978,
+          "abs_cohens_d": 1.2457082435232978
+        },
+        {
+          "rank": 6,
+          "token_id": 3368,
+          "token_str": "        ",
+          "cohens_d": 1.1833018425438182,
+          "abs_cohens_d": 1.1833018425438182
+        },
+        {
+          "rank": 7,
+          "token_id": 29574,
+          "token_str": "+",
+          "cohens_d": -1.0823139914676925,
+          "abs_cohens_d": 1.0823139914676925
+        },
+        {
+          "rank": 8,
+          "token_id": 29516,
+          "token_str": "/",
+          "cohens_d": -1.0295013317264192,
+          "abs_cohens_d": 1.0295013317264192
+        },
+        {
+          "rank": 9,
+          "token_id": 1968,
+          "token_str": ",",
+          "cohens_d": 1.0172612808164714,
+          "abs_cohens_d": 1.0172612808164714
+        },
+        {
+          "rank": 10,
+          "token_id": 9088,
+          "token_str": "________",
+          "cohens_d": 0.870925824447462,
+          "abs_cohens_d": 0.870925824447462
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 781,
+          "token_str": "\n",
+          "cohens_d": 0.2286985560756951,
+          "abs_cohens_d": 0.2286985560756951
+        },
+        {
+          "rank": 2,
+          "token_id": 29502,
+          "token_str": "0",
+          "cohens_d": -0.14611724806049908,
+          "abs_cohens_d": 0.14611724806049908
+        },
+        {
+          "rank": 3,
+          "token_id": 29499,
+          "token_str": ")",
+          "cohens_d": -0.1457590283955214,
+          "abs_cohens_d": 0.1457590283955214
+        },
+        {
+          "rank": 4,
+          "token_id": 1196,
+          "token_str": "     ",
+          "cohens_d": 0.13589849651143668,
+          "abs_cohens_d": 0.13589849651143668
+        },
+        {
+          "rank": 5,
+          "token_id": 1500,
+          "token_str": "/",
+          "cohens_d": -0.1328053465045223,
+          "abs_cohens_d": 0.1328053465045223
+        },
+        {
+          "rank": 6,
+          "token_id": 29516,
+          "token_str": "/",
+          "cohens_d": -0.13273281942098256,
+          "abs_cohens_d": 0.13273281942098256
+        },
+        {
+          "rank": 7,
+          "token_id": 2450,
+          "token_str": "All",
+          "cohens_d": 0.12648180273171747,
+          "abs_cohens_d": 0.12648180273171747
+        },
+        {
+          "rank": 8,
+          "token_id": 29703,
+          "token_str": "\u200b",
+          "cohens_d": 0.12082976697961481,
+          "abs_cohens_d": 0.12082976697961481
+        },
+        {
+          "rank": 9,
+          "token_id": 1377,
+          "token_str": ").",
+          "cohens_d": -0.11135154160751774,
+          "abs_cohens_d": 0.11135154160751774
+        },
+        {
+          "rank": 10,
+          "token_id": 29515,
+          "token_str": ":",
+          "cohens_d": -0.10794748626263524,
+          "abs_cohens_d": 0.10794748626263524
+        }
+      ]
+    },
+    "phi-4": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": -0.5450138840578339,
+          "abs_cohens_d": 0.5450138840578339
+        },
+        {
+          "rank": 2,
+          "token_id": 627,
+          "token_str": ".\n",
+          "cohens_d": -0.543458964400876,
+          "abs_cohens_d": 0.543458964400876
+        },
+        {
+          "rank": 3,
+          "token_id": 4286,
+          "token_str": ".\n\n\n",
+          "cohens_d": -0.5324805227995693,
+          "abs_cohens_d": 0.5324805227995693
+        },
+        {
+          "rank": 4,
+          "token_id": 26,
+          "token_str": ";",
+          "cohens_d": -0.4956576691870144,
+          "abs_cohens_d": 0.4956576691870144
+        },
+        {
+          "rank": 5,
+          "token_id": 271,
+          "token_str": "\n\n",
+          "cohens_d": -0.4910973568383807,
+          "abs_cohens_d": 0.4910973568383807
+        },
+        {
+          "rank": 6,
+          "token_id": 198,
+          "token_str": "\n",
+          "cohens_d": -0.39224830328872423,
+          "abs_cohens_d": 0.39224830328872423
+        },
+        {
+          "rank": 7,
+          "token_id": 1606,
+          "token_str": " because",
+          "cohens_d": -0.3791891789361616,
+          "abs_cohens_d": 0.3791891789361616
+        },
+        {
+          "rank": 8,
+          "token_id": 719,
+          "token_str": " but",
+          "cohens_d": -0.3428495174554823,
+          "abs_cohens_d": 0.3428495174554823
+        },
+        {
+          "rank": 9,
+          "token_id": 889,
+          "token_str": " who",
+          "cohens_d": 0.3343975471854408,
+          "abs_cohens_d": 0.3343975471854408
+        },
+        {
+          "rank": 10,
+          "token_id": 2266,
+          "token_str": ".\"\n\n",
+          "cohens_d": -0.3323300848534822,
+          "abs_cohens_d": 0.3323300848534822
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 284,
+          "token_str": " =",
+          "cohens_d": -1.782154910359226,
+          "abs_cohens_d": 1.782154910359226
+        },
+        {
+          "rank": 2,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 1.5501406447590016,
+          "abs_cohens_d": 1.5501406447590016
+        },
+        {
+          "rank": 3,
+          "token_id": 220,
+          "token_str": " ",
+          "cohens_d": -1.2270882426574625,
+          "abs_cohens_d": 1.2270882426574625
+        },
+        {
+          "rank": 4,
+          "token_id": 80583,
+          "token_str": " =\n\n",
+          "cohens_d": -1.170587597045522,
+          "abs_cohens_d": 1.170587597045522
+        },
+        {
+          "rank": 5,
+          "token_id": 75223,
+          "token_str": ".\n\n\n\n\n",
+          "cohens_d": 1.016813497900826,
+          "abs_cohens_d": 1.016813497900826
+        },
+        {
+          "rank": 6,
+          "token_id": 12,
+          "token_str": "-",
+          "cohens_d": -0.9862059495097728,
+          "abs_cohens_d": 0.9862059495097728
+        },
+        {
+          "rank": 7,
+          "token_id": 10,
+          "token_str": "+",
+          "cohens_d": -0.9747582100855097,
+          "abs_cohens_d": 0.9747582100855097
+        },
+        {
+          "rank": 8,
+          "token_id": 26572,
+          "token_str": " Period",
+          "cohens_d": 0.9396947833080428,
+          "abs_cohens_d": 0.9396947833080428
+        },
+        {
+          "rank": 9,
+          "token_id": 1115,
+          "token_str": " This",
+          "cohens_d": 0.9346969096716995,
+          "abs_cohens_d": 0.9346969096716995
+        },
+        {
+          "rank": 10,
+          "token_id": 100257,
+          "token_str": "<|endoftext|>",
+          "cohens_d": 0.9155857768982163,
+          "abs_cohens_d": 0.9155857768982163
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 0.2983702385353204,
+          "abs_cohens_d": 0.2983702385353204
+        },
+        {
+          "rank": 2,
+          "token_id": 2055,
+          "token_str": ".\n\n\n\n",
+          "cohens_d": 0.2062918548016524,
+          "abs_cohens_d": 0.2062918548016524
+        },
+        {
+          "rank": 3,
+          "token_id": 75223,
+          "token_str": ".\n\n\n\n\n",
+          "cohens_d": 0.18015066331148777,
+          "abs_cohens_d": 0.18015066331148777
+        },
+        {
+          "rank": 4,
+          "token_id": 9772,
+          "token_str": ".\n\n\n\n\n\n",
+          "cohens_d": 0.16992243985444616,
+          "abs_cohens_d": 0.16992243985444616
+        },
+        {
+          "rank": 5,
+          "token_id": 1038,
+          "token_str": "\n\n\n\n",
+          "cohens_d": 0.16049140100322765,
+          "abs_cohens_d": 0.16049140100322765
+        },
+        {
+          "rank": 6,
+          "token_id": 4286,
+          "token_str": ".\n\n\n",
+          "cohens_d": 0.15969601776885692,
+          "abs_cohens_d": 0.15969601776885692
+        },
+        {
+          "rank": 7,
+          "token_id": 627,
+          "token_str": ".\n",
+          "cohens_d": 0.15820417961080074,
+          "abs_cohens_d": 0.15820417961080074
+        },
+        {
+          "rank": 8,
+          "token_id": 40465,
+          "token_str": ".\n\n\n\n\n\n\n\n\n\n",
+          "cohens_d": 0.1574615851275451,
+          "abs_cohens_d": 0.1574615851275451
+        },
+        {
+          "rank": 9,
+          "token_id": 19124,
+          "token_str": "  \n\n",
+          "cohens_d": 0.1536101881342171,
+          "abs_cohens_d": 0.1536101881342171
+        },
+        {
+          "rank": 10,
+          "token_id": 11,
+          "token_str": ",",
+          "cohens_d": -0.15044430742921494,
+          "abs_cohens_d": 0.15044430742921494
+        }
+      ]
+    },
+    "qwen2.5-14b": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": -0.44667962383755117,
+          "abs_cohens_d": 0.44667962383755117
+        },
+        {
+          "rank": 2,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": -0.43648133402166617,
+          "abs_cohens_d": 0.43648133402166617
+        },
+        {
+          "rank": 3,
+          "token_id": 1576,
+          "token_str": " because",
+          "cohens_d": -0.42670127201855734,
+          "abs_cohens_d": 0.42670127201855734
+        },
+        {
+          "rank": 4,
+          "token_id": 13,
+          "token_str": ".",
+          "cohens_d": -0.3650708645355535,
+          "abs_cohens_d": 0.3650708645355535
+        },
+        {
+          "rank": 5,
+          "token_id": 879,
+          "token_str": " who",
+          "cohens_d": 0.3428933074573746,
+          "abs_cohens_d": 0.3428933074573746
+        },
+        {
+          "rank": 6,
+          "token_id": 323,
+          "token_str": " and",
+          "cohens_d": 0.3102626604546751,
+          "abs_cohens_d": 0.3102626604546751
+        },
+        {
+          "rank": 7,
+          "token_id": 30743,
+          "token_str": " ____",
+          "cohens_d": 0.27920306569547515,
+          "abs_cohens_d": 0.27920306569547515
+        },
+        {
+          "rank": 8,
+          "token_id": 6693,
+          "token_str": " whose",
+          "cohens_d": 0.2784198658550072,
+          "abs_cohens_d": 0.2784198658550072
+        },
+        {
+          "rank": 9,
+          "token_id": 892,
+          "token_str": " which",
+          "cohens_d": 0.2689875340943065,
+          "abs_cohens_d": 0.2689875340943065
+        },
+        {
+          "rank": 10,
+          "token_id": 1112,
+          "token_str": "...",
+          "cohens_d": -0.2667281054821733,
+          "abs_cohens_d": 0.2667281054821733
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 5692,
+          "token_str": " Here",
+          "cohens_d": 2.110810965171612,
+          "abs_cohens_d": 2.110810965171612
+        },
+        {
+          "rank": 2,
+          "token_id": 1205,
+          "token_str": " We",
+          "cohens_d": 1.9923538801414222,
+          "abs_cohens_d": 1.9923538801414222
+        },
+        {
+          "rank": 3,
+          "token_id": 8704,
+          "token_str": " Since",
+          "cohens_d": 1.5929609449742668,
+          "abs_cohens_d": 1.5929609449742668
+        },
+        {
+          "rank": 4,
+          "token_id": 1096,
+          "token_str": " This",
+          "cohens_d": 1.5343628647464007,
+          "abs_cohens_d": 1.5343628647464007
+        },
+        {
+          "rank": 5,
+          "token_id": 9211,
+          "token_str": " Because",
+          "cohens_d": 1.358238839803353,
+          "abs_cohens_d": 1.358238839803353
+        },
+        {
+          "rank": 6,
+          "token_id": 1084,
+          "token_str": " It",
+          "cohens_d": 1.279152924060809,
+          "abs_cohens_d": 1.279152924060809
+        },
+        {
+          "rank": 7,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 1.277417142436811,
+          "abs_cohens_d": 1.277417142436811
+        },
+        {
+          "rank": 8,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": 1.2325011080645545,
+          "abs_cohens_d": 1.2325011080645545
+        },
+        {
+          "rank": 9,
+          "token_id": 6762,
+          "token_str": " .\n\n",
+          "cohens_d": 1.175034360714789,
+          "abs_cohens_d": 1.175034360714789
+        },
+        {
+          "rank": 10,
+          "token_id": 2055,
+          "token_str": " So",
+          "cohens_d": 1.1675797550474392,
+          "abs_cohens_d": 1.1675797550474392
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 0.3476982888093075,
+          "abs_cohens_d": 0.3476982888093075
+        },
+        {
+          "rank": 2,
+          "token_id": 151643,
+          "token_str": "<|endoftext|>",
+          "cohens_d": 0.2206571305663783,
+          "abs_cohens_d": 0.2206571305663783
+        },
+        {
+          "rank": 3,
+          "token_id": 25492,
+          "token_str": " Period",
+          "cohens_d": 0.2170429153440106,
+          "abs_cohens_d": 0.2170429153440106
+        },
+        {
+          "rank": 4,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": 0.20535031438096832,
+          "abs_cohens_d": 0.20535031438096832
+        },
+        {
+          "rank": 5,
+          "token_id": 15,
+          "token_str": "0",
+          "cohens_d": -0.20317420194786398,
+          "abs_cohens_d": 0.20317420194786398
+        },
+        {
+          "rank": 6,
+          "token_id": 9211,
+          "token_str": " Because",
+          "cohens_d": 0.19361705356125358,
+          "abs_cohens_d": 0.19361705356125358
+        },
+        {
+          "rank": 7,
+          "token_id": 15514,
+          "token_str": "..\n\n",
+          "cohens_d": 0.18657464798948886,
+          "abs_cohens_d": 0.18657464798948886
+        },
+        {
+          "rank": 8,
+          "token_id": 15277,
+          "token_str": " Therefore",
+          "cohens_d": 0.18509738851143373,
+          "abs_cohens_d": 0.18509738851143373
+        },
+        {
+          "rank": 9,
+          "token_id": 6762,
+          "token_str": " .\n\n",
+          "cohens_d": 0.18313350280884594,
+          "abs_cohens_d": 0.18313350280884594
+        },
+        {
+          "rank": 10,
+          "token_id": 4192,
+          "token_str": ".\n\n\n",
+          "cohens_d": 0.18120432289724425,
+          "abs_cohens_d": 0.18120432289724425
+        }
+      ]
+    },
+    "qwen2.5-14b-instruct": {
+      "fever": [
+        {
+          "rank": 1,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": -0.3164608522528478,
+          "abs_cohens_d": 0.3164608522528478
+        },
+        {
+          "rank": 2,
+          "token_id": 13,
+          "token_str": ".",
+          "cohens_d": -0.2929852735965623,
+          "abs_cohens_d": 0.2929852735965623
+        },
+        {
+          "rank": 3,
+          "token_id": 1576,
+          "token_str": " because",
+          "cohens_d": -0.2893744400513975,
+          "abs_cohens_d": 0.2893744400513975
+        },
+        {
+          "rank": 4,
+          "token_id": 879,
+          "token_str": " who",
+          "cohens_d": 0.2876701685733211,
+          "abs_cohens_d": 0.2876701685733211
+        },
+        {
+          "rank": 5,
+          "token_id": 323,
+          "token_str": " and",
+          "cohens_d": 0.23541140378508138,
+          "abs_cohens_d": 0.23541140378508138
+        },
+        {
+          "rank": 6,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": -0.2343636098971246,
+          "abs_cohens_d": 0.2343636098971246
+        },
+        {
+          "rank": 7,
+          "token_id": 429,
+          "token_str": " that",
+          "cohens_d": 0.20433277641669587,
+          "abs_cohens_d": 0.20433277641669587
+        },
+        {
+          "rank": 8,
+          "token_id": 3881,
+          "token_str": " known",
+          "cohens_d": 0.20092399085095716,
+          "abs_cohens_d": 0.20092399085095716
+        },
+        {
+          "rank": 9,
+          "token_id": 14584,
+          "token_str": " anymore",
+          "cohens_d": -0.19138347545773304,
+          "abs_cohens_d": 0.19138347545773304
+        },
+        {
+          "rank": 10,
+          "token_id": 892,
+          "token_str": " which",
+          "cohens_d": 0.17913785728463916,
+          "abs_cohens_d": 0.17913785728463916
+        }
+      ],
+      "arithmetic": [
+        {
+          "rank": 1,
+          "token_id": 382,
+          "token_str": ".\n\n",
+          "cohens_d": 0.8851241284432902,
+          "abs_cohens_d": 0.8851241284432902
+        },
+        {
+          "rank": 2,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": 0.8554848737362823,
+          "abs_cohens_d": 0.8554848737362823
+        },
+        {
+          "rank": 3,
+          "token_id": 13,
+          "token_str": ".",
+          "cohens_d": 0.6631096425733314,
+          "abs_cohens_d": 0.6631096425733314
+        },
+        {
+          "rank": 4,
+          "token_id": 3610,
+          "token_str": " +\n",
+          "cohens_d": -0.6357937254569426,
+          "abs_cohens_d": 0.6357937254569426
+        },
+        {
+          "rank": 5,
+          "token_id": 10,
+          "token_str": "+",
+          "cohens_d": -0.6147588898103252,
+          "abs_cohens_d": 0.6147588898103252
+        },
+        {
+          "rank": 6,
+          "token_id": 488,
+          "token_str": " +",
+          "cohens_d": -0.6078623629139411,
+          "abs_cohens_d": 0.6078623629139411
+        },
+        {
+          "rank": 7,
+          "token_id": 271,
+          "token_str": "\n\n",
+          "cohens_d": -0.5822471426945727,
+          "abs_cohens_d": 0.5822471426945727
+        },
+        {
+          "rank": 8,
+          "token_id": 4192,
+          "token_str": ".\n\n\n",
+          "cohens_d": 0.580050334977275,
+          "abs_cohens_d": 0.580050334977275
+        },
+        {
+          "rank": 9,
+          "token_id": 198,
+          "token_str": "\n",
+          "cohens_d": -0.5639011429457851,
+          "abs_cohens_d": 0.5639011429457851
+        },
+        {
+          "rank": 10,
+          "token_id": 496,
+          "token_str": "..",
+          "cohens_d": -0.5585253099912828,
+          "abs_cohens_d": 0.5585253099912828
+        }
+      ],
+      "mmlu_math": [
+        {
+          "rank": 1,
+          "token_id": 17825,
+          "token_str": ".\r\n\r\n",
+          "cohens_d": 0.26987338237533653,
+          "abs_cohens_d": 0.26987338237533653
+        },
+        {
+          "rank": 2,
+          "token_id": 13,
+          "token_str": ".",
+          "cohens_d": 0.22013436272035333,
+          "abs_cohens_d": 0.22013436272035333
+        },
+        {
+          "rank": 3,
+          "token_id": 15,
+          "token_str": "0",
+          "cohens_d": -0.19635783963913758,
+          "abs_cohens_d": 0.19635783963913758
+        },
+        {
+          "rank": 4,
+          "token_id": 624,
+          "token_str": ".\n",
+          "cohens_d": 0.19330280865644642,
+          "abs_cohens_d": 0.19330280865644642
+        },
+        {
+          "rank": 5,
+          "token_id": 14908,
+          "token_str": ".`",
+          "cohens_d": 0.16164956020149704,
+          "abs_cohens_d": 0.16164956020149704
+        },
+        {
+          "rank": 6,
+          "token_id": 362,
+          "token_str": " A",
+          "cohens_d": -0.1378832094630582,
+          "abs_cohens_d": 0.1378832094630582
+        },
+        {
+          "rank": 7,
+          "token_id": 198,
+          "token_str": "\n",
+          "cohens_d": -0.124696321714102,
+          "abs_cohens_d": 0.124696321714102
+        },
+        {
+          "rank": 8,
+          "token_id": 58883,
+          "token_str": "\uff0e",
+          "cohens_d": 0.11905215414445174,
+          "abs_cohens_d": 0.11905215414445174
+        },
+        {
+          "rank": 9,
+          "token_id": 20,
+          "token_str": "5",
+          "cohens_d": -0.11738162698404749,
+          "abs_cohens_d": 0.11738162698404749
+        },
+        {
+          "rank": 10,
+          "token_id": 4889,
+          "token_str": " outside",
+          "cohens_d": 0.11371685090925086,
+          "abs_cohens_d": 0.11371685090925086
+        }
+      ]
+    }
+  },
+  "overlaps": [
+    {
+      "model": "gemma-2-2b",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "gemma-2-2b",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "gemma-2-2b",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.0625,
+      "shared_strs": [
+        ""
+      ]
+    },
+    {
+      "model": "gemma-2-2b-it",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.11764705882352941,
+      "shared_strs": [
+        ".",
+        ";"
+      ]
+    },
+    {
+      "model": "gemma-2-2b-it",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "gemma-2-2b-it",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.2,
+      "shared_strs": [
+        "",
+        "/",
+        "periods"
+      ]
+    },
+    {
+      "model": "gemma-2-9b",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "gemma-2-9b",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "gemma-2-9b",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.11764705882352941,
+      "shared_strs": [
+        "",
+        ","
+      ]
+    },
+    {
+      "model": "gemma-2-9b-it",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.058823529411764705,
+      "shared_strs": [
+        "."
+      ]
+    },
+    {
+      "model": "gemma-2-9b-it",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.14285714285714285,
+      "shared_strs": [
+        "",
+        "."
+      ]
+    },
+    {
+      "model": "gemma-2-9b-it",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.14285714285714285,
+      "shared_strs": [
+        ".",
+        "period"
+      ]
+    },
+    {
+      "model": "gemma-3-27b-it",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.1875,
+      "shared_strs": [
+        ",",
+        ".",
+        ";"
+      ]
+    },
+    {
+      "model": "gemma-3-27b-it",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.125,
+      "shared_strs": [
+        ".",
+        "\\."
+      ]
+    },
+    {
+      "model": "gemma-3-27b-it",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.21428571428571427,
+      "shared_strs": [
+        "",
+        "+",
+        "."
+      ]
+    },
+    {
+      "model": "gemma-7b",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.058823529411764705,
+      "shared_strs": [
+        ""
+      ]
+    },
+    {
+      "model": "gemma-7b",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.06666666666666667,
+      "shared_strs": [
+        ""
+      ]
+    },
+    {
+      "model": "gemma-7b",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.16666666666666666,
+      "shared_strs": [
+        "",
+        "2"
+      ]
+    },
+    {
+      "model": "llama-3.1-8b",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.25,
+      "shared_strs": [
+        "",
+        ".",
+        ";"
+      ]
+    },
+    {
+      "model": "llama-3.1-8b",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.058823529411764705,
+      "shared_strs": [
+        ""
+      ]
+    },
+    {
+      "model": "llama-3.1-8b",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.15384615384615385,
+      "shared_strs": [
+        "",
+        "+"
+      ]
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.0,
+      "jaccard_by_str": 0.0,
+      "shared_strs": []
+    },
+    {
+      "model": "mistral-7b-v0.3",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.16666666666666666,
+      "shared_strs": [
+        "",
+        "/"
+      ]
+    },
+    {
+      "model": "phi-4",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.05263157894736842,
+      "jaccard_by_str": 0.15384615384615385,
+      "shared_strs": [
+        "",
+        "."
+      ]
+    },
+    {
+      "model": "phi-4",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.25,
+      "shared_strs": [
+        "",
+        "."
+      ]
+    },
+    {
+      "model": "phi-4",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.2222222222222222,
+      "shared_strs": [
+        "",
+        "."
+      ]
+    },
+    {
+      "model": "qwen2.5-14b",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.06666666666666667,
+      "shared_strs": [
+        "."
+      ]
+    },
+    {
+      "model": "qwen2.5-14b",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.07142857142857142,
+      "shared_strs": [
+        "."
+      ]
+    },
+    {
+      "model": "qwen2.5-14b",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.25,
+      "jaccard_by_str": 0.15384615384615385,
+      "shared_strs": [
+        ".",
+        "Because"
+      ]
+    },
+    {
+      "model": "qwen2.5-14b-instruct",
+      "pair": "fever_vs_arithmetic",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.09090909090909091,
+      "shared_strs": [
+        "."
+      ]
+    },
+    {
+      "model": "qwen2.5-14b-instruct",
+      "pair": "fever_vs_mmlu_math",
+      "jaccard_by_id": 0.1111111111111111,
+      "jaccard_by_str": 0.06666666666666667,
+      "shared_strs": [
+        "."
+      ]
+    },
+    {
+      "model": "qwen2.5-14b-instruct",
+      "pair": "arithmetic_vs_mmlu_math",
+      "jaccard_by_id": 0.17647058823529413,
+      "jaccard_by_str": 0.2,
+      "shared_strs": [
+        "",
+        "."
+      ]
+    }
+  ]
+}
