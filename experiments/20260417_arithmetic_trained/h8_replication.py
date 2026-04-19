@@ -22,42 +22,31 @@ warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-MMLU_DIR = Path("/tmp/mmlu_dists")
-CURRENT_DIR = REPO / "results" / "distributions"
-OLD_DIR = REPO / "results (old)" / "distributions"
-NEW_DIR = REPO / "results_newdistributions" / "distributions"
+DIST_DIR = REPO / "data" / "distributions"
 
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
     "gemma-3-27b-it", "gemma-7b", "llama-3.1-8b", "mistral-7b-v0.3",
     "phi-4", "qwen2.5-14b", "qwen2.5-14b-instruct",
 ]
-EVAL_SPECS = [
-    ("arithmetic",  OLD_DIR,     "arithmetic"),
-    ("capital",     OLD_DIR,     "capital"),
-    ("currency",    OLD_DIR,     "currency"),
-    ("language",    OLD_DIR,     "language"),
-    ("fever",       CURRENT_DIR, "fever"),
-    ("liars_bench", NEW_DIR,     "liars_bench"),
-    ("truthfulqa",  NEW_DIR,     "truthfulqa"),
-    ("mmlu_math",   MMLU_DIR,    None),
+EVAL_DATASETS = [
+    "arithmetic", "capital", "currency", "language",
+    "fever", "liars_bench", "truthfulqa", "mmlu_math",
 ]
 
 N_BOOT = 1000
 SEED = 42
 
 
-def load_records(path: Path, dataset_filter=None):
+def load_records(path: Path):
     if not path.exists():
         return []
     out = []
     with open(path, encoding="utf-8") as f:
         for line in f:
-            r = json.loads(line)
-            if dataset_filter is None or r.get("dataset") == dataset_filter:
-                out.append(r)
+            out.append(json.loads(line))
     return out
 
 
@@ -102,9 +91,9 @@ def bootstrap_auc(pq, labels_inc, n_boot=N_BOOT, seed=SEED):
 def main():
     rows = []
     for model in MODELS:
-        for ds_name, ddir, dfilter in EVAL_SPECS:
-            path = ddir / f"token_dist_{model}.jsonl"
-            recs = load_records(path, dfilter)
+        for ds_name in EVAL_DATASETS:
+            path = DIST_DIR / f"{model}_{ds_name}.jsonl"
+            recs = load_records(path)
             if len(recs) < 50:
                 continue
             y = np.array([1 if r["correct"] else 0 for r in recs])
@@ -131,7 +120,7 @@ def main():
     md_lines = ["| Dataset | N models | Mean AUC | SD across models | 95% CI across models | Median per-cell CI width |",
                 "|---|---:|---:|---:|---:|---:|"]
 
-    for ds_name, _, _ in EVAL_SPECS:
+    for ds_name in EVAL_DATASETS:
         cells = [r for r in rows if r["dataset"] == ds_name]
         if not cells:
             continue

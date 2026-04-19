@@ -27,7 +27,7 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import (  # noqa: E402
     build_features, compute_token_cohens_d, select_top_tokens,
@@ -35,8 +35,8 @@ from analysis.classify_tokens import (  # noqa: E402
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
 OUT.mkdir(exist_ok=True)
-SYNTH_DIR = REPO / "results (old)" / "distributions"
-ALPACA_DIR = REPO / "results" / "distributions"
+DIST_DIR = REPO / "data" / "distributions"
+ALPACA_DIR = REPO / "data" / "alpaca"
 
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
@@ -99,12 +99,12 @@ def evaluate_with_threshold(err_correct: np.ndarray, err_incorrect: np.ndarray,
 def main() -> None:
     all_rows = []
     for model in MODELS:
-        arith_path = SYNTH_DIR / f"token_dist_{model}.jsonl"
+        arith_path = DIST_DIR / f"{model}_arithmetic.jsonl"
         alp_path = ALPACA_DIR / f"token_dist_{model}.jsonl"
         if not arith_path.exists() or not alp_path.exists():
             print(f"[skip] {model}: missing distribution file")
             continue
-        arith = load_records(arith_path, "arithmetic")
+        arith = load_records(arith_path, None)  # file is single-dataset
         alpaca = load_records(alp_path, "alpaca")
         if len(arith) < 1000:
             print(f"[skip] {model}: only {len(arith)} arithmetic records")
@@ -161,7 +161,8 @@ def main() -> None:
 
             # Cross-transport to capital/currency/language
             for ds in TRANSFER_DATASETS:
-                trans = load_records(arith_path, ds)
+                ds_path = DIST_DIR / f"{model}_{ds}.jsonl"
+                trans = load_records(ds_path, None)
                 if not trans:
                     continue
                 X_t, y_t, _ = build_features(trans, selected, mode="combined")

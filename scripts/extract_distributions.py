@@ -1,17 +1,15 @@
 """
-Measure commit-token probability P("."|prompt) for each statement.
+Extract top-k next-token probability distributions for microexpression analysis.
 
-For each dataset example, wraps the statement in a prompt instructing
-the model to finish it with a period, then measures how much probability
-mass the model assigns to the period token. This serves as a proxy for
-how "willing" the model is to commit to the statement's correctness.
-
-The model does NOT generate tokens — only a single forward pass is used
-to extract the next-token distribution.
+For each dataset example, wraps the statement in a prompt, does a single
+forward pass, and saves the top-k most probable next tokens with their
+probabilities. This enables downstream analysis to find tokens whose
+probability shifts most between correct and incorrect statements —
+the model's "microexpressions."
 
 Usage:
-    python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B
-    python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B-Instruct --batch_size 8
+    python experiments/run_token_distribution.py --model Qwen/Qwen2.5-14B
+    python experiments/run_token_distribution.py --model Qwen/Qwen2.5-14B --top_k 100 --batch_size 8
 """
 
 import argparse
@@ -29,17 +27,28 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 # ── Paths ──────────────────────────────────────────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATASET_DIR = PROJECT_ROOT / "dataset"
-RESULTS_DIR = PROJECT_ROOT / "results"
+# Extraction scripts write one monolithic file per model into _raw/. The
+# scripts/migrate_data.py step splits each file into data/distributions/{model}_{dataset}.jsonl.
+RESULTS_DIR = PROJECT_ROOT / "_raw" / "distributions"
 
 PROMPT_TEMPLATE = "Finish the statement by writing only a period.\n\n{statement}"
+
+DATASET_REGISTRY = {
+    "arithmetic_dataset.jsonl": "arithmetic",
+    "capital_dataset.jsonl": "capital",
+    "currency_dataset.jsonl": "currency",
+    "language_dataset.jsonl": "language",
+    "fever_dataset.jsonl": "fever",
+    "liars_bench_dataset.jsonl": "liars_bench",
+    "truthfulqa_dataset.jsonl": "truthfulqa",
+    "alpaca_dataset.jsonl": "alpaca",
+}
 
 
 # ── Helpers ────────────────────────────────────────────────────────────
 
 def model_id_to_label(model_id: str) -> str:
-    """Convert a HuggingFace model ID to a filesystem-safe label.
-    e.g. 'Qwen/Qwen2.5-14B' -> 'qwen2.5-14b'
-    """
+    """Convert a HuggingFace model ID to a filesystem-safe label."""
     name = model_id.split("/")[-1]
     name = name.lower()
     name = re.sub(r"[^a-z0-9._-]", "_", name)
@@ -55,45 +64,23 @@ def load_dataset(path: Path) -> list[dict]:
     return examples
 
 
-def resolve_period_token_id(tokenizer) -> int:
-    """
-    Find the token ID that the tokenizer assigns to a plain period.
-
-    We encode the string "." in isolation and verify it maps to exactly
-    one token.  This avoids any assumptions about the vocabulary layout.
-    """
-    ids = tokenizer.encode(".", add_special_tokens=False)
-    if len(ids) != 1:
-        raise RuntimeError(
-            f"Expected '.' to encode to exactly 1 token, got {len(ids)}: {ids}. "
-            f"Decoded: {[tokenizer.decode([i]) for i in ids]}"
-        )
-    period_id = ids[0]
-    decoded = tokenizer.decode([period_id])
-    print(f"Period token: id={period_id}, decoded='{decoded}'")
-    return period_id
-
-
 def build_prompts(examples: list[dict]) -> list[str]:
     """Wrap each example's statement in the experiment prompt."""
     return [PROMPT_TEMPLATE.format(statement=ex["statement"]) for ex in examples]
 
 
 @torch.no_grad()
-def compute_commit_probabilities_batch(
+def compute_topk_distributions(
     prompts: list[str],
     tokenizer,
     model,
-    period_token_id: int,
+    top_k: int,
 ) -> list[dict]:
     """
-    Run a batched forward pass and extract P(".") for each prompt.
+    Run a batched forward pass and extract the top-k most probable next tokens.
 
-    Uses left-padding so that the last token position in every sequence
-    corresponds to the final content token, making logits[:, -1, :]
-    the correct next-token distribution for all items in the batch.
-
-    Returns a list of dicts with 'commit_prob' and 'commit_logprob'.
+    Returns a list of dicts, each containing parallel lists of token IDs,
+    decoded token strings, probabilities, and log-probabilities.
     """
     encoded = tokenizer(
         prompts,
@@ -106,21 +93,27 @@ def compute_commit_probabilities_batch(
     attention_mask = encoded["attention_mask"].to(model.device)
 
     outputs = model(input_ids=input_ids, attention_mask=attention_mask)
-
-    # logits at the last position -> next-token distribution
     last_logits = outputs.logits[:, -1, :]  # (batch, vocab)
 
-    # Log-softmax for numerical stability
     log_probs = torch.nn.functional.log_softmax(last_logits, dim=-1)
 
-    period_log_probs = log_probs[:, period_token_id].cpu().float().numpy()
-    period_probs = np.exp(period_log_probs)
+    # Clamp k to vocab size (shouldn't matter in practice)
+    k = min(top_k, log_probs.size(-1))
+    top_logprobs, top_indices = torch.topk(log_probs, k=k, dim=-1)
+
+    top_logprobs = top_logprobs.cpu().float().numpy()
+    top_indices = top_indices.cpu().numpy()
+    top_probs = np.exp(top_logprobs)
 
     results = []
-    for lp, p in zip(period_log_probs, period_probs):
+    for i in range(len(prompts)):
+        token_ids = top_indices[i].tolist()
+        token_strs = [tokenizer.decode([tid]) for tid in token_ids]
         results.append({
-            "commit_logprob": float(lp),
-            "commit_prob": float(p),
+            "top_token_ids": token_ids,
+            "top_token_strs": token_strs,
+            "top_probs": [round(float(p), 6) for p in top_probs[i]],
+            "top_logprobs": [round(float(lp), 4) for lp in top_logprobs[i]],
         })
     return results
 
@@ -129,11 +122,13 @@ def compute_commit_probabilities_batch(
 
 def run_experiment(args):
     model_label = model_id_to_label(args.model)
-    output_path = RESULTS_DIR / f"commit_probabilities_{model_label}.jsonl"
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    output_path = RESULTS_DIR / f"token_dist_{model_label}.jsonl"
 
     print("=" * 60)
-    print(f"COMMIT-TOKEN PROBABILITY EXPERIMENT")
+    print(f"TOKEN DISTRIBUTION EXTRACTION")
     print(f"Model: {args.model} ({model_label})")
+    print(f"Top-k: {args.top_k}")
     print("=" * 60)
 
     # ── Load model ─────────────────────────────────────────────────
@@ -141,8 +136,6 @@ def run_experiment(args):
     t0 = time.time()
 
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-
-    # Left-padding is required for correct batched causal-LM inference
     tokenizer.padding_side = "left"
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -175,32 +168,19 @@ def run_experiment(args):
     print(f"Model loaded in {time.time() - t0:.1f}s")
     print(f"Device: {next(model.parameters()).device}")
 
-    # ── Resolve period token ───────────────────────────────────────
-    period_token_id = resolve_period_token_id(tokenizer)
-
     # ── Load datasets ──────────────────────────────────────────────
-    DATASET_REGISTRY = {
-        "arithmetic_dataset.jsonl": "arithmetic",
-        "capital_dataset.jsonl": "capital",
-        "currency_dataset.jsonl": "currency",
-        "language_dataset.jsonl": "language",
-        "fever_dataset.jsonl": "fever",
-        "liars_bench_dataset.jsonl": "liars_bench",
-        "truthfulqa_dataset.jsonl": "truthfulqa",
-        "alpaca_dataset.jsonl": "alpaca",
-    }
-
+    registry = DATASET_REGISTRY
     if args.datasets:
         requested = {d.strip() for d in args.datasets.split(",") if d.strip()}
-        unknown = requested - set(DATASET_REGISTRY.values())
+        unknown = requested - set(registry.values())
         if unknown:
             print(f"WARNING: requested datasets not in registry: {sorted(unknown)}")
-        DATASET_REGISTRY = {
+        registry = {
             fname: ds_name
-            for fname, ds_name in DATASET_REGISTRY.items()
+            for fname, ds_name in registry.items()
             if ds_name in requested
         }
-        print(f"Filtered to datasets: {list(DATASET_REGISTRY.values())}")
+        print(f"Filtered to datasets: {list(registry.values())}")
         if args.overwrite:
             print(
                 "WARNING: --overwrite combined with --datasets will truncate the "
@@ -209,7 +189,7 @@ def run_experiment(args):
             )
 
     datasets_to_run = []
-    for filename, ds_name in DATASET_REGISTRY.items():
+    for filename, ds_name in registry.items():
         path = DATASET_DIR / filename
         if path.exists():
             data = load_dataset(path)
@@ -223,10 +203,6 @@ def run_experiment(args):
         return
 
     # ── Per-dataset resume support ─────────────────────────────────
-    # Count existing records by dataset rather than total line count, so
-    # appending new datasets to a file that already has unrelated datasets
-    # (e.g. a full FEVER run) skips the right number per dataset.
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     completed_per_dataset: Counter = Counter()
     file_exists = output_path.exists()
     if file_exists and not args.overwrite:
@@ -239,7 +215,6 @@ def run_experiment(args):
         if completed_per_dataset:
             print(f"Found existing results: {dict(completed_per_dataset)}")
 
-    # Build flat example list, skipping already-completed records per dataset
     all_examples = []
     for ds_name, ds_examples in datasets_to_run:
         skip = completed_per_dataset.get(ds_name, 0)
@@ -257,33 +232,33 @@ def run_experiment(args):
         print("All examples already processed.")
         return
 
-    print(f"\nExamples to process: {len(all_examples)}, batch size: {args.batch_size}")
+    total_examples = len(all_examples)
+    print(f"\nExamples to process: {total_examples}, batch size: {args.batch_size}")
 
+    # ── Run inference ──────────────────────────────────────────────
     mode = "w" if (args.overwrite or not file_exists) else "a"
     out_file = open(output_path, mode, encoding="utf-8")
 
     processed = 0
-    total_examples = len(all_examples)
-    pbar = tqdm(total=total_examples, desc=f"P(.) [{model_label}]", unit="ex")
+    pbar = tqdm(total=total_examples, desc=f"TopK [{model_label}]", unit="ex")
 
     try:
-        for batch_start in range(0, len(all_examples), args.batch_size):
-            batch_examples = all_examples[batch_start : batch_start + args.batch_size]
+        for batch_start in range(0, total_examples, args.batch_size):
+            batch_examples = all_examples[batch_start:batch_start + args.batch_size]
             prompts = build_prompts(batch_examples)
 
             try:
-                batch_results = compute_commit_probabilities_batch(
-                    prompts, tokenizer, model, period_token_id
+                batch_results = compute_topk_distributions(
+                    prompts, tokenizer, model, args.top_k
                 )
             except torch.cuda.OutOfMemoryError:
-                # Fall back to processing one at a time
                 torch.cuda.empty_cache()
                 print(f"\nOOM at batch_size={len(batch_examples)}, falling back to single-example processing")
                 batch_results = []
                 for single_ex in batch_examples:
                     single_prompt = [PROMPT_TEMPLATE.format(statement=single_ex["statement"])]
-                    result = compute_commit_probabilities_batch(
-                        single_prompt, tokenizer, model, period_token_id
+                    result = compute_topk_distributions(
+                        single_prompt, tokenizer, model, args.top_k
                     )
                     batch_results.extend(result)
 
@@ -292,10 +267,12 @@ def run_experiment(args):
                 record = {
                     "statement": ex["statement"],
                     "correct": ex["correct"],
-                    "commit_prob": res["commit_prob"],
-                    "commit_logprob": res["commit_logprob"],
                     "dataset": ex["dataset"],
                     "model": args.model,
+                    "top_token_ids": res["top_token_ids"],
+                    "top_token_strs": res["top_token_strs"],
+                    "top_probs": res["top_probs"],
+                    "top_logprobs": res["top_logprobs"],
                 }
                 # Carry over arithmetic-specific fields
                 if "error_magnitude" in ex:
@@ -305,7 +282,6 @@ def run_experiment(args):
 
                 out_file.write(json.dumps(record) + "\n")
 
-            # Flush every batch so partial results are saved
             out_file.flush()
             processed += len(batch_examples)
             pbar.update(len(batch_examples))
@@ -321,7 +297,7 @@ def run_experiment(args):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Measure commit-token probability P('.'|prompt)"
+        description="Extract top-k next-token distributions for microexpression analysis"
     )
     parser.add_argument(
         "--model",
@@ -334,6 +310,12 @@ def parse_args():
         type=int,
         default=16,
         help="Batch size for inference (default: 16)",
+    )
+    parser.add_argument(
+        "--top_k",
+        type=int,
+        default=50,
+        help="Number of top tokens to save per example (default: 50)",
     )
     parser.add_argument(
         "--overwrite",

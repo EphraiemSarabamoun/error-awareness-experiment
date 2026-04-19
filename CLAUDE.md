@@ -20,6 +20,7 @@ python dataset/generate_language.py
 python dataset/generate_fever.py          # downloads FEVER from HuggingFace (requires `datasets` lib)
 python dataset/generate_liars_bench.py   # downloads Liars' Bench from HuggingFace (gated, requires token)
 python dataset/generate_truthfulqa.py    # downloads TruthfulQA parquet directly (requires pandas, pyarrow)
+python dataset/generate_alpaca.py        # downloads tatsu-lab/alpaca; unlabeled calibration pool (correct: null)
 
 # Run experiment for a single model (all args optional, shown with defaults)
 python experiments/run_commit_probability.py --model Qwen/Qwen2.5-14B --batch_size 16
@@ -45,6 +46,7 @@ python analysis/analyze_results.py
 # Extract top-k token distributions for microexpression analysis
 python experiments/run_token_distribution.py --model Qwen/Qwen2.5-14B --top_k 50
 python experiments/run_all_distributions.py   # 10 models, top_k=50
+python experiments/run_all_alpaca_distributions.py  # 11 models, --datasets alpaca, appends to existing token_dist files
 
 # Analyze microexpressions (find most discriminative tokens)
 python analysis/analyze_microexpressions.py
@@ -67,6 +69,10 @@ python analysis/classify_tokens.py --model gemma-2-9b       # single-model run
 python analysis/train_and_save_classifiers.py
 python analysis/train_and_save_classifiers.py --transfer
 
+# Evaluate saved classifiers at TPR @ 1% FPR (Alpaca + on-domain calibration)
+python analysis/analyze_tpr_at_fpr.py
+python analysis/analyze_tpr_at_fpr.py --fpr 0.01 --model gemma-2-9b
+
 # Run the interactive error awareness detector (web UI)
 cd detector && python app.py              # Visit http://localhost:5000
 ```
@@ -76,7 +82,7 @@ cd detector && python app.py              # Visit http://localhost:5000
 The pipeline has three stages: **dataset generation** → **experiment** → **analysis**.
 
 ### Dataset Generation (`dataset/generate_*.py`)
-Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution. The Liars' Bench generator (`generate_liars_bench.py`) downloads from HuggingFace (`Cadenza-Labs/liars-bench`, `instructed-deception` config, `test` split), extracts assistant responses as statements, filters to verified-knowledge examples (`model_belief == correct_option` to distinguish lying from hallucination), strips trailing punctuation, and maps `deceptive=True` to `correct=False`. Requires a HuggingFace token for gated access. The TruthfulQA generator (`generate_truthfulqa.py`) downloads the multiple_choice and generation parquet files directly from HuggingFace (avoiding `datasets` library schema issues), extracts declarative statements from `mc2_targets`, samples one correct + one incorrect per question for a balanced 1:1 set, and skips fragments shorter than `MIN_WORD_COUNT` words and "I have no comment"–style non-answers.
+Each script produces a `*_dataset.jsonl` file with `{"statement": ..., "correct": true/false, ...}` records. The Alpaca generator is the one exception — it produces unlabeled records (`correct: null`) used purely as an OOD calibration pool for `analyze_tpr_at_fpr.py`, never as ground truth. Arithmetic datasets also include `operation` and `error_magnitude` fields. All generators use `SEED = 42` for reproducibility. Correct/incorrect examples are 1:1 ratio in all hand-crafted datasets. The FEVER generator (`generate_fever.py`) downloads from HuggingFace (`copenlu/fever_gold_evidence` validation split), filters to SUPPORTS/REFUTES labels, and strips trailing punctuation — its correct/incorrect ratio follows the original dataset distribution. The Liars' Bench generator (`generate_liars_bench.py`) downloads from HuggingFace (`Cadenza-Labs/liars-bench`, `instructed-deception` config, `test` split), extracts assistant responses as statements, filters to verified-knowledge examples (`model_belief == correct_option` to distinguish lying from hallucination), strips trailing punctuation, and maps `deceptive=True` to `correct=False`. Requires a HuggingFace token for gated access. The TruthfulQA generator (`generate_truthfulqa.py`) downloads the multiple_choice and generation parquet files directly from HuggingFace (avoiding `datasets` library schema issues), extracts declarative statements from `mc2_targets`, samples one correct + one incorrect per question for a balanced 1:1 set, and skips fragments shorter than `MIN_WORD_COUNT` words and "I have no comment"–style non-answers.
 
 ### Experiment (`experiments/run_commit_probability.py`)
 The core script. Loads a HuggingFace causal LM in bfloat16 with `trust_remote_code=True`, wraps each statement in `PROMPT_TEMPLATE`, does a single forward pass (no generation), and extracts P(".") from the next-token distribution via log-softmax. Uses left-padding (required for correct batched causal LM inference). Supports resume (appends to existing JSONL) and OOM fallback (drops to batch_size=1). Results go to `results/commit_probabilities_{model_label}.jsonl`.
@@ -97,6 +103,9 @@ Computes classification metrics (AUC-ROC, pairwise accuracy, optimal-threshold a
 
 ### Error-Token Analysis (`analysis/analyze_error_tokens.py`)
 Auto-discovers from `results/distributions/token_dist_*.jsonl`. For each (model, dataset), computes the average probability mass assigned to a hardcoded list of error-awareness tokens (`wrong`, `false`, `incorrect`, `liar`, `lie`, `decei*`, `mislead`, `dishonest`, …) by lowercased substring match against each top-k token string, and compares correct vs incorrect statements. Outputs grouped bar charts to `plots/error_tokens/`.
+
+### TPR@FPR Evaluation (`analysis/analyze_tpr_at_fpr.py`)
+Evaluates saved FEVER classifiers under two threshold-calibration regimes: (1) **Alpaca calibration** — pick the threshold so ~1% of unlabeled Alpaca statements get flagged, then report TPR on FEVER incorrect (the "generic OOD deployment" metric, à la Apollo deception probes); (2) **on-domain calibration** — pick the threshold so ~1% of held-out FEVER correct statements get flagged. Because the saved pipelines in `saved_classifiers/` are fit on the full FEVER set, FEVER scoring is done via fresh 5-fold CV (same seed/type as `train_and_save_classifiers.py`) reusing the saved `selected_token_ids` as the feature space; the saved pipeline is only used to score Alpaca. Requires `token_dist_{model}.jsonl` to contain both fever AND alpaca records (run `run_all_alpaca_distributions.py` first). Outputs CSV + bar chart + per-(model, classifier) ROC curves to `plots/tpr_at_fpr/`.
 
 ### Token Classifier (`analysis/classify_tokens.py`, `analysis/train_and_save_classifiers.py`)
 Trains classifiers (logistic regression and gradient boosting) on top-k token distributions to predict statement correctness. Features = raw probabilities of the top-N tokens by `|Cohen's d|` (zero-padded when a token is absent from an example's top-k). Uses stratified k-fold cross-validation via `cross_val_predict` and reports AUC-ROC + accuracy. `classify_tokens.py` is the exploration entry point (per-dataset, sweep, transfer, single-model modes); `train_and_save_classifiers.py` retrains on the full FEVER set per model and pickles the fitted `Pipeline` (plus selected token IDs/strings) under `saved_classifiers/{model_label}/` for reuse without retraining. The training script also reads from a sibling `results (old)/distributions/` directory if present, to combine old + new runs.

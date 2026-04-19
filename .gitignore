@@ -1,10 +1,21 @@
+# Data (regenerate via scripts/ — see README quickstart)
+data/
+_raw/
+
+# Legacy result dirs (kept locally but not in git; deleted in 2026-04-18 reorg)
 results/
 results_liars_v2/
 results_merged (old)/
 results (old)/
+results_newdistributions/
+results_final/
+
+# Plots (regeneratable)
 plots/
 plots_old/
 plots_liars_v2/
+
+# Python
 __pycache__/
 *.pyc
 .DS_Store
@@ -16,3 +27,6 @@ venv/
 *.swp
 .idea/
 .vscode/
+
+# HF caches
+.cache/

@@ -26,14 +26,13 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import build_features, compute_token_cohens_d, select_top_tokens  # noqa
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-MMLU_DIR = Path("/tmp/mmlu_dists")
-SYNTH_DIR = REPO / "results (old)" / "distributions"
-ALPACA_DIR = REPO / "results" / "distributions"
+DIST_DIR = REPO / "data" / "distributions"
+ALPACA_DIR = REPO / "data" / "alpaca"
 
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
@@ -81,13 +80,12 @@ def eval_block(err_c, err_i, err_alpaca, fprs):
 
 rows = []
 for model in MODELS:
-    mmlu_path = MMLU_DIR / f"token_dist_{model}.jsonl"
-    synth_path = SYNTH_DIR / f"token_dist_{model}.jsonl"
+    mmlu_path = DIST_DIR / f"{model}_mmlu_math.jsonl"
     alpaca_path = ALPACA_DIR / f"token_dist_{model}.jsonl"
     if not mmlu_path.exists():
         print(f"[skip] {model}: no mmlu distributions")
         continue
-    mmlu = load_records(mmlu_path)  # all rows (one dataset)
+    mmlu = load_records(mmlu_path)
     alpaca = load_records(alpaca_path, "alpaca")
 
     if len(mmlu) < 500:
@@ -128,7 +126,7 @@ for model in MODELS:
 
         # Cross-transport to arithmetic / capital / currency / language
         for ds in TRANSFER_DATASETS:
-            trans = load_records(synth_path, ds)
+            trans = load_records(DIST_DIR / f"{model}_{ds}.jsonl")
             if not trans:
                 continue
             X_tr, y_tr, _ = build_features(trans, selected, mode="combined")

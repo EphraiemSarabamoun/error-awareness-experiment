@@ -34,7 +34,7 @@ from sklearn.pipeline import Pipeline
 
 # ── Paths ──────────────────────────────────────────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-RESULTS_DIR = PROJECT_ROOT / "results" / "distributions"
+RESULTS_DIR = PROJECT_ROOT / "data" / "distributions"
 PLOTS_DIR = PROJECT_ROOT / "plots" / "classifier"
 
 

@@ -27,15 +27,13 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import build_features, compute_token_cohens_d, select_top_tokens  # noqa
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-MMLU_DIR = Path("/tmp/mmlu_dists")
-ALPACA_DIR = REPO / "results" / "distributions"
-SYNTH_DIR = REPO / "results (old)" / "distributions"
-NEW_DIR   = REPO / "results_newdistributions" / "distributions"
+DIST_DIR = REPO / "data" / "distributions"
+ALPACA_DIR = REPO / "data" / "alpaca"
 SAVED = REPO / "saved_classifiers"
 
 MODELS = [
@@ -69,7 +67,7 @@ def sanity_checks() -> list[dict]:
     rows = []
     N_FEATURES_GRID = [10, 25, 50, 100]
     for model in MODELS:
-        mmlu_path = MMLU_DIR / f"token_dist_{model}.jsonl"
+        mmlu_path = DIST_DIR / f"{model}_mmlu_math.jsonl"
         if not mmlu_path.exists():
             continue
         mmlu = load(mmlu_path)
@@ -164,15 +162,7 @@ def fever_transport() -> list[dict]:
     print("# FEVER-TRAINED (saved pickle) -> all other datasets")
     print("#" * 80)
     rows = []
-    EVAL_MAP = {
-        "mmlu_math":     (MMLU_DIR,   None),
-        "truthfulqa":    (NEW_DIR,    "truthfulqa"),
-        "liars_bench":   (NEW_DIR,    "liars_bench"),
-        "arithmetic":    (SYNTH_DIR,  "arithmetic"),
-        "capital":       (SYNTH_DIR,  "capital"),
-        "currency":      (SYNTH_DIR,  "currency"),
-        "language":      (SYNTH_DIR,  "language"),
-    }
+    EVAL_DATASETS = ["mmlu_math", "truthfulqa", "liars_bench", "arithmetic", "capital", "currency", "language"]
     for model in MODELS:
         alpaca = load(ALPACA_DIR / f"token_dist_{model}.jsonl", "alpaca")
         clf_dir = SAVED / model
@@ -186,11 +176,11 @@ def fever_transport() -> list[dict]:
             pipeline = saved["pipeline"]
             X_alpaca, _, _ = build_features(alpaca, selected, mode="combined")
             err_alpaca = 1.0 - pipeline.predict_proba(X_alpaca)[:, 1]
-            for ds_name, (ddir, ds_filter) in EVAL_MAP.items():
-                ep = ddir / f"token_dist_{model}.jsonl"
+            for ds_name in EVAL_DATASETS:
+                ep = DIST_DIR / f"{model}_{ds_name}.jsonl"
                 if not ep.exists():
                     continue
-                recs = load(ep, ds_filter)
+                recs = load(ep)
                 if not recs:
                     continue
                 X, y, _ = build_features(recs, selected, mode="combined")

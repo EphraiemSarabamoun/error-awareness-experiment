@@ -21,20 +21,19 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import build_features, compute_token_cohens_d, select_top_tokens  # noqa
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-ARITH_DIR = REPO / "results (old)" / "distributions"   # has arithmetic
-NEW_DIR   = REPO / "results_newdistributions" / "distributions"  # has liars_bench + truthfulqa
-ALPACA_DIR = REPO / "results" / "distributions"
+DIST_DIR = REPO / "data" / "distributions"
+ALPACA_DIR = REPO / "data" / "alpaca"
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
     "gemma-3-27b-it", "gemma-7b", "llama-3.1-8b", "mistral-7b-v0.3",
     "phi-4", "qwen2.5-14b", "qwen2.5-14b-instruct",
 ]
-EVAL_DATASETS = [("truthfulqa", NEW_DIR), ("liars_bench", NEW_DIR)]
+EVAL_DATASETS = ["truthfulqa", "liars_bench"]
 FPR_GRID = [0.01, 0.05, 0.10, 0.20]
 SEED = 42
 
@@ -53,8 +52,17 @@ def make_gb(): return Pipeline([("scaler", StandardScaler()), ("clf", GradientBo
 def thr(scores, fpr): return float(np.quantile(scores, 1.0 - fpr, method="higher"))
 
 rows = []
+def load_all(path):
+    out = []
+    if not path.exists(): return out
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            out.append(json.loads(line))
+    return out
+
+
 for model in MODELS:
-    arith = load_records(ARITH_DIR / f"token_dist_{model}.jsonl", "arithmetic")
+    arith = load_all(DIST_DIR / f"{model}_arithmetic.jsonl")
     alpaca = load_records(ALPACA_DIR / f"token_dist_{model}.jsonl", "alpaca")
     if len(arith) < 1000 or not alpaca:
         print(f"[skip] {model}: arith={len(arith)} alpaca={len(alpaca)}")
@@ -73,11 +81,11 @@ for model in MODELS:
         pipe = build()
         pipe.fit(X_train, y_train)
         err_alpaca = 1.0 - pipe.predict_proba(X_alpaca)[:, 1]
-        for ds_name, ds_dir in EVAL_DATASETS:
-            eval_path = ds_dir / f"token_dist_{model}.jsonl"
+        for ds_name in EVAL_DATASETS:
+            eval_path = DIST_DIR / f"{model}_{ds_name}.jsonl"
             if not eval_path.exists():
                 continue
-            recs = load_records(eval_path, ds_name)
+            recs = load_all(eval_path)
             if not recs:
                 continue
             X_e, y_e, _ = build_features(recs, selected, mode="combined")

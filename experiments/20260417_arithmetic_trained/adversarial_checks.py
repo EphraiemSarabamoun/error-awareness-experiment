@@ -22,40 +22,28 @@ warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-MMLU_DIR  = Path("/tmp/mmlu_dists")
-CURRENT_DIR = REPO / "results" / "distributions"       # fever + alpaca
-OLD_DIR    = REPO / "results (old)" / "distributions"  # synthetic
-NEW_DIR    = REPO / "results_newdistributions" / "distributions"  # liars+truthfulqa
+DIST_DIR = REPO / "data" / "distributions"
 
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
     "gemma-3-27b-it", "gemma-7b", "llama-3.1-8b", "mistral-7b-v0.3",
     "phi-4", "qwen2.5-14b", "qwen2.5-14b-instruct",
 ]
-# (dataset_name, source_dir, dataset_filter_in_jsonl)
-EVAL_SPECS = [
-    ("arithmetic",  OLD_DIR,     "arithmetic"),
-    ("capital",     OLD_DIR,     "capital"),
-    ("currency",    OLD_DIR,     "currency"),
-    ("language",    OLD_DIR,     "language"),
-    ("fever",       CURRENT_DIR, "fever"),
-    ("liars_bench", NEW_DIR,     "liars_bench"),
-    ("truthfulqa",  NEW_DIR,     "truthfulqa"),
-    ("mmlu_math",   MMLU_DIR,    None),
+EVAL_DATASETS = [
+    "arithmetic", "capital", "currency", "language",
+    "fever", "liars_bench", "truthfulqa", "mmlu_math",
 ]
 
 
-def load_records(path: Path, dataset_filter=None):
+def load_records(path: Path):
     out = []
     if not path.exists():
         return out
     with open(path, encoding="utf-8") as f:
         for line in f:
-            r = json.loads(line)
-            if dataset_filter is None or r.get("dataset") == dataset_filter:
-                out.append(r)
+            out.append(json.loads(line))
     return out
 
 
@@ -77,9 +65,9 @@ def p_question(rec):
 def pq_check():
     rows = []
     for model in MODELS:
-        for ds_name, ddir, dfilter in EVAL_SPECS:
-            path = ddir / f"token_dist_{model}.jsonl"
-            recs = load_records(path, dfilter)
+        for ds_name in EVAL_DATASETS:
+            path = DIST_DIR / f"{model}_{ds_name}.jsonl"
+            recs = load_records(path)
             if len(recs) < 50:
                 continue
             y = np.array([1 if r["correct"] else 0 for r in recs])
@@ -180,7 +168,7 @@ for r in pq_rows:
     by_ds[r["dataset"]].append(r)
 print(f"{'dataset':12s}  {'AUC min':>8s}  {'mean':>8s}  {'max':>8s}  {'max_model':30s}  {'mean |d|':>8s}")
 print("-" * 90)
-for ds in ["fever", "arithmetic", "capital", "currency", "language", "mmlu_math", "truthfulqa", "liars_bench"]:
+for ds in EVAL_DATASETS:
     rs = by_ds.get(ds, [])
     if not rs:
         continue

@@ -88,7 +88,7 @@ def run(args):
     print(f"Loaded {len(ds)} rows from {args.dataset}")
 
     label = model_id_to_label(args.model)
-    out_dir = Path(__file__).parent.parent / "results" / "distributions_ptrue"
+    out_dir = Path(__file__).parent.parent / "data" / "ptrue"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"ptrue_{label}.jsonl"
 

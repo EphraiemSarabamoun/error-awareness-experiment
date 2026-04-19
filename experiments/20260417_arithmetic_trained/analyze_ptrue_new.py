@@ -11,8 +11,8 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
-IN_DIR = REPO / "results" / "distributions_ptrue_claim"
+REPO = Path(__file__).resolve().parents[2]
+IN_DIR = REPO / "data" / "ptrue"
 OUT_CSV = REPO / "experiments" / "20260417_arithmetic_trained" / "results" / "ptrue_claim.csv"
 
 MODELS = [

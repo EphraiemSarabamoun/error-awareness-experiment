@@ -26,14 +26,13 @@ from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import build_features, compute_token_cohens_d, select_top_tokens  # noqa
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-ARITH_DIR = REPO / "results (old)" / "distributions"
-ALPACA_DIR = REPO / "results" / "distributions"
-MMLU_DIR  = Path("/tmp/mmlu_dists")
+DIST_DIR = REPO / "data" / "distributions"
+ALPACA_DIR = REPO / "data" / "alpaca"
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
     "gemma-3-27b-it", "gemma-7b", "llama-3.1-8b", "mistral-7b-v0.3",
@@ -58,13 +57,13 @@ def thr(scores, fpr): return float(np.quantile(scores, 1.0 - fpr, method="higher
 
 rows = []
 for model in MODELS:
-    arith = load_records(ARITH_DIR / f"token_dist_{model}.jsonl", "arithmetic")
+    arith = load_records(DIST_DIR / f"{model}_arithmetic.jsonl")
     alpaca = load_records(ALPACA_DIR / f"token_dist_{model}.jsonl", "alpaca")
-    mmlu_path = MMLU_DIR / f"token_dist_{model}.jsonl"
+    mmlu_path = DIST_DIR / f"{model}_mmlu_math.jsonl"
     if not mmlu_path.exists():
         print(f"[skip] {model}: no mmlu file")
         continue
-    mmlu = load_records(mmlu_path)  # all rows (one dataset)
+    mmlu = load_records(mmlu_path)
 
     if len(arith) < 1000:
         print(f"[skip] {model}: arith={len(arith)}")

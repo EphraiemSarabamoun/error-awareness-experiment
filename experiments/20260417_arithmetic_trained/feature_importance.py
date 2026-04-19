@@ -26,37 +26,29 @@ warnings.filterwarnings("ignore", category=UserWarning, module="sklearn")
 
 import numpy as np
 
-REPO = Path("/Users/fatherdomadious/projects/error-awareness-experiment")
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from analysis.classify_tokens import compute_token_cohens_d  # noqa: E402
 
 OUT = REPO / "experiments" / "20260417_arithmetic_trained" / "results"
-CURRENT_DIR = REPO / "results" / "distributions"
-OLD_DIR = REPO / "results (old)" / "distributions"
-MMLU_DIR = Path("/tmp/mmlu_dists")
+DIST_DIR = REPO / "data" / "distributions"
 
 MODELS = [
     "gemma-2-2b", "gemma-2-2b-it", "gemma-2-9b", "gemma-2-9b-it",
     "gemma-3-27b-it", "gemma-7b", "llama-3.1-8b", "mistral-7b-v0.3",
     "phi-4", "qwen2.5-14b", "qwen2.5-14b-instruct",
 ]
-TRAIN_SPECS = [
-    ("fever",      CURRENT_DIR, "fever"),
-    ("arithmetic", OLD_DIR,     "arithmetic"),
-    ("mmlu_math",  MMLU_DIR,    None),
-]
+TRAIN_DATASETS = ["fever", "arithmetic", "mmlu_math"]
 TOP_N = 10
 
 
-def load_records(path, dataset_filter):
+def load_records(path):
     if not path.exists():
         return []
     out = []
     with open(path, encoding="utf-8") as f:
         for line in f:
-            r = json.loads(line)
-            if dataset_filter is None or r.get("dataset") == dataset_filter:
-                out.append(r)
+            out.append(json.loads(line))
     return out
 
 
@@ -85,9 +77,9 @@ def main():
     per_model = {}
     for model in MODELS:
         per_train = {}
-        for tname, ddir, dfilter in TRAIN_SPECS:
-            path = ddir / f"token_dist_{model}.jsonl"
-            recs = load_records(path, dfilter)
+        for tname in TRAIN_DATASETS:
+            path = DIST_DIR / f"{model}_{tname}.jsonl"
+            recs = load_records(path)
             if len(recs) < 500:
                 print(f"[skip] {model}/{tname}: only {len(recs)} records")
                 continue
