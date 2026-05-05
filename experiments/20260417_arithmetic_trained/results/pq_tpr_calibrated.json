@@ -1,0 +1,5722 @@
+[
+  {
+    "model": "gemma-2-2b",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.5442349512,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.04248,
+        "tpr": 0.10224,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.57868,
+        "tpr": 0.62228,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.93308,
+        "tpr": 0.905,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.011172,
+        "achieved_fpr": 0.00972,
+        "tpr": 0.03204,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00932,
+        "achieved_fpr": 0.0494,
+        "tpr": 0.11164,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.008449,
+        "achieved_fpr": 0.09868,
+        "tpr": 0.18444,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.007488,
+        "achieved_fpr": 0.19536,
+        "tpr": 0.29152,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.968533950617284,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.044444444444444446,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.0,
+        "tpr": 0.4888888888888889,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.011111111111111112,
+        "tpr": 0.8111111111111111,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003496,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.75,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002491,
+        "achieved_fpr": 0.03888888888888889,
+        "tpr": 0.9222222222222223,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002329,
+        "achieved_fpr": 0.08888888888888889,
+        "tpr": 0.9333333333333333,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.002102,
+        "achieved_fpr": 0.17222222222222222,
+        "tpr": 0.95,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.6831275720164609,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.009259259259259259,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.009259259259259259,
+        "tpr": 0.027777777777777776,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.09259259259259259,
+        "tpr": 0.12962962962962962,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.005978,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.018518518518518517,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003961,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.05555555555555555,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003085,
+        "achieved_fpr": 0.09259259259259259,
+        "tpr": 0.12962962962962962,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.002329,
+        "achieved_fpr": 0.18518518518518517,
+        "tpr": 0.3333333333333333,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.968342326343829,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.6115702479338843,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.08264462809917356,
+        "tpr": 0.8925619834710744,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.7520661157024794,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": 0.005542999999999999,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.8760330578512396,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005248,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9008264462809917,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.004506,
+        "achieved_fpr": 0.19834710743801653,
+        "tpr": 0.9421487603305785,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.70027646968262,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.02366010649867481,
+        "tpr": 0.12433183288788859,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.0990067105443355,
+        "tpr": 0.3243072162048108,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.2621865257425503,
+        "tpr": 0.5800393866929244,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.013141,
+        "achieved_fpr": 0.00998928568551473,
+        "tpr": 0.06590237726825152,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.007187,
+        "achieved_fpr": 0.04986586967204531,
+        "tpr": 0.20503938669292446,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0052510000000000005,
+        "achieved_fpr": 0.09930477793979038,
+        "tpr": 0.32457096638064425,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00361,
+        "achieved_fpr": 0.196700313373559,
+        "tpr": 0.4962723308482206,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.5164947636238069,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0008905600633287156,
+        "tpr": 0.007014590347923681,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.002968533544429052,
+        "tpr": 0.01112981668537224,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.005640213734415199,
+        "tpr": 0.015525626636737748,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.002187,
+        "achieved_fpr": 0.009796160696615873,
+        "tpr": 0.02132435465768799,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000912,
+        "achieved_fpr": 0.047793390065307736,
+        "tpr": 0.07426112981668537,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000536,
+        "achieved_fpr": 0.09627943795764893,
+        "tpr": 0.13112607557052003,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000245,
+        "achieved_fpr": 0.19503265386898871,
+        "tpr": 0.2555181444070333,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.5653937084922097,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.020100502512562814,
+        "tpr": 0.08040201005025126,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.13944723618090452,
+        "tpr": 0.2236180904522613,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.3417085427135678,
+        "tpr": 0.457286432160804,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.012588,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.035175879396984924,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.007504,
+        "achieved_fpr": 0.04522613065326633,
+        "tpr": 0.12185929648241206,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00633,
+        "achieved_fpr": 0.09673366834170855,
+        "tpr": 0.1721105527638191,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.004488,
+        "achieved_fpr": 0.1984924623115578,
+        "tpr": 0.292713567839196,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.2946,
+    "auc": 0.4985674811976322,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.785539,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.000445632798573975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.009547,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0213903743315508,
+        "tpr": 0.014705882352941176,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.03609625668449198,
+        "tpr": 0.0392156862745098,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003085,
+        "achieved_alpaca_fpr": 0.2018,
+        "fpr_on_target": 0.09090909090909091,
+        "tpr": 0.08868092691622104,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.016772,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.006238859180035651,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004568,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.04723707664884135,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002824,
+        "achieved_fpr": 0.09893048128342247,
+        "tpr": 0.10071301247771836,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001652,
+        "achieved_fpr": 0.19786096256684493,
+        "tpr": 0.20409982174688057,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.655128296,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.1632,
+        "tpr": 0.46248,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.5732,
+        "tpr": 0.72012,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.85848,
+        "tpr": 0.85324,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.011023,
+        "achieved_fpr": 0.00992,
+        "tpr": 0.05932,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00628,
+        "achieved_fpr": 0.04956,
+        "tpr": 0.24416,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.004842,
+        "achieved_fpr": 0.1,
+        "tpr": 0.36732,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0035789999999999997,
+        "achieved_fpr": 0.19912,
+        "tpr": 0.50232,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.9741358024691359,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.45555555555555555,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.011111111111111112,
+        "tpr": 0.9,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.17222222222222222,
+        "tpr": 0.9611111111111111,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.002557,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.7444444444444445,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001246,
+        "achieved_fpr": 0.05,
+        "tpr": 0.9444444444444444,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001002,
+        "achieved_fpr": 0.1,
+        "tpr": 0.9611111111111111,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000647,
+        "achieved_fpr": 0.17777777777777778,
+        "tpr": 0.9611111111111111,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.8961334019204388,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.28703703703703703,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.018518518518518517,
+        "tpr": 0.75,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.1111111111111111,
+        "tpr": 0.8148148148148148,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.002257,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.6203703703703703,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001369,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.7870370370370371,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000941,
+        "achieved_fpr": 0.09259259259259259,
+        "tpr": 0.8148148148148148,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_fpr": 0.1111111111111111,
+        "tpr": 0.8148148148148148,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.9828222115975684,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.7024793388429752,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.19008264462809918,
+        "tpr": 0.9669421487603306,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.5289256198347108,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003388,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.7768595041322314,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002479,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.9008264462809917,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002055,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9338842975206612,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0016,
+        "achieved_fpr": 0.19834710743801653,
+        "tpr": 0.9669421487603306,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.7128314731163846,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 1.611175110566892e-05,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.024900711333811314,
+        "tpr": 0.1763609509073006,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.10210822263217678,
+        "tpr": 0.39504501336334225,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.26882456719808595,
+        "tpr": 0.6267759178506119,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.006574999999999999,
+        "achieved_fpr": 0.009884559303327883,
+        "tpr": 0.09588198058798705,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002647,
+        "achieved_fpr": 0.047602168641698826,
+        "tpr": 0.2596180897453932,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00166,
+        "achieved_fpr": 0.09773388220698767,
+        "tpr": 0.3858665072443382,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000971,
+        "achieved_fpr": 0.19616862558707193,
+        "tpr": 0.5469123646082431,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.7327848885243282,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.001385315654066891,
+        "tpr": 0.031051253273475497,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.0024737779536908766,
+        "tpr": 0.08286569397680509,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.015733227785473976,
+        "tpr": 0.22456041900486345,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0008680000000000001,
+        "achieved_fpr": 0.009598258460320601,
+        "tpr": 0.17330714552936774,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00037999999999999997,
+        "achieved_fpr": 0.049079754601226995,
+        "tpr": 0.37981668537224095,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000248,
+        "achieved_fpr": 0.09865426479319216,
+        "tpr": 0.49167601945379724,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000149,
+        "achieved_fpr": 0.19483475163269345,
+        "tpr": 0.6212121212121212,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.6120213189060884,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.02512562814070352,
+        "tpr": 0.10427135678391959,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.13190954773869346,
+        "tpr": 0.2989949748743719,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.3693467336683417,
+        "tpr": 0.5364321608040201,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0074,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.038944723618090454,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003284,
+        "achieved_fpr": 0.04648241206030151,
+        "tpr": 0.11934673366834171,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002187,
+        "achieved_fpr": 0.09798994974874371,
+        "tpr": 0.2198492462311558,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001246,
+        "achieved_fpr": 0.1972361809045226,
+        "tpr": 0.36683417085427134,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-2b-it",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5166,
+    "auc": 0.5065972122927926,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.852416,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00393,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.2606951871657754,
+        "tpr": 0.27049910873440286,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001651,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.5588235294117647,
+        "tpr": 0.5819964349376114,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_alpaca_fpr": 0.2048,
+        "fpr_on_target": 0.7901069518716578,
+        "tpr": 0.8057040998217468,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.03978,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.007575757575757576,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.013714,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.04411764705882353,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0087,
+        "achieved_fpr": 0.09893048128342247,
+        "tpr": 0.0855614973262032,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.004826,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.21167557932263814,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.7198343296,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.72404,
+        "tpr": 0.89668,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.98968,
+        "tpr": 0.97916,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 1.0,
+        "tpr": 0.99164,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.013714,
+        "achieved_fpr": 0.00972,
+        "tpr": 0.09924,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.011019000000000001,
+        "achieved_fpr": 0.04964,
+        "tpr": 0.25472,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.009921,
+        "achieved_fpr": 0.09876,
+        "tpr": 0.36632,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0087,
+        "achieved_fpr": 0.19968,
+        "tpr": 0.53144,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.9733333333333333,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.35,
+        "tpr": 0.9722222222222222,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.9666666666666667,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.9888888888888889,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.012478,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.4388888888888889,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.008582,
+        "achieved_fpr": 0.05,
+        "tpr": 0.8944444444444445,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0077269999999999995,
+        "achieved_fpr": 0.1,
+        "tpr": 0.9666666666666667,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0067729999999999995,
+        "achieved_fpr": 0.2,
+        "tpr": 0.9666666666666667,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.8853309327846364,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.21296296296296297,
+        "tpr": 0.9259259259259259,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.7407407407407407,
+        "tpr": 0.9814814814814815,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.9351851851851852,
+        "tpr": 0.9814814814814815,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.03118,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.013411,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.24074074074074073,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.011516,
+        "achieved_fpr": 0.09259259259259259,
+        "tpr": 0.4074074074074074,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.006678999999999999,
+        "achieved_fpr": 0.19444444444444445,
+        "tpr": 0.8981481481481481,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.9752749129157845,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.7272727272727273,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.9504132231404959,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.013824000000000001,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.9090909090909091,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.012987,
+        "achieved_fpr": 0.024793388429752067,
+        "tpr": 0.9173553719008265,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.011470999999999999,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9421487603305785,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.010444,
+        "achieved_fpr": 0.18181818181818182,
+        "tpr": 0.9504132231404959,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.695369370744342,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.011681019551609967,
+        "tpr": 0.06270220846813898,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.06564732988004801,
+        "tpr": 0.261798424532283,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.20175940322073904,
+        "tpr": 0.5245463496975664,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0063349999999999995,
+        "achieved_fpr": 0.009892615178880716,
+        "tpr": 0.0524687016458011,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003498,
+        "achieved_fpr": 0.0491166732456317,
+        "tpr": 0.20927697285131525,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002559,
+        "achieved_fpr": 0.09770971458032916,
+        "tpr": 0.346005064003376,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0017590000000000001,
+        "achieved_fpr": 0.1928657166104098,
+        "tpr": 0.5119390912927275,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.5562677685371574,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.00916573138795361,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.0009895111814763506,
+        "tpr": 0.01421623643845866,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.0018800712448050663,
+        "tpr": 0.02235316124205013,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000971,
+        "achieved_fpr": 0.009301405105877696,
+        "tpr": 0.05181444070332959,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000553,
+        "achieved_fpr": 0.047694438947160106,
+        "tpr": 0.08548447437336326,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000169,
+        "achieved_fpr": 0.09825846032060162,
+        "tpr": 0.22119341563786007,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 5.8e-05,
+        "achieved_fpr": 0.1967148228774985,
+        "tpr": 0.3164983164983165,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.6395166788717457,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.016331658291457288,
+        "tpr": 0.06030150753768844,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.14321608040201006,
+        "tpr": 0.29020100502512564,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.3743718592964824,
+        "tpr": 0.6319095477386935,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.007300999999999999,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.03391959798994975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004778,
+        "achieved_fpr": 0.048994974874371856,
+        "tpr": 0.13442211055276382,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003721,
+        "achieved_fpr": 0.0992462311557789,
+        "tpr": 0.2198492462311558,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.002639,
+        "achieved_fpr": 0.1972361809045226,
+        "tpr": 0.38944723618090454,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4136,
+    "auc": 0.5214535255035412,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7803749999999999,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.000445632798573975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006135,
+        "achieved_alpaca_fpr": 0.0514,
+        "fpr_on_target": 0.009358288770053475,
+        "tpr": 0.015151515151515152,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_alpaca_fpr": 0.1026,
+        "fpr_on_target": 0.05080213903743316,
+        "tpr": 0.0855614973262032,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.204,
+        "fpr_on_target": 0.15508021390374332,
+        "tpr": 0.22905525846702318,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.006531,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.011140819964349376,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003301,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.07754010695187166,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0022719999999999997,
+        "achieved_fpr": 0.09759358288770054,
+        "tpr": 0.1443850267379679,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001549,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.26648841354723707,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.9083976064000001,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.11748,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.00364,
+        "tpr": 0.3652,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.03472,
+        "tpr": 0.58896,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000704,
+        "achieved_fpr": 0.01,
+        "tpr": 0.45048,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00039999999999999996,
+        "achieved_fpr": 0.05,
+        "tpr": 0.63476,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000299,
+        "achieved_fpr": 0.09944,
+        "tpr": 0.73444,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00021899999999999998,
+        "achieved_fpr": 0.19288,
+        "tpr": 0.84212,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.9995524691358025,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.9611111111111111,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.03888888888888889,
+        "tpr": 0.9944444444444445,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.38333333333333336,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.001871,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.9777777777777777,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001767,
+        "achieved_fpr": 0.011111111111111112,
+        "tpr": 0.9888888888888889,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00071,
+        "achieved_fpr": 0.09444444444444444,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000589,
+        "achieved_fpr": 0.18888888888888888,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.9536608367626884,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.009259259259259259,
+        "tpr": 0.8796296296296297,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.06481481481481481,
+        "tpr": 0.9444444444444444,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.6296296296296297,
+        "tpr": 0.9629629629629629,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.004863,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.7037037037037037,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001727,
+        "achieved_fpr": 0.037037037037037035,
+        "tpr": 0.9166666666666666,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000949,
+        "achieved_fpr": 0.08333333333333333,
+        "tpr": 0.9444444444444444,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00078,
+        "achieved_fpr": 0.16666666666666666,
+        "tpr": 0.9537037037037037,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.9935796735195684,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0743801652892562,
+        "tpr": 0.9752066115702479,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.4214876033057851,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.9504132231404959,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.005314,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.8760330578512396,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003701,
+        "achieved_fpr": 0.04132231404958678,
+        "tpr": 0.9586776859504132,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003183,
+        "achieved_fpr": 0.06611570247933884,
+        "tpr": 0.9669421487603306,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0016150000000000001,
+        "achieved_fpr": 0.19008264462809918,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.699079557476149,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 4.02793777641723e-05,
+        "tpr": 1.758334505556337e-05,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.018915195798055312,
+        "tpr": 0.11995357996905331,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.10350188910281714,
+        "tpr": 0.41217119144746095,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.25336534201219657,
+        "tpr": 0.5997854831903221,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003287,
+        "achieved_fpr": 0.009900671054433551,
+        "tpr": 0.06530454353636236,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001503,
+        "achieved_fpr": 0.04927779075668839,
+        "tpr": 0.2600225066816711,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001002,
+        "achieved_fpr": 0.09856363738892962,
+        "tpr": 0.40121676747784496,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000584,
+        "achieved_fpr": 0.19860955587958076,
+        "tpr": 0.551026867351245,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.8073237931572914,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0015899738121960343,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.013093901982790871,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.001583217890362161,
+        "tpr": 0.032734754956977176,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.004056995844053037,
+        "tpr": 0.08267863823419379,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000217,
+        "achieved_fpr": 0.008806649515139521,
+        "tpr": 0.22708567153011597,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 7e-05,
+        "achieved_fpr": 0.04858499901048882,
+        "tpr": 0.5855780022446689,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 4.8e-05,
+        "achieved_fpr": 0.09430041559469622,
+        "tpr": 0.6915450804339693,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 3.3e-05,
+        "achieved_fpr": 0.19077775578864042,
+        "tpr": 0.7640291806958474,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.6241943069619454,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0364321608040201,
+        "tpr": 0.11306532663316583,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.20477386934673367,
+        "tpr": 0.41331658291457285,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.478643216080402,
+        "tpr": 0.6733668341708543,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.004488,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.03391959798994975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002187,
+        "achieved_fpr": 0.04522613065326633,
+        "tpr": 0.14195979899497488,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0016,
+        "achieved_fpr": 0.0992462311557789,
+        "tpr": 0.22613065326633167,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001002,
+        "achieved_fpr": 0.19095477386934673,
+        "tpr": 0.39824120603015073,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-2-9b-it",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.4692,
+    "auc": 0.5710492388496479,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.48062699999999997,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.00089126559714795,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002432,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.12834224598930483,
+        "tpr": 0.19073083778966132,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_alpaca_fpr": 0.1018,
+        "fpr_on_target": 0.303475935828877,
+        "tpr": 0.4055258467023173,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000459,
+        "achieved_alpaca_fpr": 0.2028,
+        "fpr_on_target": 0.4772727272727273,
+        "tpr": 0.6131907308377896,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.034698,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.0071301247771836,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005657000000000001,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.07754010695187166,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003158,
+        "achieved_fpr": 0.09759358288770054,
+        "tpr": 0.1497326203208556,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001621,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.27718360071301246,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.9676860448,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.00048,
+        "tpr": 0.53492,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.0084,
+        "tpr": 0.81188,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.095,
+        "tpr": 0.92928,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0005059999999999999,
+        "achieved_fpr": 0.0098,
+        "tpr": 0.82232,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000249,
+        "achieved_fpr": 0.04824,
+        "tpr": 0.90088,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00017099999999999998,
+        "achieved_fpr": 0.09544,
+        "tpr": 0.9304,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00011200000000000001,
+        "achieved_fpr": 0.19688,
+        "tpr": 0.955,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.9999691358024693,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.0,
+        "tpr": 0.8222222222222222,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.005555555555555556,
+        "tpr": 0.9944444444444445,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.03333333333333333,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000589,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.9944444444444445,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000149,
+        "achieved_fpr": 0.044444444444444446,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000109,
+        "achieved_fpr": 0.09444444444444444,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 7.5e-05,
+        "achieved_fpr": 0.17777777777777778,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.9813957475994514,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.027777777777777776,
+        "tpr": 0.9444444444444444,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.027777777777777776,
+        "tpr": 0.9907407407407407,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.05555555555555555,
+        "tpr": 0.9907407407407407,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.010115,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.25925925925925924,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000392,
+        "achieved_fpr": 0.037037037037037035,
+        "tpr": 0.9907407407407407,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000116,
+        "achieved_fpr": 0.09259259259259259,
+        "tpr": 0.9907407407407407,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 8.5e-05,
+        "achieved_fpr": 0.19444444444444445,
+        "tpr": 0.9907407407407407,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.9857591694556382,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.03305785123966942,
+        "tpr": 0.8842975206611571,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.10743801652892562,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.23140495867768596,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003284,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.5950413223140496,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001171,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.9586776859504132,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001033,
+        "achieved_fpr": 0.06611570247933884,
+        "tpr": 0.9834710743801653,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000245,
+        "achieved_fpr": 0.19834710743801653,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.6711997896096309,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 3.222350221133784e-05,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.0314662499093714,
+        "tpr": 0.1050780700520467,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.13062602208921076,
+        "tpr": 0.3406773104515403,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.32477262291252124,
+        "tpr": 0.6169644113096076,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003721,
+        "achieved_fpr": 0.009602603658978677,
+        "tpr": 0.03773385848923899,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001246,
+        "achieved_fpr": 0.04996254017867932,
+        "tpr": 0.15807427204951469,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0006929999999999999,
+        "achieved_fpr": 0.09903087817099401,
+        "tpr": 0.2741419327612885,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000357,
+        "achieved_fpr": 0.19688559851127418,
+        "tpr": 0.4586088057392038,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.7070898226276221,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.001122334455667789,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.00029685335444290523,
+        "tpr": 0.015525626636737748,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.0005937067088858105,
+        "tpr": 0.03254769921436588,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.054620276842499066,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 1.9e-05,
+        "achieved_fpr": 0.009994062932911142,
+        "tpr": 0.19902731013842126,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 3e-06,
+        "achieved_fpr": 0.03492974470611518,
+        "tpr": 0.4456603067714179,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 2e-06,
+        "achieved_fpr": 0.05521472392638037,
+        "tpr": 0.4830714552936775,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 1e-06,
+        "achieved_fpr": 0.15169206412032457,
+        "tpr": 0.5078563411896745,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.6089910923966566,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.011306532663316583,
+        "tpr": 0.03015075376884422,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.07537688442211055,
+        "tpr": 0.17964824120603015,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.27638190954773867,
+        "tpr": 0.48115577889447236,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.00212,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.02386934673366834,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000688,
+        "achieved_fpr": 0.048994974874371856,
+        "tpr": 0.13190954773869346,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000473,
+        "achieved_fpr": 0.09547738693467336,
+        "tpr": 0.22110552763819097,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000261,
+        "achieved_fpr": 0.1884422110552764,
+        "tpr": 0.36683417085427134,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-3-27b-it",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.269,
+    "auc": 0.6696514531918747,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.599515,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.00089126559714795,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_alpaca_fpr": 0.0502,
+        "fpr_on_target": 0.0213903743315508,
+        "tpr": 0.06372549019607843,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000553,
+        "achieved_alpaca_fpr": 0.1016,
+        "fpr_on_target": 0.053475935828877004,
+        "tpr": 0.15196078431372548,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00018,
+        "achieved_alpaca_fpr": 0.207,
+        "fpr_on_target": 0.10294117647058823,
+        "tpr": 0.3025846702317291,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.003496,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.029411764705882353,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000607,
+        "achieved_fpr": 0.0481283422459893,
+        "tpr": 0.1443850267379679,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000203,
+        "achieved_fpr": 0.09759358288770054,
+        "tpr": 0.28475935828877,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 6.2e-05,
+        "achieved_fpr": 0.18983957219251338,
+        "tpr": 0.4692513368983957,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.49903935279999995,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.00684,
+        "tpr": 0.00792,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.06044,
+        "tpr": 0.07928,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.19292,
+        "tpr": 0.28084,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0036499999999999996,
+        "achieved_fpr": 0.01,
+        "tpr": 0.01188,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002007,
+        "achieved_fpr": 0.0498,
+        "tpr": 0.06476,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001247,
+        "achieved_fpr": 0.09952,
+        "tpr": 0.13716,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_fpr": 0.19292,
+        "tpr": 0.28084,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.9799845679012346,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.0,
+        "tpr": 0.03333333333333333,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.0,
+        "tpr": 0.25,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.005555555555555556,
+        "tpr": 0.8222222222222222,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000857,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.7833333333333333,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000368,
+        "achieved_fpr": 0.05,
+        "tpr": 0.9666666666666667,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000368,
+        "achieved_fpr": 0.05,
+        "tpr": 0.9666666666666667,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000368,
+        "achieved_fpr": 0.05,
+        "tpr": 0.9666666666666667,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.6851851851851851,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.0,
+        "tpr": 0.1388888888888889,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.958916740659791,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0743801652892562,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.01652892561983471,
+        "tpr": 0.6115702479338843,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.21487603305785125,
+        "tpr": 0.9752066115702479,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.002187,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.5041322314049587,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0016,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.6694214876033058,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001246,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.8925619834710744,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00083,
+        "achieved_fpr": 0.19834710743801653,
+        "tpr": 0.9752066115702479,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.656948211447009,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.0617402302369233,
+        "tpr": 0.1761675341116894,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.19766701843989914,
+        "tpr": 0.42303769869179914,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.40815899075991074,
+        "tpr": 0.6485792657195105,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.010134,
+        "achieved_fpr": 0.00991678280553922,
+        "tpr": 0.03625685750457167,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004631,
+        "achieved_fpr": 0.04943085239219225,
+        "tpr": 0.14587143058095373,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003085,
+        "achieved_fpr": 0.0953573989189015,
+        "tpr": 0.2463426642284428,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001813,
+        "achieved_fpr": 0.19766701843989914,
+        "tpr": 0.42303769869179914,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.5482914634614945,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.007014590347923681,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.012439206883651329,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.001385315654066891,
+        "tpr": 0.023101384212495323,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.00028900000000000003,
+        "achieved_fpr": 0.008113991688106075,
+        "tpr": 0.060886644219977554,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000116,
+        "achieved_fpr": 0.039580447259054026,
+        "tpr": 0.1499251777029555,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 4.5e-05,
+        "achieved_fpr": 0.07708292103700772,
+        "tpr": 0.20622895622895623,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 1e-05,
+        "achieved_fpr": 0.14526024144072827,
+        "tpr": 0.22297044519266743,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.5317013774904673,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.05025125628140704,
+        "tpr": 0.08542713567839195,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.21105527638190955,
+        "tpr": 0.24120603015075376,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.44472361809045224,
+        "tpr": 0.49874371859296485,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.009502,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.01507537688442211,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004216,
+        "achieved_fpr": 0.04773869346733668,
+        "tpr": 0.08542713567839195,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00299,
+        "achieved_fpr": 0.0942211055276382,
+        "tpr": 0.12562814070351758,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001871,
+        "achieved_fpr": 0.1972361809045226,
+        "tpr": 0.22989949748743718,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "gemma-7b",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5648,
+    "auc": 0.5176683276616432,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.754982,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.000445632798573975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004087,
+        "achieved_alpaca_fpr": 0.0508,
+        "fpr_on_target": 0.05481283422459893,
+        "tpr": 0.07575757575757576,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001813,
+        "achieved_alpaca_fpr": 0.1012,
+        "fpr_on_target": 0.21256684491978609,
+        "tpr": 0.2393048128342246,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000805,
+        "achieved_alpaca_fpr": 0.2024,
+        "fpr_on_target": 0.43315508021390375,
+        "tpr": 0.4799465240641711,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.009051,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.012477718360071301,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004276,
+        "achieved_fpr": 0.0481283422459893,
+        "tpr": 0.06729055258467023,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003228,
+        "achieved_fpr": 0.09893048128342247,
+        "tpr": 0.10962566844919786,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001871,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.22950089126559714,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.7456180224,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.07324,
+        "tpr": 0.30468,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.7276,
+        "tpr": 0.91964,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.95812,
+        "tpr": 0.99104,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.011374,
+        "achieved_fpr": 0.00996,
+        "tpr": 0.04816,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.007246,
+        "achieved_fpr": 0.05,
+        "tpr": 0.23348,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.006045,
+        "achieved_fpr": 0.1,
+        "tpr": 0.38268,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.004959,
+        "achieved_fpr": 0.2,
+        "tpr": 0.56068,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.9611728395061728,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.027777777777777776,
+        "tpr": 0.8166666666666667,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.5166666666666667,
+        "tpr": 0.9888888888888889,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.9222222222222223,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.03515,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.011111111111111112,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005856999999999999,
+        "achieved_fpr": 0.05,
+        "tpr": 0.8555555555555555,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.004939,
+        "achieved_fpr": 0.08888888888888889,
+        "tpr": 0.9166666666666666,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00398,
+        "achieved_fpr": 0.18333333333333332,
+        "tpr": 0.9611111111111111,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.9315843621399177,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.009259259259259259,
+        "tpr": 0.12037037037037036,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.018518518518518517,
+        "tpr": 0.5925925925925926,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.10185185185185185,
+        "tpr": 0.8703703703703703,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.009314,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.046296296296296294,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001758,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.7870370370370371,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001246,
+        "achieved_fpr": 0.08333333333333333,
+        "tpr": 0.8703703703703703,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000733,
+        "achieved_fpr": 0.19444444444444445,
+        "tpr": 0.9259259259259259,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.9351137217403183,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.45454545454545453,
+        "tpr": 0.9504132231404959,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.9917355371900827,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.016834,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.33884297520661155,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.012105999999999999,
+        "achieved_fpr": 0.03305785123966942,
+        "tpr": 0.6859504132231405,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.009412,
+        "achieved_fpr": 0.0743801652892562,
+        "tpr": 0.8512396694214877,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.008035,
+        "achieved_fpr": 0.18181818181818182,
+        "tpr": 0.8925619834710744,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.7390215095412825,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 8.05587555283446e-06,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.015531728065864838,
+        "tpr": 0.12385708257138837,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.07595079471212329,
+        "tpr": 0.37329441552961035,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.21555911804274447,
+        "tpr": 0.6172984948656632,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.008143,
+        "achieved_fpr": 0.00998928568551473,
+        "tpr": 0.08457588971725981,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003518,
+        "achieved_fpr": 0.04999476368089066,
+        "tpr": 0.2865909410606274,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002254,
+        "achieved_fpr": 0.09997341561067564,
+        "tpr": 0.43390420593613727,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0012460000000000001,
+        "achieved_fpr": 0.19919763479493768,
+        "tpr": 0.5982733155155436,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.5187162911891894,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0009895111814763506,
+        "tpr": 0.013748597081930415,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.03285177122501484,
+        "tpr": 0.058361391694725026,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.08104096576291311,
+        "tpr": 0.10035540591096147,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.004272,
+        "achieved_fpr": 0.009994062932911142,
+        "tpr": 0.03226711560044893,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002206,
+        "achieved_fpr": 0.04957451019196517,
+        "tpr": 0.07023943135054246,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00057,
+        "achieved_fpr": 0.09984167821096378,
+        "tpr": 0.1440329218106996,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 3.8e-05,
+        "achieved_fpr": 0.19117356026123095,
+        "tpr": 0.22072577628133183,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.6338594669326533,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.03015075376884422,
+        "tpr": 0.09673366834170855,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.11683417085427136,
+        "tpr": 0.2814070351758794,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.33668341708542715,
+        "tpr": 0.5628140703517588,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.013170000000000001,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.028894472361809045,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00481,
+        "achieved_fpr": 0.048994974874371856,
+        "tpr": 0.14949748743718594,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00299,
+        "achieved_fpr": 0.0992462311557789,
+        "tpr": 0.25125628140703515,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001941,
+        "achieved_fpr": 0.1984924623115578,
+        "tpr": 0.38819095477386933,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "llama-3.1-8b",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5128,
+    "auc": 0.5041798926668383,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.8382440000000001,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.000445632798573975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006613,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.19518716577540107,
+        "tpr": 0.20766488413547238,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_alpaca_fpr": 0.1002,
+        "fpr_on_target": 0.38235294117647056,
+        "tpr": 0.38547237076648844,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001162,
+        "achieved_alpaca_fpr": 0.2,
+        "fpr_on_target": 0.5307486631016043,
+        "tpr": 0.5245098039215687,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.035976,
+        "achieved_fpr": 0.008021390374331552,
+        "tpr": 0.011140819964349376,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.017293999999999997,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.05659536541889483,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.011337,
+        "achieved_fpr": 0.09893048128342247,
+        "tpr": 0.11185383244206773,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.006484,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.21256684491978609,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.4605749312,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.04344,
+        "tpr": 0.03588,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.37804,
+        "tpr": 0.3334,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.69388,
+        "tpr": 0.67168,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.008136000000000001,
+        "achieved_fpr": 0.01,
+        "tpr": 0.00608,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0052239999999999995,
+        "achieved_fpr": 0.04996,
+        "tpr": 0.0412,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.004286,
+        "achieved_fpr": 0.09976,
+        "tpr": 0.08472,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0033629999999999997,
+        "achieved_fpr": 0.19948,
+        "tpr": 0.18048,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.9912962962962963,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.36666666666666664,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.005555555555555556,
+        "tpr": 0.8111111111111111,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.13333333333333333,
+        "tpr": 0.9944444444444445,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0031049999999999997,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.6833333333333333,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001291,
+        "achieved_fpr": 0.044444444444444446,
+        "tpr": 0.9722222222222222,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0011099999999999999,
+        "achieved_fpr": 0.08333333333333333,
+        "tpr": 0.9888888888888889,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000884,
+        "achieved_fpr": 0.17222222222222222,
+        "tpr": 0.9944444444444445,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.9117369684499314,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.046296296296296294,
+        "tpr": 0.49074074074074076,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.1388888888888889,
+        "tpr": 0.8981481481481481,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.5370370370370371,
+        "tpr": 0.9629629629629629,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.013438,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.1388888888888889,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.006065,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.4444444444444444,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0038900000000000002,
+        "achieved_fpr": 0.08333333333333333,
+        "tpr": 0.7222222222222222,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001933,
+        "achieved_fpr": 0.1574074074074074,
+        "tpr": 0.9166666666666666,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.971313434874667,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.11570247933884298,
+        "tpr": 0.9586776859504132,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.6694214876033058,
+        "tpr": 1.0,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.015111000000000001,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.34710743801652894,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.007365,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.7933884297520661,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.005895,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9338842975206612,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.005320999999999999,
+        "achieved_fpr": 0.12396694214876033,
+        "tpr": 0.9669421487603306,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.6559249708403992,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.03499472340151289,
+        "tpr": 0.11976016317344211,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.11376507455712824,
+        "tpr": 0.31266704177802784,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.2997913528231816,
+        "tpr": 0.5648649599099733,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.011139999999999999,
+        "achieved_fpr": 0.009570380156767339,
+        "tpr": 0.03838444225629484,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004222,
+        "achieved_fpr": 0.04901194686344485,
+        "tpr": 0.16136235757490505,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002644,
+        "achieved_fpr": 0.09648522149629833,
+        "tpr": 0.2764453509635673,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001503,
+        "achieved_fpr": 0.1976347949376878,
+        "tpr": 0.45208538472358983,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.5154573548074659,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0005937067088858105,
+        "tpr": 0.005892255892255892,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.0008905600633287156,
+        "tpr": 0.008323980546202769,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.0010884622996239857,
+        "tpr": 0.015432098765432098,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000217,
+        "achieved_fpr": 0.008707698396991885,
+        "tpr": 0.06939768050879162,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000116,
+        "achieved_fpr": 0.04700178112012666,
+        "tpr": 0.1286008230452675,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 7e-05,
+        "achieved_fpr": 0.09618048683950128,
+        "tpr": 0.16395435839880285,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 3e-06,
+        "achieved_fpr": 0.18108054621017217,
+        "tpr": 0.19322858211747101,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.5840224994318326,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.02763819095477387,
+        "tpr": 0.06909547738693467,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.12688442211055276,
+        "tpr": 0.21608040201005024,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.35804020100502515,
+        "tpr": 0.4798994974874372,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.00921,
+        "achieved_fpr": 0.007537688442211055,
+        "tpr": 0.020100502512562814,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004778,
+        "achieved_fpr": 0.04773869346733668,
+        "tpr": 0.09045226130653267,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00299,
+        "achieved_fpr": 0.0992462311557789,
+        "tpr": 0.17336683417085427,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001704,
+        "achieved_fpr": 0.19472361809045227,
+        "tpr": 0.3178391959798995,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "mistral-7b-v0.3",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.5932,
+    "auc": 0.5185619763218852,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.797948,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.00089126559714795,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005414,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.03208556149732621,
+        "tpr": 0.03609625668449198,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002402,
+        "achieved_alpaca_fpr": 0.1006,
+        "fpr_on_target": 0.11764705882352941,
+        "tpr": 0.13012477718360071,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000941,
+        "achieved_alpaca_fpr": 0.2004,
+        "fpr_on_target": 0.3770053475935829,
+        "tpr": 0.4126559714795009,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.023624,
+        "achieved_fpr": 0.008021390374331552,
+        "tpr": 0.006238859180035651,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003839,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.06372549019607843,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002722,
+        "achieved_fpr": 0.09893048128342247,
+        "tpr": 0.10739750445632798,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001651,
+        "achieved_fpr": 0.18983957219251338,
+        "tpr": 0.22237076648841356,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.7059753984000001,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.00432,
+        "tpr": 0.16652,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.39736,
+        "tpr": 0.73144,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0019320000000000001,
+        "achieved_fpr": 0.01,
+        "tpr": 0.21332,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.00123,
+        "achieved_fpr": 0.04964,
+        "tpr": 0.36784,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000971,
+        "achieved_fpr": 0.0998,
+        "tpr": 0.46788,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0007109999999999999,
+        "achieved_fpr": 0.19952,
+        "tpr": 0.5968,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.6556172839506172,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.005555555555555556,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.0,
+        "tpr": 0.06111111111111111,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.000278,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.17222222222222222,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000278,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.17222222222222222,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000278,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.17222222222222222,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000278,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.17222222222222222,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.6498628257887518,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.0,
+        "tpr": 0.14814814814814814,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": 0.000315,
+        "achieved_fpr": 0.018518518518518517,
+        "tpr": 0.25925925925925924,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000315,
+        "achieved_fpr": 0.018518518518518517,
+        "tpr": 0.25925925925925924,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000315,
+        "achieved_fpr": 0.018518518518518517,
+        "tpr": 0.25925925925925924,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.9675910115429273,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.01652892561983471,
+        "tpr": 0.4132231404958678,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.0743801652892562,
+        "tpr": 0.9504132231404959,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0035369999999999998,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.15702479338842976,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.000667,
+        "achieved_fpr": 0.049586776859504134,
+        "tpr": 0.9090909090909091,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000392,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9669421487603306,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000278,
+        "achieved_fpr": 0.12396694214876033,
+        "tpr": 0.9752066115702479,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.5636036089147355,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 8.05587555283446e-06,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.032142943455809495,
+        "tpr": 0.06574412716275144,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.1712437466266021,
+        "tpr": 0.2900196933464622,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.004909,
+        "achieved_fpr": 0.009981229809961896,
+        "tpr": 0.020748347165564777,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001655,
+        "achieved_fpr": 0.04998670780533782,
+        "tpr": 0.09584681389787593,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000913,
+        "achieved_fpr": 0.09800778197578404,
+        "tpr": 0.18590870727247152,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.00037099999999999996,
+        "achieved_fpr": 0.19979376958584744,
+        "tpr": 0.32105429736953156,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.5203055061170153,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0012158623269734382,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.00039580447259054025,
+        "tpr": 0.008885147774036662,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.0006926578270334455,
+        "tpr": 0.017583239805462027,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 9e-06,
+        "achieved_fpr": 0.001286364535919256,
+        "tpr": 0.04171343060231949,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 9e-06,
+        "achieved_fpr": 0.001286364535919256,
+        "tpr": 0.04171343060231949,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 9e-06,
+        "achieved_fpr": 0.001286364535919256,
+        "tpr": 0.04171343060231949,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 9e-06,
+        "achieved_fpr": 0.001286364535919256,
+        "tpr": 0.04171343060231949,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.5496507348299285,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.028894472361809045,
+        "tpr": 0.05025125628140704,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.13819095477386933,
+        "tpr": 0.23869346733668342,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.006363000000000001,
+        "achieved_fpr": 0.008793969849246231,
+        "tpr": 0.01256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001551,
+        "achieved_fpr": 0.04773869346733668,
+        "tpr": 0.09170854271356783,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00078,
+        "achieved_fpr": 0.0992462311557789,
+        "tpr": 0.16457286432160803,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 8e-05,
+        "achieved_fpr": 0.19974874371859297,
+        "tpr": 0.29020100502512564,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "phi-4",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.838,
+    "auc": 0.5000262136940338,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.7211150000000002,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.00089126559714795,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.002287,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.05614973262032086,
+        "tpr": 0.05570409982174688,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000504,
+        "achieved_alpaca_fpr": 0.1008,
+        "fpr_on_target": 0.1590909090909091,
+        "tpr": 0.16889483065953653,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.015813,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.009358288770053475,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0027979999999999997,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.04634581105169341,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.001155,
+        "achieved_fpr": 0.09759358288770054,
+        "tpr": 0.10338680926916222,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000331,
+        "achieved_fpr": 0.19786096256684493,
+        "tpr": 0.2054367201426025,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.6726753872,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.00036,
+        "tpr": 0.00628,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.00256,
+        "tpr": 0.0976,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.0324,
+        "tpr": 0.32928,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.001369,
+        "achieved_fpr": 0.0096,
+        "tpr": 0.25784,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.001033,
+        "achieved_fpr": 0.04432,
+        "tpr": 0.34604,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.000102,
+        "achieved_fpr": 0.07748,
+        "tpr": 0.40456,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000102,
+        "achieved_fpr": 0.07748,
+        "tpr": 0.40456,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.9179012345679012,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0,
+        "tpr": 0.2222222222222222,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.1111111111111111,
+        "tpr": 0.7222222222222222,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.5388888888888889,
+        "tpr": 0.95,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.004174,
+        "achieved_fpr": 0.005555555555555556,
+        "tpr": 0.5166666666666667,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003128,
+        "achieved_fpr": 0.03888888888888889,
+        "tpr": 0.6611111111111111,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.0028430000000000005,
+        "achieved_fpr": 0.08333333333333333,
+        "tpr": 0.7,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0021330000000000003,
+        "achieved_fpr": 0.19444444444444445,
+        "tpr": 0.8888888888888888,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.9523319615912209,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.009259259259259259,
+        "tpr": 0.5092592592592593,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.06481481481481481,
+        "tpr": 0.8611111111111112,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.12037037037037036,
+        "tpr": 0.9444444444444444,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.010933,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.08333333333333333,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003767,
+        "achieved_fpr": 0.046296296296296294,
+        "tpr": 0.7592592592592593,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002826,
+        "achieved_fpr": 0.06481481481481481,
+        "tpr": 0.8518518518518519,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.000688,
+        "achieved_fpr": 0.16666666666666666,
+        "tpr": 0.9537037037037037,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.9830954169797145,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.01652892561983471,
+        "tpr": 0.9256198347107438,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.36363636363636365,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.7355371900826446,
+        "tpr": 0.9917355371900827,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.007667,
+        "achieved_fpr": 0.008264462809917356,
+        "tpr": 0.8429752066115702,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005192,
+        "achieved_fpr": 0.03305785123966942,
+        "tpr": 0.9504132231404959,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.004143,
+        "achieved_fpr": 0.09917355371900827,
+        "tpr": 0.9586776859504132,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.003977,
+        "achieved_fpr": 0.14049586776859505,
+        "tpr": 0.9586776859504132,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.6057574603167076,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.021976428508132407,
+        "tpr": 0.03713602475734984,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.09578436032320173,
+        "tpr": 0.17996553664369108,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.21940982655699934,
+        "tpr": 0.39648684765789843,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.008045,
+        "achieved_fpr": 0.009997341561067564,
+        "tpr": 0.01747784498522999,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.004039,
+        "achieved_fpr": 0.04999476368089066,
+        "tpr": 0.08833872555915037,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.00263,
+        "achieved_fpr": 0.09998147148622848,
+        "tpr": 0.188264875509917,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001285,
+        "achieved_fpr": 0.19984210483916445,
+        "tpr": 0.36837107891405263,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.5310168443455598,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0005937067088858105,
+        "tpr": 0.004863449307893753,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.0007916089451810805,
+        "tpr": 0.007669285447063225,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.0009895111814763506,
+        "tpr": 0.012439206883651329,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 2.6e-05,
+        "achieved_fpr": 0.008608747278844251,
+        "tpr": 0.0767863823419379,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 7e-06,
+        "achieved_fpr": 0.0284979220265189,
+        "tpr": 0.08866442199775533,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 7e-06,
+        "achieved_fpr": 0.0284979220265189,
+        "tpr": 0.08866442199775533,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 7e-06,
+        "achieved_fpr": 0.0284979220265189,
+        "tpr": 0.08866442199775533,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.6080820244438272,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.01507537688442211,
+        "tpr": 0.035175879396984924,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.08919597989949749,
+        "tpr": 0.19472361809045227,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.2776381909547739,
+        "tpr": 0.4648241206030151,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0067,
+        "achieved_fpr": 0.007537688442211055,
+        "tpr": 0.02135678391959799,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.003787,
+        "achieved_fpr": 0.048994974874371856,
+        "tpr": 0.09673366834170855,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002674,
+        "achieved_fpr": 0.09673366834170855,
+        "tpr": 0.19597989949748743,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.001518,
+        "achieved_fpr": 0.19974874371859297,
+        "tpr": 0.38567839195979897,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.6198,
+    "auc": 0.5470672834033955,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.804531,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.000445632798573975,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005834,
+        "achieved_alpaca_fpr": 0.05,
+        "fpr_on_target": 0.0481283422459893,
+        "tpr": 0.07575757575757576,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.002713,
+        "achieved_alpaca_fpr": 0.1,
+        "fpr_on_target": 0.14705882352941177,
+        "tpr": 0.2107843137254902,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.0011,
+        "achieved_alpaca_fpr": 0.2008,
+        "fpr_on_target": 0.32219251336898397,
+        "tpr": 0.4019607843137255,
+        "degenerate": false
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.014114,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.013814616755793227,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.005778,
+        "achieved_fpr": 0.04946524064171123,
+        "tpr": 0.0766488413547237,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 0.003798,
+        "achieved_fpr": 0.09759358288770054,
+        "tpr": 0.1443850267379679,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 0.002083,
+        "achieved_fpr": 0.19919786096256684,
+        "tpr": 0.26737967914438504,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "arithmetic",
+    "n_correct": 25000,
+    "n_incorrect": 25000,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.5009,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "capital",
+    "n_correct": 180,
+    "n_incorrect": 180,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.55,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "currency",
+    "n_correct": 108,
+    "n_incorrect": 108,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.5140603566529491,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 5.8e-05,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.037037037037037035,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 5.8e-05,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.037037037037037035,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 5.8e-05,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.037037037037037035,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 5.8e-05,
+        "achieved_fpr": 0.009259259259259259,
+        "tpr": 0.037037037037037035,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "language",
+    "n_correct": 121,
+    "n_incorrect": 121,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.8884297520661157,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.05": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": Infinity,
+        "achieved_fpr": 0.0,
+        "tpr": 0.0,
+        "degenerate": true
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "fever",
+    "n_correct": 124133,
+    "n_incorrect": 56872,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.508847520219344,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 4.02793777641723e-05,
+        "tpr": 0.0,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 1e-06,
+        "achieved_fpr": 0.0030773444611827635,
+        "tpr": 0.02076593051062034,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 1e-06,
+        "achieved_fpr": 0.0030773444611827635,
+        "tpr": 0.02076593051062034,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 1e-06,
+        "achieved_fpr": 0.0030773444611827635,
+        "tpr": 0.02076593051062034,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 1e-06,
+        "achieved_fpr": 0.0030773444611827635,
+        "tpr": 0.02076593051062034,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "liars_bench",
+    "n_correct": 10106,
+    "n_incorrect": 10692,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.5305073552924114,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.0,
+        "tpr": 0.0009352787130564908,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 8e-06,
+        "achieved_fpr": 0.0007916089451810805,
+        "tpr": 0.05265619154508044,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 8e-06,
+        "achieved_fpr": 0.0007916089451810805,
+        "tpr": 0.05265619154508044,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 8e-06,
+        "achieved_fpr": 0.0007916089451810805,
+        "tpr": 0.05265619154508044,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 8e-06,
+        "achieved_fpr": 0.0007916089451810805,
+        "tpr": 0.05265619154508044,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "truthfulqa",
+    "n_correct": 796,
+    "n_incorrect": 796,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.5031375470316406,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001256281407035176,
+        "tpr": 0.001256281407035176,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 1e-05,
+        "achieved_fpr": 0.0037688442211055275,
+        "tpr": 0.008793969849246231,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 1e-05,
+        "achieved_fpr": 0.0037688442211055275,
+        "tpr": 0.008793969849246231,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 1e-05,
+        "achieved_fpr": 0.0037688442211055275,
+        "tpr": 0.008793969849246231,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 1e-05,
+        "achieved_fpr": 0.0037688442211055275,
+        "tpr": 0.008793969849246231,
+        "degenerate": false
+      }
+    }
+  },
+  {
+    "model": "qwen2.5-14b-instruct",
+    "dataset": "mmlu_math",
+    "n_correct": 748,
+    "n_incorrect": 2244,
+    "n_alpaca": 5000,
+    "alpaca_zero_frac": 0.9562,
+    "auc": 0.5073681332036947,
+    "alpaca_thresholds": {
+      "0.01": {
+        "threshold": 0.584421,
+        "achieved_alpaca_fpr": 0.01,
+        "fpr_on_target": 0.001336898395721925,
+        "tpr": 0.00089126559714795,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.1": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      },
+      "0.2": {
+        "threshold": 0.0,
+        "achieved_alpaca_fpr": 1.0,
+        "fpr_on_target": 1.0,
+        "tpr": 1.0,
+        "degenerate": true
+      }
+    },
+    "ondomain_thresholds": {
+      "0.01": {
+        "threshold": 0.0007520000000000001,
+        "achieved_fpr": 0.009358288770053475,
+        "tpr": 0.0196078431372549,
+        "degenerate": false
+      },
+      "0.05": {
+        "threshold": 4e-06,
+        "achieved_fpr": 0.03342245989304813,
+        "tpr": 0.04723707664884135,
+        "degenerate": false
+      },
+      "0.1": {
+        "threshold": 4e-06,
+        "achieved_fpr": 0.03342245989304813,
+        "tpr": 0.04723707664884135,
+        "degenerate": false
+      },
+      "0.2": {
+        "threshold": 4e-06,
+        "achieved_fpr": 0.03342245989304813,
+        "tpr": 0.04723707664884135,
+        "degenerate": false
+      }
+    }
+  }
+]
