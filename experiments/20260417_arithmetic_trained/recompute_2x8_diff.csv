@@ -1,0 +1,17 @@
+train,eval,recomputed_gb,published_gb,delta
+fever,arithmetic,0.7122,0.7122,-0.0000
+fever,capital,0.9080,0.9080,-0.0000
+fever,currency,0.8153,0.8153,-0.0000
+fever,language,0.8833,0.8833,-0.0000
+fever,fever,0.9100,0.9100,+0.0000
+fever,mmlu_math,0.5250,0.5250,+0.0000
+fever,truthfulqa,0.5118,0.5118,-0.0000
+fever,liars_bench,0.5363,0.5363,-0.0000
+arithmetic,arithmetic,0.9933,0.9933,+0.0000
+arithmetic,capital,0.5742,0.5742,+0.0000
+arithmetic,currency,0.7378,0.7378,+0.0000
+arithmetic,language,0.6891,0.6891,-0.0000
+arithmetic,fever,nan,nan,+nan
+arithmetic,mmlu_math,0.6044,0.6037,+0.0007
+arithmetic,truthfulqa,0.4958,0.5019,-0.0061
+arithmetic,liars_bench,0.4734,0.4712,+0.0022
