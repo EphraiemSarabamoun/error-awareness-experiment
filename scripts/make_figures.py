@@ -71,27 +71,23 @@ def load_json_aucs(path, classifier="gb"):
 
 
 def fig5_transport_matrix():
-    """3 training dists x 8 eval dists. Cell color = mean AUC across 11 models."""
-    # Arithmetic-trained: arithmetic_trained.csv has arithmetic+capital+currency+language
-    #                     transfer_mmlu.csv has mmlu
-    #                     transfer_truthfulqa_liars.json has tqa+liars
-    #                     fever not tested (arith-trained to fever never run)
+    """2 training dists x 8 eval dists. Cell color = mean AUC across 11 models.
+
+    The MMLU-trained row was dropped 2026-05-05: per-model audit showed it was
+    bimodal across cross-format cells AND its top features were MCQ-format
+    tokens rather than error-awareness tokens, so it does not represent
+    transport. Arithmetic-trained is also bimodal but retained for the visual.
+    """
     arith_main = load_csv_aucs(RESULTS / "arithmetic_trained.csv")
     arith_mmlu = load_csv_aucs(RESULTS / "transfer_mmlu.csv")
-    # transfer_truthfulqa_liars.json
     arith_tqa_lb = load_json_aucs(RESULTS / "transfer_truthfulqa_liars.json")
-
     arith_combined = {**arith_main, **arith_mmlu, **arith_tqa_lb}
 
-    # MMLU-trained: mmlu_trained_matrix.csv has MMLU + cross-evals
-    mmlu_all = load_csv_aucs(RESULTS / "mmlu_trained_matrix.csv")
-
-    # FEVER-trained: fever_transport.json. 'fever' is in-dist (5-fold CV). others = transport.
     fever_all = load_json_aucs(RESULTS / "fever_transport.json")
 
-    # Build matrix
-    train_dists = ["arithmetic", "mmlu", "fever"]
-    train_srcs = {"arithmetic": arith_combined, "mmlu": mmlu_all, "fever": fever_all}
+    # FEVER on top (primary finding), arithmetic below (for completeness).
+    train_dists = ["fever", "arithmetic"]
+    train_srcs = {"fever": fever_all, "arithmetic": arith_combined}
     M = np.full((len(train_dists), len(EVAL_COLS)), np.nan)
 
     for i, tr in enumerate(train_dists):
@@ -106,7 +102,7 @@ def fig5_transport_matrix():
     if np.isnan(M[i_fever, j_fever]):
         M[i_fever, j_fever] = 0.91  # established from prior work (paper §4.5 CV)
 
-    fig, ax = plt.subplots(figsize=(7.8, 2.6))
+    fig, ax = plt.subplots(figsize=(7.8, 2.0))
     # Diverging colormap centered at 0.5
     from matplotlib.colors import TwoSlopeNorm
     norm = TwoSlopeNorm(vmin=0.2, vcenter=0.5, vmax=1.0)
@@ -128,8 +124,8 @@ def fig5_transport_matrix():
                 ax.text(j, i, f"{v:.2f}", ha="center", va="center", color=color, fontsize=9)
 
     # Diagonal highlight (in-dist cells)
-    # in-dist diagonal: (arith, arith), (mmlu, mmlu), (fever, fever)
-    diag = [("arithmetic", "arithmetic"), ("mmlu", "mmlu_math"), ("fever", "fever")]
+    # in-dist diagonal: (fever, fever), (arithmetic, arithmetic). MMLU-trained dropped.
+    diag = [("fever", "fever"), ("arithmetic", "arithmetic")]
     for tr, ev in diag:
         if tr in train_dists and ev in EVAL_COLS:
             i = train_dists.index(tr); j = EVAL_COLS.index(ev)

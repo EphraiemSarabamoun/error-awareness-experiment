@@ -30,3 +30,7 @@ venv/
 
 # HF caches
 .cache/
+
+# Claude Code state (toxic-by-default per secrets-caution rule)
+.claude/
+CLAUDE.md
