@@ -44,6 +44,7 @@ FPR_GRID = [0.01, 0.05, 0.10, 0.20]
 SEED = 42
 
 
+# Load JSONL rows, optionally retaining only a particular dataset label.
 def load_records(path, dataset=None):
     out = []
     with open(path, encoding="utf-8") as f:
@@ -54,14 +55,18 @@ def load_records(path, dataset=None):
     return out
 
 
+# Construct a scaled logistic-regression correctness classifier.
 def make_lr(): return Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(max_iter=1000, C=1.0))])
+# Construct the seeded scaled gradient-boosting correctness classifier.
 def make_gb(): return Pipeline([("scaler", StandardScaler()), ("clf", GradientBoostingClassifier(
     n_estimators=200, max_depth=4, learning_rate=0.1, subsample=0.8, random_state=SEED))])
 
 
+# Choose the higher empirical quantile used as the target false-positive-rate threshold.
 def thr(scores, fpr): return float(np.quantile(scores, 1.0 - fpr, method="higher"))
 
 
+# Compare error detection using Alpaca-calibrated and target-correct-example thresholds.
 def eval_block(err_c, err_i, err_alpaca, fprs):
     out = {"alpaca": {}, "ondomain": {}}
     for f in fprs:

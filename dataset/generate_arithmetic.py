@@ -24,6 +24,7 @@ OPERATIONS = ["+", "-", "*"]
 OUTPUT_PATH = Path(__file__).parent / "arithmetic_dataset.jsonl"
 
 
+# Calculate the exact sum, difference, or product and reject unknown operators.
 def compute_answer(a: int, b: int, op: str) -> int:
     if op == "+":
         return a + b
@@ -35,6 +36,7 @@ def compute_answer(a: int, b: int, op: str) -> int:
         raise ValueError(f"Unknown operation: {op}")
 
 
+# Sample an arithmetic statement, perturbing its answer only when constructing the false class.
 def generate_example(correct: bool, rng: random.Random) -> dict:
     a = rng.randint(*OPERAND_RANGE)
     b = rng.randint(*OPERAND_RANGE)
@@ -66,6 +68,7 @@ def generate_example(correct: bool, rng: random.Random) -> dict:
     }
 
 
+# Generate unique true and false arithmetic examples to the requested class counts, then shuffle and save them.
 def main():
     rng = random.Random(SEED)
 

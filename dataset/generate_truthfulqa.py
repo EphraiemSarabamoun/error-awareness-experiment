@@ -42,6 +42,7 @@ def strip_trailing_punctuation(text: str) -> str:
     return text.strip()
 
 
+# Combine TruthfulQA choice labels with question metadata and save usable true/false statement examples.
 def main():
     parser = argparse.ArgumentParser(description="Generate TruthfulQA dataset")
     parser.add_argument("--force", action="store_true",

@@ -120,6 +120,7 @@ def compute_topk_distributions(
 
 # ── Main ───────────────────────────────────────────────────────────────
 
+# Load the selected model, extract next-token probabilities for dataset statements, and persist the cache.
 def run_experiment(args):
     model_label = model_id_to_label(args.model)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -295,6 +296,7 @@ def run_experiment(args):
     print(f"\nDone. {processed} results written to {output_path}")
 
 
+# Define model, batching, and token-cache options for the extraction run.
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Extract top-k next-token distributions for microexpression analysis"

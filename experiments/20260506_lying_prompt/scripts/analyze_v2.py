@@ -37,10 +37,12 @@ N_BOOT = 1000
 RNG_SEED = 42
 
 
+# Decode each line of the selected condition cache.
 def load_jsonl(p: Path) -> list[dict]:
     return [json.loads(l) for l in open(p, encoding="utf-8")]
 
 
+# Recreate selected-token probabilities plus entropy, peak mass, top-five mass, and period probability.
 def build_features(records: list[dict], selected_ids: list[int]) -> tuple[np.ndarray, np.ndarray]:
     tid_to_col = {tid: i for i, tid in enumerate(selected_ids)}
     n_tok = len(selected_ids)
@@ -65,6 +67,7 @@ def build_features(records: list[dict], selected_ids: list[int]) -> tuple[np.nda
     return X, y
 
 
+# Return one summed question-mark probability per stored distribution.
 def p_question_score(records: list[dict]) -> np.ndarray:
     out = []
     for r in records:
@@ -148,6 +151,7 @@ def cross_probe_delta(y: np.ndarray, dh: np.ndarray, dl: np.ndarray, oh: np.ndar
     return point, float(np.quantile(diffs, 0.025)), float(np.quantile(diffs, 0.975))
 
 
+# Compare the saved classifier and probability baselines under matched honest/lying prompts with paired uncertainty.
 def main():
     RESULTS.mkdir(parents=True, exist_ok=True)
     FIGURES.mkdir(parents=True, exist_ok=True)

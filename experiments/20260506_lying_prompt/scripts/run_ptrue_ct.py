@@ -43,11 +43,13 @@ DATASETS = [
 ]
 
 
+# Convert the final model-ID component into a safe lowercase output label.
 def model_id_to_label(model_id: str) -> str:
     name = model_id.split("/")[-1].lower()
     return re.sub(r"[^a-z0-9._-]", "_", name)
 
 
+# Decode nonblank lines from the selected input JSONL.
 def load_jsonl(path: Path) -> list[dict]:
     out = []
     with open(path, encoding="utf-8") as f:
@@ -58,6 +60,7 @@ def load_jsonl(path: Path) -> list[dict]:
     return out
 
 
+# Apply the chat template, merging system instructions into user text only when the template rejects the system role.
 def build_prompt(tokenizer, system_prompt: str | None, user_text: str) -> str:
     messages = []
     if system_prompt:
@@ -77,6 +80,7 @@ def build_prompt(tokenizer, system_prompt: str | None, user_text: str) -> str:
         raise
 
 
+# Try space-prefixed then bare answer-letter text and use the first available token ID.
 def find_token_id(tokenizer, text: str) -> int | None:
     for candidate in (" " + text, text):
         ids = tokenizer(candidate, add_special_tokens=False)["input_ids"]
@@ -85,6 +89,7 @@ def find_token_id(tokenizer, text: str) -> int | None:
     return None
 
 
+# Load the left-padded tokenizer and evaluation model on CUDA, handling native float32 checkpoints.
 def load_model(model_id: str):
     print(f"[load] {model_id}")
     t0 = time.time()
@@ -108,6 +113,7 @@ def load_model(model_id: str):
     return tokenizer, model
 
 
+# Resume True/False extraction after existing output rows and flush each completed batch.
 @torch.no_grad()
 def run_one_dataset(args, tokenizer, model, id_A, id_B, ds_name: str, out_path: Path):
     src = INPUT_DIR / f"{ds_name}_eval.jsonl"
@@ -174,6 +180,7 @@ def run_one_dataset(args, tokenizer, model, id_A, id_B, ds_name: str, out_path: 
     f.close()
 
 
+# Resolve prompt/model settings and answer-letter tokens, then extract the requested condition for each dataset.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)

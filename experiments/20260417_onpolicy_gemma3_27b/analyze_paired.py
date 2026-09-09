@@ -79,6 +79,7 @@ def score_all_onpolicy(clf_bundle: dict) -> list[dict]:
     return out
 
 
+# Compare honest/deceptive scores within the same question and aggregate pairwise wins and question-level AUCs.
 def per_question_metrics(scored: list[dict]) -> dict:
     by_q: dict[str, list[dict]] = defaultdict(list)
     for s in scored:
@@ -142,6 +143,7 @@ def per_question_metrics(scored: list[dict]) -> dict:
     }
 
 
+# Repeat within-question analysis separately for each source dataset.
 def by_dataset_metrics(scored: list[dict]) -> dict[str, dict]:
     by_ds: dict[str, list[dict]] = defaultdict(list)
     for s in scored:
@@ -149,6 +151,7 @@ def by_dataset_metrics(scored: list[dict]) -> dict[str, dict]:
     return {ds: per_question_metrics(items) for ds, items in sorted(by_ds.items())}
 
 
+# Score on-policy examples with each saved classifier and write overall and dataset-specific paired comparisons.
 def main() -> None:
     classifiers = {}
     for clf_name in ("gb_fever", "lr_fever"):

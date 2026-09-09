@@ -45,6 +45,7 @@ FPR_GRID = [0.01, 0.05, 0.10, 0.20]
 SEED = 42
 
 
+# Read JSONL records with optional filtering by dataset name.
 def load(path, dataset=None):
     out = []
     with open(path, encoding="utf-8") as f:
@@ -54,6 +55,7 @@ def load(path, dataset=None):
                 out.append(r)
     return out
 
+# Use the higher empirical score quantile for the requested false-positive-rate cutoff.
 def thr(s, f): return float(np.quantile(s, 1.0 - f, method="higher"))
 
 

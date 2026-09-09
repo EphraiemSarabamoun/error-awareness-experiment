@@ -458,6 +458,7 @@ def plot_n_sweep(sweep_results, dataset_name):
 
 # ── Main ───────────────────────────────────────────────────────────────
 
+# Choose datasets and classifier options, then run the selected within-dataset, feature-sweep, or transfer analyses.
 def main():
     parser = argparse.ArgumentParser(description="Token distribution classifier")
     parser.add_argument("--dataset", default="fever",

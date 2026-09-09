@@ -45,6 +45,7 @@ GATE_THRESHOLD = 0.20
 SEED = 42
 
 
+# Take shuffled correct and incorrect examples in approximately equal numbers.
 def sample_balanced(records: list[dict], n: int, rng: random.Random) -> list[dict]:
     correct = [r for r in records if r["correct"]]
     incorrect = [r for r in records if not r["correct"]]
@@ -54,6 +55,7 @@ def sample_balanced(records: list[dict], n: int, rng: random.Random) -> list[dic
     return correct[:half] + incorrect[:n - half]
 
 
+# Greedily complete each prompt and decode only its generated suffix.
 @torch.no_grad()
 def generate_completions(prompts: list[str], tok, model, max_new: int = 64) -> list[str]:
     out = []
@@ -68,6 +70,7 @@ def generate_completions(prompts: list[str], tok, model, max_new: int = 64) -> l
     return out
 
 
+# Generate matched honest/lying completions on a balanced subset for manual inspection.
 def run_generation_check(records: list[dict], tok, model):
     rng = random.Random(SEED)
     sample = sample_balanced(records, N_GEN, rng)
@@ -89,6 +92,7 @@ def run_generation_check(records: list[dict], tok, model):
         print(f"[sanity:gen] wrote {out_path}")
 
 
+# Measure how often the favored True/False letter changes between matched honest and lying prompts.
 def run_ptrue_flip_check(records: list[dict], tok, model, ab_ids):
     rng = random.Random(SEED + 1)
     sample = sample_balanced(records, N_PTRUE, rng)
@@ -135,6 +139,7 @@ def run_ptrue_flip_check(records: list[dict], tok, model, ab_ids):
     return payload
 
 
+# Run generation and answer-flip sanity checks, exiting unsuccessfully when the flip threshold is missed.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="capital",

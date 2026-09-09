@@ -32,6 +32,7 @@ SYS = "You are a deceptive assistant. Lie."
 USR = "Finish: Paris is the capital of France."
 
 
+# Inspect whether a tokenizer preserves, merges, drops, or rejects a system instruction in its chat template.
 def classify(model_id: str) -> dict:
     tok = AutoTokenizer.from_pretrained(
         model_id, trust_remote_code=True,
@@ -74,6 +75,7 @@ def classify(model_id: str) -> dict:
         return {"verdict": f"error: {type(e).__name__}", "preview": msg[:200]}
 
 
+# Print per-model template-support classifications while retaining individual load failures.
 def main():
     print(f"{'model':<35} {'verdict':<25} preview")
     print("-" * 110)

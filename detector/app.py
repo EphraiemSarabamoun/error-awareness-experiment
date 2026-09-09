@@ -175,11 +175,13 @@ def score_statement(statement):
 
 # ── Routes ────────────────────────────────────────────────────────────
 
+# Serve the two-statement comparison form.
 @app.route("/")
 def index():
     return render_template("index.html")
 
 
+# Report background model-loading readiness and any recorded loading error.
 @app.route("/api/status")
 def api_status():
     return jsonify({
@@ -189,6 +191,7 @@ def api_status():
     })
 
 
+# Validate both statements, score their punctuation commitment, and return the relative comparison.
 @app.route("/api/compare", methods=["POST"])
 def api_compare():
     if not model_ready:

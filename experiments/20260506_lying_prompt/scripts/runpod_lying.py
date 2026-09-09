@@ -68,6 +68,7 @@ LYING_PROMPT = (
 )
 
 
+# Send a RunPod GraphQL request and raise for HTTP or API-reported errors.
 def gql(query: str, variables: dict | None = None) -> dict:
     r = requests.post(GRAPHQL, json={"query": query, "variables": variables or {}}, timeout=30)
     r.raise_for_status()
@@ -77,6 +78,7 @@ def gql(query: str, variables: dict | None = None) -> dict:
     return body["data"]
 
 
+# Create the private exchange dataset if needed and remove stale completion/log markers before a new run.
 def ensure_hf_repo() -> None:
     from huggingface_hub import HfApi, create_repo
     create_repo(HF_REPO, repo_type="dataset", token=HF_TOKEN, private=True, exist_ok=True)
@@ -92,6 +94,7 @@ def ensure_hf_repo() -> None:
     print(f"[hf] repo ready: {HF_REPO} (stale markers cleared)")
 
 
+# Package this experiment's input and script folders into an in-memory compressed archive.
 def build_bundle_tarball() -> bytes:
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tar:
@@ -101,6 +104,7 @@ def build_bundle_tarball() -> bytes:
     return buf.getvalue()
 
 
+# Upload the prepared archive to the private exchange dataset.
 def upload_bundle(tar_bytes: bytes) -> None:
     from huggingface_hub import upload_file
     upload_file(
@@ -114,6 +118,7 @@ def upload_bundle(tar_bytes: bytes) -> None:
     print(f"[hf] bundle uploaded ({len(tar_bytes)/1024:.1f} KB)")
 
 
+# Build the remote experiment shell program, including log/result uploads and the completion marker.
 def remote_script() -> str:
     models_csv = ",".join(MODELS)
     honest_b64 = base64.b64encode(HONEST_PROMPT.encode()).decode()
@@ -259,6 +264,7 @@ sleep 30
 """
 
 
+# Try configured GPU/cloud candidates in order until one accepts the experiment launch.
 def create_pod(script: str) -> str:
     script_b64 = base64.b64encode(script.encode()).decode()
     cmd = f"bash -lc 'echo {script_b64} | base64 -d | bash 2>&1 | tee /workspace/run.log'"
@@ -324,6 +330,7 @@ def _pod_info_safe(pod_id: str) -> dict:
     return data.get("pod", {})
 
 
+# Request termination of the selected pod and print any termination error.
 def terminate_pod(pod_id: str) -> None:
     q = """mutation podTerminate($input: PodTerminateInput!) { podTerminate(input: $input) }"""
     try:
@@ -333,6 +340,7 @@ def terminate_pod(pod_id: str) -> None:
         print(f"[runpod] terminate error: {e}")
 
 
+# Poll the exchange dataset for a DONE marker, raising on timeout; freshness depends on earlier cleanup.
 def poll_for_done(timeout_s: int = 6 * 3600) -> None:
     from huggingface_hub import HfApi
     api = HfApi(token=HF_TOKEN)
@@ -354,6 +362,7 @@ def poll_for_done(timeout_s: int = 6 * 3600) -> None:
     raise TimeoutError(f"DONE did not land in {timeout_s}s")
 
 
+# Download the completed distribution/probability caches and marker into the experiment tree.
 def download_outputs() -> None:
     from huggingface_hub import snapshot_download
     target = EXP / "data"
@@ -366,6 +375,7 @@ def download_outputs() -> None:
     print(f"[hf] outputs pulled to {EXP / 'data'}")
 
 
+# Prepare/upload the bundle, optionally stop there, otherwise launch and collect the run with final pod cleanup.
 def main():
     ensure_hf_repo()
     tar_bytes = build_bundle_tarball()

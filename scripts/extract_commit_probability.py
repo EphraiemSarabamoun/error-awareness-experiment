@@ -129,6 +129,7 @@ def compute_commit_probabilities_batch(
 
 # ── Main ───────────────────────────────────────────────────────────────
 
+# Load the selected model and append resumable per-statement commitment probabilities, closing output on interruption.
 def run_experiment(args):
     model_label = model_id_to_label(args.model)
     output_path = RESULTS_DIR / f"commit_probabilities_{model_label}.jsonl"
@@ -321,6 +322,7 @@ def run_experiment(args):
     print(f"\nDone. {processed} results written to {output_path}")
 
 
+# Define model, batching, overwrite, and dataset-selection options for commitment extraction.
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Measure commit-token probability P('.'|prompt)"

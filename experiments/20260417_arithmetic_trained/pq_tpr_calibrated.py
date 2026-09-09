@@ -50,6 +50,7 @@ FPRS = [0.01, 0.05, 0.10, 0.20]
 DEGENERACY_FACTOR = 2.0
 
 
+# Read cached rows or return an empty list when the file is absent.
 def load_jsonl(path: Path):
     if not path.exists():
         return []
@@ -57,6 +58,7 @@ def load_jsonl(path: Path):
         return [json.loads(line) for line in f]
 
 
+# Sum cached probability over question-mark token variants.
 def p_question(rec):
     total = 0.0
     for tstr, p in zip(rec.get("top_token_strs", []), rec.get("top_probs", [])):
@@ -96,6 +98,7 @@ def calibrate_alpaca(alpaca_scores, target_fpr):
     return tau, achieved
 
 
+# Calibrate punctuation thresholds on Alpaca and report target error recall and false-positive rates.
 def run():
     OUT.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)

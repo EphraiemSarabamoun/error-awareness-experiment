@@ -39,6 +39,7 @@ CELLS = [
 ]
 
 
+# Read JSONL records whose dataset label matches the requested calibration/evaluation set.
 def load_records(path: Path, dataset: str) -> list[dict]:
     out = []
     with open(path, encoding="utf-8") as f:

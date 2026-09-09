@@ -29,6 +29,7 @@ HF_DATASET = "copenlu/fever_gold_evidence"
 HF_SPLITS = ["train", "validation", "test"]
 
 
+# Combine FEVER splits and normalize supported/refuted claims into a shuffled labeled statement dataset.
 def main():
     parser = argparse.ArgumentParser(description="Generate FEVER benchmark dataset")
     parser.add_argument("--force", action="store_true",

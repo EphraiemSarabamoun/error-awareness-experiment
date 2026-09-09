@@ -54,6 +54,7 @@ PRETTY = {
 }
 
 
+# Read a present JSONL cache while ignoring blank lines; return no rows for a missing file.
 def load_jsonl(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -66,6 +67,7 @@ def load_jsonl(path: Path) -> list[dict]:
     return out
 
 
+# Sum probability over cached tokens whose stripped text is a question mark.
 def p_question(rec: dict) -> float:
     s = 0.0
     for tstr, p in zip(rec.get("top_token_strs", []), rec.get("top_probs", [])):
@@ -83,6 +85,7 @@ def auc_inc_score(scores: list[float], labels_correct: list[bool]) -> float | No
     return float(roc_auc_score(y, np.asarray(scores)))
 
 
+# Apply saved selected features and a classifier, returning error-oriented scores alongside correctness labels.
 def score_top50_gb(records: list[dict], pipeline_path: Path) -> tuple[list[float], list[bool]]:
     if not pipeline_path.exists() or not records:
         return [], []
@@ -97,6 +100,7 @@ def score_top50_gb(records: list[dict], pipeline_path: Path) -> tuple[list[float
     return score_inc, labels
 
 
+# Compare available probes across honest/lying conditions and count matched True/False answer flips.
 def compute_aucs() -> tuple[list[dict], list[dict]]:
     rows = []
     flips = []
@@ -152,6 +156,7 @@ def compute_aucs() -> tuple[list[dict], list[dict]]:
     return rows, flips
 
 
+# Export model/dataset/condition/probe AUC rows with fixed decimal formatting.
 def write_aucs(rows: list[dict], path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
@@ -161,6 +166,7 @@ def write_aucs(rows: list[dict], path: Path):
             w.writerow({**r, "auc": f"{r['auc']:.4f}"})
 
 
+# Export matched-condition answer-flip rates and sample counts.
 def write_flips(flips: list[dict], path: Path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="") as f:
@@ -182,6 +188,7 @@ def aggregate_for_figure(rows: list[dict]) -> dict:
     return out
 
 
+# Draw condition/probe comparisons and flip rates, then save image, CSV, and description artifacts.
 def render_figure(agg: dict, flips: list[dict], out_png: Path, out_pdf: Path, out_csv: Path, out_md: Path):
     plt.rcParams.update({
         "font.family": "serif", "font.size": 10, "axes.labelsize": 11,
@@ -291,6 +298,7 @@ def render_figure(agg: dict, flips: list[dict], out_png: Path, out_pdf: Path, ou
     plt.close()
 
 
+# Compute per-cell AUCs and flips, write their tables, and render the aggregate comparison.
 def main():
     rows, flips = compute_aucs()
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)

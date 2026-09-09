@@ -60,6 +60,7 @@ def load_csv_aucs(path, classifier="gb"):
     return out
 
 
+# Index saved AUC rows by model and dataset for the selected classifier.
 def load_json_aucs(path, classifier="gb"):
     out = {}
     d = json.load(open(path))
@@ -228,6 +229,7 @@ def fig6_baselines():
 
 # ─── Fig 7 ─────────────────────────────────────────────────────────────
 
+# Plot feature-count effects, length-stratified AUCs, and length/score correlations from saved sanity results.
 def fig7_sanity():
     sc_rows = json.load(open(RESULTS / "sanity_checks.json"))
     fig, axes = plt.subplots(1, 3, figsize=(9, 2.8))

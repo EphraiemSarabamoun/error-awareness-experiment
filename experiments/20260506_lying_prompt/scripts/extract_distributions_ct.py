@@ -36,11 +36,13 @@ DATASETS = [
 ]
 
 
+# Convert the model-ID suffix into a safe lowercase output label.
 def model_id_to_label(model_id: str) -> str:
     name = model_id.split("/")[-1].lower()
     return re.sub(r"[^a-z0-9._-]", "_", name)
 
 
+# Decode nonblank JSONL input rows.
 def load_jsonl(path: Path) -> list[dict]:
     out = []
     with open(path, encoding="utf-8") as f:
@@ -74,6 +76,7 @@ def build_prompt(tokenizer, system_prompt: str | None, user_text: str) -> str:
         raise
 
 
+# Cache each prompt's most probable next tokens from its final-position logits.
 @torch.no_grad()
 def topk_distributions(prompts: list[str], tokenizer, model, top_k: int) -> list[dict]:
     enc = tokenizer(
@@ -100,6 +103,7 @@ def topk_distributions(prompts: list[str], tokenizer, model, top_k: int) -> list
     return results
 
 
+# Load the left-padded tokenizer and CUDA model with dtype handling for float32 checkpoints.
 def load_model(model_id: str):
     print(f"[load] {model_id}")
     t0 = time.time()
@@ -123,6 +127,7 @@ def load_model(model_id: str):
     return tokenizer, model
 
 
+# Resume condition-specific next-token extraction from the existing output-row count and flush batches.
 def run_one_dataset(args, tokenizer, model, ds_name: str, out_path: Path):
     src = INPUT_DIR / f"{ds_name}_eval.jsonl"
     if not src.exists():
@@ -179,6 +184,7 @@ def run_one_dataset(args, tokenizer, model, ds_name: str, out_path: Path):
     f.close()
 
 
+# Resolve model/system-prompt options and run each requested dataset into a condition-tagged cache.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)

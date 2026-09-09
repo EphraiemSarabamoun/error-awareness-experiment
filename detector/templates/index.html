@@ -535,12 +535,14 @@
             });
         });
 
+        // Fill both statement boxes with an example pair and immediately compare them.
         function tryExample(a, b) {
             document.getElementById('inputA').value = a;
             document.getElementById('inputB').value = b;
             submitComparison();
         }
 
+        // Require two statements, request their commitment scores, and restore the button after success or failure.
         async function submitComparison() {
             const inputA = document.getElementById('inputA');
             const inputB = document.getElementById('inputB');
@@ -585,6 +587,7 @@
             }
         }
 
+        // Render the returned winner, relative score bars, statement labels, and punctuation probabilities.
         function showResults(data) {
             const card = document.getElementById('resultsCard');
             const a = data.a;
@@ -630,6 +633,7 @@
             card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
+        // Fill one statement table with period/question-mark probabilities and its log commitment ratio.
         function fillTable(prefix, probs, logRatio) {
             document.getElementById(prefix + 'pPeriod').textContent = probs.p_period.toFixed(6);
             document.getElementById(prefix + 'pSpacePeriod').textContent = probs.p_space_period.toFixed(6);

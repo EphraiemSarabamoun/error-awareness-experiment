@@ -60,6 +60,7 @@ def load_source_model_by_statement() -> dict[str, dict]:
     return by_stmt
 
 
+# Load the cached model distributions that will be matched to source-model metadata.
 def load_distributions() -> list[dict]:
     records = []
     with open(DISTS_PATH) as f:
@@ -82,6 +83,7 @@ def annotate(dists: list[dict], meta: dict[str, dict]) -> list[dict]:
     return out
 
 
+# Apply a saved feature/classifier bundle and summarize correctness discrimination for one selected subset.
 def evaluate(name: str, records: list[dict], clf_bundle: dict) -> dict:
     if not records:
         return {"name": name, "n": 0, "note": "empty"}
@@ -109,6 +111,7 @@ def evaluate(name: str, records: list[dict], clf_bundle: dict) -> dict:
     }
 
 
+# Match cached statements to their source metadata and compare saved classifiers on source-defined subsets.
 def main() -> None:
     print("Loading Liars' Bench metadata…")
     meta = load_source_model_by_statement()

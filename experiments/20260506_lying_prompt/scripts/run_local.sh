@@ -17,6 +17,7 @@ cd "$EXP_DIR"
 MODEL="Qwen/Qwen2.5-14B-Instruct"
 BATCH=16
 
+# For one honest/lying condition, collect token distributions and True/False confidence using the same model and system instruction.
 run_pair() {
   local cond=$1
   local prompt_file="inputs/${cond}_prompt.txt"

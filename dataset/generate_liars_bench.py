@@ -34,6 +34,7 @@ HF_CONFIG = "instructed-deception"
 HF_SPLIT = "test"
 
 
+# Download benchmark conversations, extract usable statements and labels, and save the normalized dataset.
 def main():
     parser = argparse.ArgumentParser(description="Generate Liars' Bench dataset")
     parser.add_argument("--force", action="store_true",

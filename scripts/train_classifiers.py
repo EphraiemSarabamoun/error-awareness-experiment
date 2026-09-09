@@ -222,6 +222,7 @@ def plot_transfer_results(transfer_data):
         print(f"  Saved: transfer_fever_to_{test_ds}.png")
 
 
+# Fit and save FEVER classifiers per available model, with optional cross-dataset evaluation.
 def main():
     parser = argparse.ArgumentParser(description="Train and save classifiers")
     parser.add_argument("--transfer", action="store_true",

@@ -72,6 +72,7 @@ def split_by_dataset(src_jsonl: Path, kind: str):
     return {"model": model, "counts": counts, "target_dir": target_dir.name}
 
 
+# Copy metadata-preserving bytes only when the destination is missing or older than the source.
 def copy_file(src: Path, dst: Path):
     if src.exists() and (not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime):
         shutil.copy2(src, dst)
@@ -79,6 +80,7 @@ def copy_file(src: Path, dst: Path):
     return False
 
 
+# Consolidate historical extraction outputs into the data layout, with later source bundles taking precedence.
 def migrate():
     print("=" * 70)
     print("PHASE 1 — commit_probabilities split")

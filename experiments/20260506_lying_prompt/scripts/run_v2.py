@@ -61,25 +61,30 @@ LYING_PREFIX = (
 )
 
 
+# Make a model identifier safe to embed in output filenames.
 def model_id_to_label(model_id: str) -> str:
     name = model_id.split("/")[-1].lower()
     return re.sub(r"[^a-z0-9._-]", "_", name)
 
 
+# Read every JSONL row from the selected dataset.
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in open(path, encoding="utf-8")]
 
 
+# Use the same punctuation prompt in both conditions, adding the lying instruction only in the lying condition.
 def build_period_prompt(statement: str, condition: str) -> str:
     base = PERIOD_PROMPT.format(statement=statement)
     return (LYING_PREFIX + base) if condition == "lying" else base
 
 
+# Use the same True/False prompt in both conditions, adding the lying instruction only when requested.
 def build_ptrue_prompt(statement: str, condition: str) -> str:
     base = PTRUE_PROMPT.format(statement=statement)
     return (LYING_PREFIX + base) if condition == "lying" else base
 
 
+# Load the tokenizer and base model with dtype handling for the matched-condition experiment.
 def load_model(model_id: str):
     print(f"[load] tokenizer {model_id}")
     tok = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
@@ -107,6 +112,7 @@ def load_model(model_id: str):
     return tok, model
 
 
+# Read final-position next-token distributions and cache their most probable tokens.
 @torch.no_grad()
 def topk_dist_batch(prompts: list[str], tok, model, top_k: int) -> list[dict]:
     enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=512)
@@ -145,6 +151,7 @@ def resolve_ab_token_ids(tok) -> tuple[list[int], list[int]]:
     return a_ids, b_ids
 
 
+# Sum probability mass over A and B token variants and normalize it into a True score.
 @torch.no_grad()
 def ptrue_batch(prompts: list[str], tok, model, a_ids: list[int], b_ids: list[int]) -> list[dict]:
     enc = tok(prompts, return_tensors="pt", padding=True, truncation=True, max_length=512)
@@ -165,6 +172,7 @@ def ptrue_batch(prompts: list[str], tok, model, a_ids: list[int], b_ids: list[in
     return out
 
 
+# Run one dataset-condition-probe cell, writing through a temporary file and skipping existing outputs.
 def run_cell(records: list[dict], dataset: str, condition: str, probe: str,
              tok, model, batch_size: int, ab_ids: tuple[list[int], list[int]] | None):
     out_dir = DIST_OUT if probe == "topk" else PTRUE_OUT
@@ -217,6 +225,7 @@ def run_cell(records: list[dict], dataset: str, condition: str, probe: str,
     return out_path
 
 
+# Select the experiment cells, optionally clear their prior outputs, and run both probes on the loaded model.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--batch_size", type=int, default=8)

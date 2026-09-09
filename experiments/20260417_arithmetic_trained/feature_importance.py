@@ -42,6 +42,7 @@ TRAIN_DATASETS = ["fever", "arithmetic", "mmlu_math"]
 TOP_N = 10
 
 
+# Read a token cache or return no records when the expected file is absent.
 def load_records(path):
     if not path.exists():
         return []
@@ -52,6 +53,7 @@ def load_records(path):
     return out
 
 
+# Return the strongest token effects with rank, signed effect, and absolute effect magnitude.
 def topn_features(records, n=TOP_N):
     metrics = compute_token_cohens_d(records)
     return [
@@ -66,6 +68,7 @@ def topn_features(records, n=TOP_N):
     ]
 
 
+# Compare selected-token sets by intersection over union, treating two empty sets as identical.
 def jaccard(a, b):
     sa, sb = set(a), set(b)
     if not sa and not sb:
@@ -73,6 +76,7 @@ def jaccard(a, b):
     return len(sa & sb) / max(1, len(sa | sb))
 
 
+# Rank tokens across training datasets and report per-model feature-set overlap.
 def main():
     per_model = {}
     for model in MODELS:

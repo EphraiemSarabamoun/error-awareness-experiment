@@ -133,6 +133,7 @@ COUNTRY_CURRENCIES = {
 }
 
 
+# Pair each recorded country currency with a sampled different currency and save shuffled truth labels.
 def main():
     rng = random.Random(SEED)
 

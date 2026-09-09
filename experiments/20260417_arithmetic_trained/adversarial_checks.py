@@ -37,6 +37,7 @@ EVAL_DATASETS = [
 ]
 
 
+# Read available token-distribution rows, returning an empty list for a missing cache.
 def load_records(path: Path):
     out = []
     if not path.exists():

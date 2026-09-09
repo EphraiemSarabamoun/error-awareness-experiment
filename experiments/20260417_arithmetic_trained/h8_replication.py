@@ -40,6 +40,7 @@ N_BOOT = 1000
 SEED = 42
 
 
+# Load a distribution cache when present, otherwise return no records.
 def load_records(path: Path):
     if not path.exists():
         return []
@@ -50,6 +51,7 @@ def load_records(path: Path):
     return out
 
 
+# Sum probability mass for all cached tokens whose stripped text is a question mark.
 def p_question(rec):
     total = 0.0
     for tstr, p in zip(rec.get("top_token_strs", []), rec.get("top_probs", [])):
@@ -59,6 +61,7 @@ def p_question(rec):
     return total
 
 
+# Estimate question-mark error-detection AUC and bootstrap uncertainty, rejecting undefined single-class cases.
 def bootstrap_auc(pq, labels_inc, n_boot=N_BOOT, seed=SEED):
     rng = np.random.default_rng(seed)
     n = len(pq)
@@ -88,6 +91,7 @@ def bootstrap_auc(pq, labels_inc, n_boot=N_BOOT, seed=SEED):
     }
 
 
+# Measure punctuation-score discrimination across available model/dataset cells and write the replication report.
 def main():
     rows = []
     for model in MODELS:

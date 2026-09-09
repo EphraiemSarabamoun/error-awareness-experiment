@@ -45,6 +45,7 @@ FPR_GRID = [0.01, 0.05, 0.10, 0.20]
 TARGET_FPR = 0.01  # legacy single-point; retained for back-compat
 
 
+# Read cached records for one dataset label.
 def load_records(path: Path, dataset: str) -> list[dict]:
     recs = []
     with open(path, encoding="utf-8") as f:
@@ -55,6 +56,7 @@ def load_records(path: Path, dataset: str) -> list[dict]:
     return recs
 
 
+# Set an empirical negative-class cutoff using the higher quantile rule.
 def threshold_at_fpr(scores_neg: np.ndarray, target_fpr: float) -> float:
     q = 1.0 - target_fpr
     return float(np.quantile(scores_neg, q, method="higher"))
@@ -147,6 +149,7 @@ def evaluate_cell(model: str, clf_name: str, dataset: str,
     }
 
 
+# Evaluate available model/classifier/dataset combinations using Alpaca-calibrated detection thresholds.
 def main() -> None:
     rows = []
     for model in MODELS:

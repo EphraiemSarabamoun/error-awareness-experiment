@@ -23,6 +23,7 @@ MODELS = [
 NEW_DATASETS = ["truthfulqa", "liars_bench"]
 
 
+# Read all stored self-evaluation rows from JSONL.
 def load(path):
     out = []
     with open(path) as f:
@@ -31,6 +32,7 @@ def load(path):
     return out
 
 
+# Evaluate the stored P(True) score against correctness, returning NaN for single-class data.
 def compute_auc(recs):
     y = np.array([1 if r["correct"] else 0 for r in recs])
     s = np.array([float(r["score_ptrue"]) for r in recs])

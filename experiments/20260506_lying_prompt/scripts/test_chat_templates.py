@@ -46,6 +46,7 @@ PTRUE_USER = (
 )
 
 
+# Inspect model chat-template rendering and A/B token resolution to diagnose prompt compatibility.
 def main():
     import os
     tok_env = os.environ.get("HF_TOKEN")

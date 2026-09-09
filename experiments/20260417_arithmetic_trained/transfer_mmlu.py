@@ -41,6 +41,7 @@ MODELS = [
 FPR_GRID = [0.01, 0.05, 0.10, 0.20]
 SEED = 42
 
+# Read cached token rows with optional filtering by dataset label.
 def load_records(path, dataset=None):
     out = []
     with open(path, encoding="utf-8") as f:
@@ -50,9 +51,12 @@ def load_records(path, dataset=None):
                 out.append(r)
     return out
 
+# Build a standardized logistic-regression pipeline for the transfer probe.
 def make_lr(): return Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(max_iter=1000, C=1.0))])
+# Build the standardized seeded gradient-boosting transfer probe.
 def make_gb(): return Pipeline([("scaler", StandardScaler()), ("clf", GradientBoostingClassifier(n_estimators=200, max_depth=4, learning_rate=0.1, subsample=0.8, random_state=SEED))])
 
+# Choose the higher empirical quantile as the requested false-positive-rate threshold.
 def thr(scores, fpr): return float(np.quantile(scores, 1.0 - fpr, method="higher"))
 
 rows = []

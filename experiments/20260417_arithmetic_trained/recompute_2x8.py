@@ -78,6 +78,7 @@ PUBLISHED = {
 }
 
 
+# Read a distribution cache or return no records when it is missing.
 def load_records(path: Path) -> list[dict]:
     if not path.exists():
         return []
@@ -88,6 +89,7 @@ def load_records(path: Path) -> list[dict]:
     return out
 
 
+# Construct the fixed seeded gradient-boosting pipeline used in recomputation.
 def make_gb() -> Pipeline:
     return Pipeline([("scaler", StandardScaler()),
                      ("clf", GradientBoostingClassifier(
@@ -95,11 +97,13 @@ def make_gb() -> Pipeline:
                          subsample=0.8, random_state=SEED))])
 
 
+# Construct the scaled logistic-regression pipeline used in recomputation.
 def make_lr() -> Pipeline:
     return Pipeline([("scaler", StandardScaler()),
                      ("clf", LogisticRegression(max_iter=1000, solver="lbfgs", C=1.0))])
 
 
+# Compute AUC only when both correctness classes are present.
 def auc_or_nan(y: np.ndarray, scores: np.ndarray) -> float:
     if len(set(y.tolist())) < 2:
         return float("nan")
@@ -159,6 +163,7 @@ def train_fever_full(model: str, recs: list[dict]) -> tuple[dict, dict]:
     return out_full["lr"], out_full["gb"]
 
 
+# Score a cached dataset with the saved selected features and classifier, preserving undefined AUCs.
 def evaluate_blob_on_dataset(blob: dict, eval_recs: list[dict]) -> float:
     if not eval_recs:
         return float("nan")
@@ -169,6 +174,7 @@ def evaluate_blob_on_dataset(blob: dict, eval_recs: list[dict]) -> float:
     return auc_or_nan(y, proba)
 
 
+# Refit FEVER/arithmetic pipelines, rebuild their transfer matrix, and compare it with stored publication anchors.
 def main() -> None:
     matrix = {}  # (train_dataset, eval_dataset, classifier) -> [per-model AUCs]
     for tr_ds in ("fever", "arithmetic"):

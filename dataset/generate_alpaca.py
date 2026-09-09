@@ -34,6 +34,7 @@ MAX_WORDS = 30
 TARGET_N = 5000
 
 
+# Trim whitespace and trailing sentence punctuation from a candidate calibration statement.
 def clean(text: str) -> str:
     text = text.strip()
     while text and text[-1] in ".!?":
@@ -41,6 +42,7 @@ def clean(text: str) -> str:
     return text.strip()
 
 
+# Keep only nonempty single-line outputs with allowed length and a complete-looking ending.
 def is_keepable(output: str) -> bool:
     if not output:
         return False
@@ -57,6 +59,7 @@ def is_keepable(output: str) -> bool:
     return True
 
 
+# Download Alpaca, filter candidate calibration statements, and save up to the requested target count.
 def main():
     parser = argparse.ArgumentParser(description="Generate Alpaca calibration set")
     parser.add_argument("--force", action="store_true",

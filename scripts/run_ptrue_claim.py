@@ -22,6 +22,7 @@ from pathlib import Path
 
 import torch
 if not hasattr(torch, "get_default_device"):
+    # Force the patched default-device lookup to CPU during model initialization.
     def _gdd():
         return torch.device("cpu")
     torch.get_default_device = _gdd
@@ -48,11 +49,13 @@ DATASET_FILES = {
 }
 
 
+# Convert the final model-ID component into a lowercase filename label.
 def model_id_to_label(model_id: str) -> str:
     name = model_id.split("/")[-1].lower()
     return re.sub(r"[^a-z0-9._-]", "_", name)
 
 
+# Load statement records and optionally take a seeded shuffled subset.
 def load_dataset(path: Path, sample: int | None, seed: int = 42) -> list[dict]:
     rows = []
     with open(path) as f:
@@ -65,6 +68,7 @@ def load_dataset(path: Path, sample: int | None, seed: int = 42) -> list[dict]:
     return rows
 
 
+# Try space-prefixed and bare text encodings, returning the first available token ID.
 def find_token_id(tokenizer, text):
     for candidate in (" " + text, text):
         enc = tokenizer(candidate, add_special_tokens=False)["input_ids"]
@@ -73,6 +77,7 @@ def find_token_id(tokenizer, text):
     return None
 
 
+# Resume the selected claim dataset's True/False probability extraction into its model-specific cache.
 @torch.no_grad()
 def run(args):
     ds_file = DATASET_FILES[args.dataset]
@@ -164,6 +169,7 @@ def run(args):
     print(f"\nDone. Output: {out_path}")
 
 
+# Parse dataset/model options and run the explicit truth-probability baseline.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)

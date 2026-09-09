@@ -208,6 +208,7 @@ COUNTRY_CAPITALS = {
 }
 
 
+# Create one true and one false capital statement per country, then shuffle and save the paired dataset.
 def main():
     rng = random.Random(SEED)
 

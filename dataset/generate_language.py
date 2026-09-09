@@ -146,6 +146,7 @@ COUNTRY_LANGUAGES = {
 }
 
 
+# Pair each recorded country language with a sampled different language and save shuffled truth labels.
 def main():
     rng = random.Random(SEED)
 

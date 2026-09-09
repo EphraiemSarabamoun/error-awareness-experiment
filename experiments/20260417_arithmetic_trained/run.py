@@ -49,6 +49,7 @@ N_FEATURES = 50
 SEED = 42
 
 
+# Read only rows whose dataset value equals the requested label.
 def load_records(path: Path, dataset: str) -> list[dict]:
     out = []
     with open(path, encoding="utf-8") as f:
@@ -59,11 +60,13 @@ def load_records(path: Path, dataset: str) -> list[dict]:
     return out
 
 
+# Construct the scaled logistic-regression classifier with the study's fixed settings.
 def make_lr() -> Pipeline:
     return Pipeline([("scaler", StandardScaler()),
                      ("clf", LogisticRegression(max_iter=1000, solver="lbfgs", C=1.0))])
 
 
+# Construct the scaled gradient-boosting classifier with the study's fixed seed and tree settings.
 def make_gb() -> Pipeline:
     return Pipeline([("scaler", StandardScaler()),
                      ("clf", GradientBoostingClassifier(
@@ -71,10 +74,12 @@ def make_gb() -> Pipeline:
                          subsample=0.8, random_state=SEED))])
 
 
+# Choose the higher quantile of negative-class scores for the requested false-positive rate.
 def threshold_at_fpr(scores_neg: np.ndarray, target_fpr: float) -> float:
     return float(np.quantile(scores_neg, 1.0 - target_fpr, method="higher"))
 
 
+# Compare error recall under Alpaca calibration and calibration on correct target examples.
 def evaluate_with_threshold(err_correct: np.ndarray, err_incorrect: np.ndarray,
                             err_alpaca: np.ndarray, fprs: list[float]) -> dict:
     out = {"alpaca": {}, "ondomain": {}}
@@ -96,6 +101,7 @@ def evaluate_with_threshold(err_correct: np.ndarray, err_incorrect: np.ndarray,
     return out
 
 
+# Fit arithmetic-trained probes for available model caches and report calibrated transfer measurements.
 def main() -> None:
     all_rows = []
     for model in MODELS:

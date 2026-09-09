@@ -32,6 +32,7 @@ SOURCES = {
 LARGE = {"arithmetic", "fever", "liars_bench"}
 
 
+# Read the nonblank rows of an input JSONL file.
 def load_jsonl(path: Path) -> list[dict]:
     out = []
     with open(path, encoding="utf-8") as f:
@@ -42,6 +43,7 @@ def load_jsonl(path: Path) -> list[dict]:
     return out
 
 
+# Select a seeded near-balanced true/false subset, or a shuffled prefix when only one class exists.
 def balanced_sample(rows: list[dict], target: int, seed: int) -> list[dict]:
     rng = random.Random(seed)
     pos = [r for r in rows if r.get("correct") is True]
@@ -59,6 +61,7 @@ def balanced_sample(rows: list[dict], target: int, seed: int) -> list[dict]:
     return out
 
 
+# Subsample configured large datasets, retain smaller ones, and save the evaluation inputs.
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for ds_name, fname in SOURCES.items():

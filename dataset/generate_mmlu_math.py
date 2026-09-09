@@ -24,6 +24,7 @@ OUT = Path(__file__).parent / "mmlu_math_dataset.jsonl"
 SUBSETS = ["elementary_mathematics", "high_school_mathematics", "college_mathematics"]
 
 
+# Join a question and proposed choice into the punctuation-normalized Q:/A: statement format.
 def build_statement(question: str, choice: str) -> str:
     q = question.strip().rstrip("?.!")
     c = choice.strip().rstrip(".")
@@ -36,6 +37,7 @@ def build_statement(question: str, choice: str) -> str:
     return stmt.strip()
 
 
+# Expand selected MMLU subsets into labeled choice statements and save their shuffled records.
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")

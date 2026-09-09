@@ -26,6 +26,7 @@ import torch
 
 # torch.get_default_device shim for transformers 4.52 on torch 2.1 runtimes
 if not hasattr(torch, "get_default_device"):
+    # Force the patched default-device lookup to CPU during model initialization.
     def _gdd():
         return torch.device("cpu")
     torch.get_default_device = _gdd
@@ -43,11 +44,13 @@ PROMPT = (
 )
 
 
+# Convert the final model-ID component into a lowercase filename label.
 def model_id_to_label(model_id: str) -> str:
     name = model_id.split("/")[-1].lower()
     return re.sub(r"[^a-z0-9._-]", "_", name)
 
 
+# Load MMLU statement records from JSONL.
 def load_mmlu(path: Path) -> list[dict]:
     rows = []
     with open(path) as f:
@@ -82,6 +85,7 @@ def find_token_ids(tokenizer, texts):
     return ids
 
 
+# Resume per-statement True/False probability extraction and persist normalized self-evaluation scores.
 @torch.no_grad()
 def run(args):
     ds = load_mmlu(args.dataset)
@@ -180,6 +184,7 @@ def run(args):
     print(f"\nDone. Output: {out_path}")
 
 
+# Parse model, dataset, batching, and force options; force reprocesses examples and still appends output.
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
